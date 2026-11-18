@@ -1,0 +1,18 @@
+date=2026-11-18T04:14:12+01:00
+os=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+distribution=Ubuntu 26.04.1 LTS
+cpu=AMD Ryzen 5 8400F 6-Core Processor
+cores=12
+ram_gb=31.0
+gpu=NVIDIA GeForce RTX 4060, 621.14, 8188 MiB
+cxx=c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+nvcc=Build cuda_13.3.r13.3/compiler.38244171_0
+mpi=Open MPI v5.0.10
+build_type=Release
+cxx_flags= -O3 -DNDEBUG
+cuda_flags= -O3 -DNDEBUG
+cuda_arch=native
+omp_threads=default
+frames_dir=data/gray measured=1000 warmup=100 repeats=10
+camera_hz=60 camera_repeats=3
+queue_policy=no frame is dropped
