@@ -3,7 +3,6 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
-#include <functional>
 #include <iostream>
 #include <memory>
 #include <optional>
@@ -12,18 +11,13 @@
 #include <thread>
 #include <vector>
 
+#include "pipeline/engines.hpp"
 #include "pipeline/frame_source.hpp"
 #include "pipeline/measure.hpp"
 #include "pipeline/pgm.hpp"
 #include "pipeline/pipeline.hpp"
 #ifdef PIPELINE_HAVE_VIDEO
 #include "video.hpp"
-#endif
-#ifdef PIPELINE_HAVE_OPENMP
-#include <omp.h>
-#endif
-#ifdef PIPELINE_HAVE_CUDA
-#include "pipeline/engine_cuda.hpp"
 #endif
 
 namespace {
@@ -52,35 +46,13 @@ std::runtime_error usage_error(const std::string& problem) {
         "\n                [--hz 0] [--frames <count>] [--warmup 0] [--run-id <name>]");
 }
 
-// An engine computes the mask of one frame. A plain function pointer is not enough here, because
-// the CUDA engine also needs its variant.
-using Engine = std::function<void(const Params&, GrayIn, GrayOut, Workspace&)>;
-
-// The engines this build contains, by their name in --engine; omp and cuda need their build options.
-Engine find_engine(const std::string& name, const std::string& variant) {
-    if (name == "seq") return process_frame_seq;
-#ifdef PIPELINE_HAVE_OPENMP
-    if (name == "omp") return process_frame_omp;
-#endif
-#ifdef PIPELINE_HAVE_CUDA
-    if (name == "cuda") {
-        const std::optional<Variant> v = parse_variant(variant);
-        if (!v) throw usage_error("unknown variant " + variant + " (available: R, S, F1, F2, F3)");
-        return [v = *v](const Params& p, GrayIn in, GrayOut mask, Workspace&) {
-            process_frame_cuda(v, p, in, mask);
-        };
+// The engine of --engine and --variant; a wrong name is a usage error.
+Engine engine_of(const Options& options) {
+    try {
+        return find_engine(options.engine, options.variant);
+    } catch (const std::invalid_argument& error) {
+        throw usage_error(error.what());
     }
-#endif
-    throw usage_error("unknown engine " + name + " in this build (seq always; omp and cuda need "
-                                                 "PIPELINE_WITH_OPENMP and PIPELINE_WITH_CUDA)");
-}
-
-// Threads, processes or GPU slots the engine uses, for the CSV.
-int engine_workers(const std::string& name) {
-#ifdef PIPELINE_HAVE_OPENMP
-    if (name == "omp") return omp_get_max_threads();
-#endif
-    return 1;
 }
 
 // Every option is followed by exactly one value.
@@ -137,7 +109,7 @@ Options parse_options(int argc, char** argv) {
         throw usage_error("--overlay needs --output and does not work with --csv");
     if (!options.dump_stages.empty() && measuring)
         throw usage_error("--dump-stages does not work with --csv");
-    find_engine(options.engine, options.variant);
+    engine_of(options);
     try {
         options.params = parse_params(options.sigma, radius, threshold);
     } catch (const std::invalid_argument& error) {
@@ -193,7 +165,7 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
     if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
         throw usage_error("--output must not be the input directory");
     const Params& params = options.params;
-    const Engine engine = find_engine(options.engine, options.variant);
+    const Engine engine = engine_of(options);
     std::filesystem::create_directories(options.output);
     if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
 
@@ -244,7 +216,7 @@ void measure(const Options& options) {
     const auto input_of = [&](int64_t i) -> const Image<uint8_t>& {
         return frames[std::size_t(i) % frames.size()];
     };
-    const Engine engine = find_engine(options.engine, options.variant);
+    const Engine engine = engine_of(options);
     Workspace ws(W, H);
     std::vector<Image<uint8_t>> masks(static_cast<std::size_t>(total), Image<uint8_t>(W, H));
     std::vector<FrameRecord> records(static_cast<std::size_t>(total));
