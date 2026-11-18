@@ -4,6 +4,7 @@
 
 #include <cuda_runtime.h>
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -20,6 +21,12 @@ inline void check(cudaError_t result) {
 }
 
 inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
+
+using Clock = std::chrono::steady_clock;
+
+inline double ms_between(Clock::time_point from, Clock::time_point to) {
+    return std::chrono::duration<double, std::milli>(to - from).count();
+}
 
 // Tile of the fused variants F2 and F3; its block of (TW+2)×(TH+2) threads must fit the limit of
 // 1024 threads per block.
@@ -56,6 +63,9 @@ struct Slot {
     uint32_t* hostD = nullptr;
     cudaStream_t stream = nullptr;
     cudaEvent_t done = nullptr;
+    int frame = -1;                // number of the frame in flight, -1 when the slot is free
+    bool downloading = false;      // the download of that frame and `done` are queued
+    Clock::time_point available;   // when that frame became available, for its latency
 };
 
 // All variants get the same allocations and kind of host memory, so that only the place of the
@@ -88,10 +98,9 @@ inline void free_slot(Slot& s) {
     s = Slot{};
 }
 
-// Queues the whole frame in the stream of the slot and returns at once: the frame in hostIn goes
-// to the GPU, through the four kernels, and its mask comes back to hostOut. The stream runs its
-// work in order, so no synchronization is needed between the stages; `done` is recorded at the end.
-inline void enqueue_frame(const Job& job, Slot& s) {
+// Queues the upload of hostIn and the kernels of the variant in the stream of the slot and returns
+// at once. The stream runs its work in order, so no synchronization is needed between the stages.
+inline void enqueue_compute(const Job& job, Slot& s) {
     const int W = job.W, H = job.H;
     const Taps& t = job.taps;
     const std::size_t n = std::size_t(W) * H;
@@ -142,6 +151,21 @@ inline void enqueue_frame(const Job& job, Slot& s) {
             break;
     }
     check(cudaGetLastError());  // a kernel that could not be launched reports it here
-    d2h(s.hostOut, s.M, n);
-    check(cudaEventRecord(s.done, st));
+}
+
+// Queues the download of the mask to hostOut and records `done`, which marks the end of the frame.
+// It is separate from enqueue_compute because of the order of copies: a GPU with one copy engine
+// runs the copies of all streams in the order they were queued, so a download that still waits for
+// its kernels holds back the uploads queued after it. Queuing it after the next frame's upload
+// lets that upload run while the kernels of this frame compute.
+inline void enqueue_download(const Job& job, Slot& s) {
+    check(cudaMemcpyAsync(s.hostOut, s.M, std::size_t(job.W) * job.H, cudaMemcpyDeviceToHost, s.stream));
+    check(cudaEventRecord(s.done, s.stream));
+    s.downloading = true;
+}
+
+// The whole frame at once, for callers that wait for every frame before the next one.
+inline void enqueue_frame(const Job& job, Slot& s) {
+    enqueue_compute(job, s);
+    enqueue_download(job, s);
 }

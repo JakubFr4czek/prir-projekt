@@ -1,5 +1,6 @@
 // GPU version of the program: reads a directory of PGM frames, computes the mask of every frame on
-// the GPU and saves it under mask_name. For now one slot holds one frame at a time.
+// the GPU and saves it under mask_name.
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -10,6 +11,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "frame_pipeline.hpp"
 #include "pipeline/pgm.hpp"
@@ -22,6 +24,7 @@ struct Options {
     fs::path input;
     fs::path output;
     Variant variant = Variant::S;
+    int slots = 1;
     std::string sigma = "1";
     Params params;
 };
@@ -29,7 +32,7 @@ struct Options {
 std::runtime_error usage_error(const std::string& problem) {
     return std::runtime_error(problem +
                               "\nusage: pipeline_cuda --input <directory of PGM frames> --output <directory>"
-                              "\n                     [--variant R|S|F1|F2|F3] [--sigma 1]"
+                              "\n                     [--variant R|S|F1|F2|F3] [--slots 1] [--sigma 1]"
                               "\n                     [--radius ceil(3*sigma)] [--threshold 100]");
 }
 
@@ -55,6 +58,15 @@ Options parse_options(int argc, char** argv) {
                     break;
                 }
             if (!known) throw usage_error("unknown variant " + value + " (available: R, S, F1, F2, F3)");
+        } else if (name == "--slots") {
+            std::size_t used = 0;
+            try {
+                options.slots = std::stoi(value, &used);
+            } catch (const std::logic_error&) {
+                used = 0;
+            }
+            if (used == 0 || used != value.size() || options.slots < 1 || options.slots > 8)
+                throw usage_error("--slots must be an integer in 1..8");
         } else if (name == "--sigma") {
             options.sigma = value;
         } else if (name == "--radius") {
@@ -75,6 +87,11 @@ Options parse_options(int argc, char** argv) {
     return options;
 }
 
+// Several slots keep several frames in flight, each in its own stream, so that one frame can be
+// copied while the kernels compute another. One slot means no overlap and serves as the reference.
+// Frame j goes to slot j % slots and the frames are collected in that order; the mask still goes
+// under the number stored in the slot. Queue policy: no frame is dropped; a frame waits until its
+// slot is free.
 void write_masks(const Options& options) {
     const auto frames = list_frames(options.input);
     if (frames.empty()) throw std::runtime_error(options.input.string() + " contains no PGM frames");
@@ -83,29 +100,70 @@ void write_masks(const Options& options) {
         throw usage_error("--output must not be the input directory");
     fs::create_directories(options.output);
 
-    const Image<uint8_t> first = read_pgm(frames.front());
-    const int W = first.width, H = first.height;
+    // All frames are read before the clock starts, so that disk reads are not measured.
+    std::vector<Image<uint8_t>> images;
+    for (const fs::path& frame : frames) {
+        images.push_back(read_pgm(frame));
+        if (images.back().width != images.front().width || images.back().height != images.front().height)
+            throw std::runtime_error(frame.string() + " differs in size from the first frame");
+    }
+    const int W = images.front().width, H = images.front().height;
+    const int N = int(images.size());
+    const std::size_t n = std::size_t(W) * H;
     const Job job = make_job(options.params, W, H, options.variant);
-    Slot slot;
+
+    cudaDeviceProp prop{};
+    check(cudaGetDeviceProperties(&prop, 0));
+    std::cout << prop.name << ": copy engines = " << prop.asyncEngineCount << '\n';
+
+    std::vector<Slot> slots(std::size_t(options.slots));
+    // Latency from the moment a frame was queued until it is collected; it includes waiting behind
+    // the host work of the neighbouring frames.
+    double worst_latency = 0;
+    // Waits for the frame in the slot and saves its mask under the frame's number.
+    const auto collect = [&](Slot& s) {
+        if (!s.downloading) enqueue_download(job, s);
+        check(cudaEventSynchronize(s.done));
+        worst_latency = std::max(worst_latency, ms_between(s.available, Clock::now()));
+        write_pgm(options.output / mask_name(std::size_t(s.frame)),
+                  ImageView<const uint8_t>{s.hostOut, W, H, W});
+        s.frame = -1;
+        s.downloading = false;
+    };
+
+    Clock::time_point start, end;
     try {
-        create_slot(slot, std::size_t(W) * H);
-        for (std::size_t i = 0; i < frames.size(); ++i) {
-            const Image<uint8_t> in = i == 0 ? first : read_pgm(frames[i]);
-            if (in.width != W || in.height != H)
-                throw std::runtime_error(frames[i].string() + " differs in size from the first frame");
-            std::memcpy(slot.hostIn, in.pixels.data(), in.pixels.size());
-            enqueue_frame(job, slot);
-            check(cudaEventSynchronize(slot.done));
-            write_pgm(options.output / mask_name(i), ImageView<const uint8_t>{slot.hostOut, W, H, W});
+        for (Slot& s : slots) create_slot(s, n);
+        start = Clock::now();
+        Slot* previous = nullptr;
+        for (int j = 0; j < N; ++j) {
+            Slot& s = slots[std::size_t(j % options.slots)];
+            // hostIn is overwritten only after `done` confirmed the end of the slot's previous frame.
+            if (s.frame >= 0) collect(s);
+            std::memcpy(s.hostIn, images[std::size_t(j)].pixels.data(), n);
+            s.frame = j;
+            s.available = Clock::now();
+            enqueue_compute(job, s);
+            // The previous frame's download is queued only now, behind this frame's upload.
+            if (previous && previous != &s && !previous->downloading)
+                enqueue_download(job, *previous);
+            previous = &s;
         }
+        for (int j = N - options.slots; j < N; ++j)
+            if (j >= 0) collect(slots[std::size_t(j % options.slots)]);
+        end = Clock::now();
     } catch (...) {
-        free_slot(slot);
+        cudaDeviceSynchronize();  // other slots may still copy into their buffers
+        for (Slot& s : slots) free_slot(s);
         throw;
     }
-    free_slot(slot);
-    std::cout << "wrote " << frames.size() << " masks to " << options.output.string() << " (variant "
-              << variant_name(options.variant) << ", sigma " << options.sigma << ", radius "
-              << options.params.radius << ", threshold " << options.params.threshold << ")\n";
+    for (Slot& s : slots) free_slot(s);
+
+    const double seconds = ms_between(start, end) / 1000;
+    std::cout << "wrote " << N << " masks to " << options.output.string() << " (variant "
+              << variant_name(options.variant) << ", slots " << options.slots << ", sigma " << options.sigma
+              << ", radius " << options.params.radius << ", threshold " << options.params.threshold << ")\n"
+              << seconds << " s, " << N / seconds << " FPS, largest latency " << worst_latency << " ms\n";
 }
 
 }  // namespace
