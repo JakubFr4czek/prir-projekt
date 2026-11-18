@@ -4,7 +4,6 @@
 
 #include <cuda_runtime.h>
 
-#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -13,6 +12,7 @@
 
 #include "kernels.hpp"
 #include "pipeline/engine_cuda.hpp"
+#include "pipeline/measure.hpp"
 
 // CUDA reports errors as return codes. This turns a failure into an exception, which ends the
 // program with CUDA's description of the error.
@@ -21,12 +21,6 @@ inline void check(cudaError_t result) {
 }
 
 inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
-
-using Clock = std::chrono::steady_clock;
-
-inline double ms_between(Clock::time_point from, Clock::time_point to) {
-    return std::chrono::duration<double, std::milli>(to - from).count();
-}
 
 // Tile of the fused variants F2 and F3; its block of (TW+2)×(TH+2) threads must fit the limit of
 // 1024 threads per block.
@@ -63,9 +57,10 @@ struct Slot {
     uint32_t* hostD = nullptr;
     cudaStream_t stream = nullptr;
     cudaEvent_t done = nullptr;
+    cudaEvent_t kernels_begin = nullptr;  // around the kernels, for the computation time C_i
+    cudaEvent_t kernels_end = nullptr;
     int frame = -1;                // number of the frame in flight, -1 when the slot is free
     bool downloading = false;      // the download of that frame and `done` are queued
-    Clock::time_point available;   // when that frame became available, for its latency
 };
 
 // All variants get the same allocations and kind of host memory, so that only the place of the
@@ -83,6 +78,8 @@ inline void create_slot(Slot& s, std::size_t n) {
     check(cudaMalloc(reinterpret_cast<void**>(&s.M), n));
     check(cudaStreamCreate(&s.stream));
     check(cudaEventCreate(&s.done));
+    check(cudaEventCreate(&s.kernels_begin));
+    check(cudaEventCreate(&s.kernels_end));
 }
 
 // Releases what create_slot allocated; errors are ignored, because this also runs on error paths.
@@ -93,7 +90,8 @@ inline void free_slot(Slot& s) {
     for (void* p : {static_cast<void*>(s.I), static_cast<void*>(s.A), static_cast<void*>(s.B),
                     static_cast<void*>(s.D), static_cast<void*>(s.M)})
         if (p) cudaFree(p);
-    if (s.done) cudaEventDestroy(s.done);
+    for (cudaEvent_t e : {s.done, s.kernels_begin, s.kernels_end})
+        if (e) cudaEventDestroy(e);
     if (s.stream) cudaStreamDestroy(s.stream);
     s = Slot{};
 }
@@ -117,7 +115,9 @@ inline void enqueue_compute(const Job& job, Slot& s) {
         check(cudaMemcpyAsync(dst, src, bytes, cudaMemcpyDeviceToHost, st));
     };
 
+    s.downloading = false;
     h2d(s.I, s.hostIn, n);
+    check(cudaEventRecord(s.kernels_begin, st));
     switch (job.variant) {
         case Variant::R:  // after every stage the data travel to the host and back
             gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
@@ -151,6 +151,7 @@ inline void enqueue_compute(const Job& job, Slot& s) {
             break;
     }
     check(cudaGetLastError());  // a kernel that could not be launched reports it here
+    check(cudaEventRecord(s.kernels_end, st));
 }
 
 // Queues the download of the mask to hostOut and records `done`, which marks the end of the frame.

@@ -18,6 +18,7 @@ add_library(pipeline_core STATIC
   src/common/pgm.cpp
   src/common/frame_source.cpp
   src/common/overlay.cpp
+  src/common/measure.cpp
   src/seq/engine_seq.cpp)
 target_include_directories(pipeline_core PUBLIC include)
 
@@ -49,6 +50,9 @@ if(PIPELINE_WITH_CUDA)
   enable_language(CUDA)
   set(CMAKE_CUDA_STANDARD 17)
   set(PIPELINE_CUDA_ARCH native CACHE STRING "GPU architecture, e.g. 90")
+  target_sources(pipeline PRIVATE src/cuda/engine_cuda.cu)
+  target_compile_definitions(pipeline PRIVATE PIPELINE_HAVE_CUDA)
+  set_target_properties(pipeline PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
   add_executable(pipeline_cuda src/cuda/main_cuda.cu)
   set_target_properties(pipeline_cuda PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
   target_link_libraries(pipeline_cuda PRIVATE pipeline_core)

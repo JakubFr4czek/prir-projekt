@@ -1,5 +1,8 @@
 #pragma once
 
+#include <optional>
+#include <string>
+
 #include "pipeline/pipeline.hpp"
 
 // How the GPU engine handles the buffers between the stages. R (round trip) sends every
@@ -17,6 +20,12 @@ inline const char* variant_name(Variant v) {
         case Variant::F3: return "F3";
     }
     return "?";
+}
+
+inline std::optional<Variant> parse_variant(const std::string& name) {
+    for (Variant v : {Variant::R, Variant::S, Variant::F1, Variant::F2, Variant::F3})
+        if (name == variant_name(v)) return v;
+    return std::nullopt;
 }
 
 // Computes one frame on the GPU and returns when the mask is ready. It is a plain C++ declaration,
