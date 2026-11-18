@@ -74,6 +74,7 @@ void run(int argc, char** argv, int rank, int size) {
     double makespan = 0.0;
     MPI_Reduce(&local, &makespan, 1, MPI_DOUBLE, MPI_MAX, 0, MPI_COMM_WORLD);
     const int nodes = count_nodes(rank);
+    // scripts/run_experiments.sh reads the numbers of this line by their positions.
     if (rank == 0)
         std::cout << "frames " << N << ", processes " << size << ", nodes " << nodes << ", batch time "
                   << makespan << " s, " << double(N) / makespan << " FPS\n";

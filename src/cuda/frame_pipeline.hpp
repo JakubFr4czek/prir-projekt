@@ -22,21 +22,17 @@ inline void check(cudaError_t result) {
 
 inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
 
-// Tile of the fused variants F2 and F3; its block of (TW+2)×(TH+2) threads must fit the limit of
-// 1024 threads per block.
-constexpr int kTileW = 32, kTileH = 16;
-static_assert((kTileW + 2) * (kTileH + 2) <= 1024, "the block of a tile exceeds 1024 threads");
-
 // Everything a frame needs besides its pixels.
 struct Job {
     int W, H;
     Taps taps;
     uint32_t T2;
     Variant variant;
+    TileSize tile;  // used by F2 and F3 only
 };
 
-inline Job make_job(const Params& p, int W, int H, Variant v) {
-    Job job{W, H, {}, p.threshold * p.threshold, v};
+inline Job make_job(const Params& p, int W, int H, Variant v, TileSize tile = kTiles[0]) {
+    Job job{W, H, {}, p.threshold * p.threshold, v, tile};
     job.taps.r = p.radius;
     std::memcpy(job.taps.q, p.q.data(), sizeof(job.taps.q));
     return job;
@@ -96,6 +92,28 @@ inline void free_slot(Slot& s) {
     s = Slot{};
 }
 
+// Queues the fused kernel of F2 or F3 for a tile of TW×TH pixels; A must already hold the
+// horizontal blur for F2.
+template <int TW, int TH>
+void enqueue_fused(const Job& job, Slot& s) {
+    static_assert((TW + 2) * (TH + 2) <= 1024, "the block of a tile exceeds 1024 threads");
+    const dim3 block(TW + 2, TH + 2), grid(ceil_div(job.W, TW), ceil_div(job.H, TH));
+    if (job.variant == Variant::F2)
+        fused_v_sobel<TW, TH><<<grid, block, 0, s.stream>>>(s.A, s.M, job.W, job.H, job.taps, job.T2);
+    else
+        fused_all<TW, TH><<<grid, block, 0, s.stream>>>(s.I, s.M, job.W, job.H, job.taps, job.T2);
+}
+
+// Picks the compiled kernel for the tile of the job; every size of kTiles must have a line here.
+inline void enqueue_fused(const Job& job, Slot& s) {
+    const auto is = [&](int w, int h) { return job.tile.w == w && job.tile.h == h; };
+    if (is(32, 16)) return enqueue_fused<32, 16>(job, s);
+    if (is(16, 16)) return enqueue_fused<16, 16>(job, s);
+    if (is(32, 8)) return enqueue_fused<32, 8>(job, s);
+    if (is(64, 8)) return enqueue_fused<64, 8>(job, s);
+    throw std::invalid_argument("no kernel compiled for the tile " + tile_name(job.tile));
+}
+
 // Queues the upload of hostIn and the kernels of the variant in the stream of the slot and returns
 // at once. The stream runs its work in order, so no synchronization is needed between the stages.
 inline void enqueue_compute(const Job& job, Slot& s) {
@@ -104,8 +122,6 @@ inline void enqueue_compute(const Job& job, Slot& s) {
     const std::size_t n = std::size_t(W) * H;
     const dim3 block(32, 8);
     const dim3 grid(ceil_div(W, 32), ceil_div(H, 8));
-    const dim3 tile_block(kTileW + 2, kTileH + 2);
-    const dim3 tile_grid(ceil_div(W, kTileW), ceil_div(H, kTileH));
     const cudaStream_t st = s.stream;
 
     const auto h2d = [&](void* dst, const void* src, std::size_t bytes) {
@@ -144,10 +160,10 @@ inline void enqueue_compute(const Job& job, Slot& s) {
             break;
         case Variant::F2:
             gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
-            fused_v_sobel<kTileW, kTileH><<<tile_grid, tile_block, 0, st>>>(s.A, s.M, W, H, t, job.T2);
+            enqueue_fused(job, s);
             break;
         case Variant::F3:
-            fused_all<kTileW, kTileH><<<tile_grid, tile_block, 0, st>>>(s.I, s.M, W, H, t, job.T2);
+            enqueue_fused(job, s);
             break;
     }
     check(cudaGetLastError());  // a kernel that could not be launched reports it here

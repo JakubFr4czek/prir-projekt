@@ -43,7 +43,8 @@ std::runtime_error usage_error(const std::string& problem) {
         "\n                [--sigma 1] [--radius ceil(3*sigma)] [--threshold 100]"
         "\n                [--dump-stages <directory>] [--overlay <video file>]"
         "\n       pipeline --input <...> --csv <file> [--output <directory>] [--engine ...] [--sigma ...]"
-        "\n                [--hz 0] [--frames <count>] [--warmup 0] [--run-id <name>]");
+        "\n                [--hz 0] [--frames <count>] [--warmup 0] [--run-id <name>]"
+        "\n                [--reference <directory of reference masks>]");
 }
 
 // The engine of --engine and --variant; a wrong name is a usage error.
@@ -100,8 +101,9 @@ Options parse_options(int argc, char** argv) {
     }
     const bool measuring = !options.measure.csv.empty();
     const MeasureOptions& m = options.measure;
-    if (!measuring && (m.hz > 0 || m.frames > 0 || m.warmup > 0 || m.run_id != MeasureOptions{}.run_id))
-        throw usage_error("--hz, --frames, --warmup and --run-id work only with --csv");
+    if (!measuring && (m.hz > 0 || m.frames > 0 || m.warmup > 0 || m.run_id != MeasureOptions{}.run_id ||
+                       !m.reference.empty()))
+        throw usage_error("--hz, --frames, --warmup, --run-id and --reference work only with --csv");
     if (options.input.empty()) throw usage_error("--input is required");
     if (options.dump_frames.empty() == (options.output.empty() && !measuring))
         throw usage_error("exactly one of --dump-frames and --output (or --csv) is required");
@@ -159,7 +161,8 @@ void dump_stages(const Workspace& ws, const std::filesystem::path& directory, st
 // Computes the edge mask of every frame with the chosen engine and saves it under mask_name.
 // With --overlay the edges are also drawn on the color frames, which are encoded into a video.
 // The time of the whole pipeline runs from opening the source, given as `start`, until the last
-// mask is written and the video file is closed.
+// mask is written and the video file is closed. It is also split into phases, which shows how much
+// of it the engine takes and how much the decoding and writing around it.
 void write_masks(FrameSource& source, const Options& options, Clock::time_point start) {
     // Masks are PGM files too, so in the input directory they would be read as frames next time.
     if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
@@ -177,14 +180,25 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
 #endif
     std::optional<Workspace> ws;
     std::size_t count = 0;
+    // Each lap adds the time since the previous one to a phase, in milliseconds.
+    double decode = 0, compute = 0, masks = 0, overlay = 0;
+    Clock::time_point mark = Clock::now();
+    const auto lap = [&mark](double& phase) {
+        const Clock::time_point now = Clock::now();
+        phase += ms_between(mark, now);
+        mark = now;
+    };
     while (source.next(gray, color)) {
+        lap(decode);
         if (!ws || ws->B.width != gray.width || ws->B.height != gray.height) {
             ws.emplace(gray.width, gray.height);
             mask = Image<uint8_t>(gray.width, gray.height);
         }
         engine(params, gray.view(), mask.view(), *ws);
+        lap(compute);
         write_pgm(options.output / mask_name(count), mask.view());
         if (!options.dump_stages.empty()) dump_stages(*ws, options.dump_stages, count);
+        lap(masks);
 #ifdef PIPELINE_HAVE_VIDEO
         if (color) {
             apply_overlay(rgb, mask.view());
@@ -192,16 +206,22 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
             video->write(rgb);
         }
 #endif
+        lap(overlay);
         ++count;
     }
+    lap(decode);  // the last call of next, which drains the decoder
 #ifdef PIPELINE_HAVE_VIDEO
     if (video) video->finish();
 #endif
+    lap(overlay);
     const double seconds = ms_between(start, Clock::now()) / 1000;
+    // scripts/run_experiments.sh reads the numbers of the last two lines by their positions.
     std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine " << options.engine
               << ", sigma " << options.sigma << ", radius " << params.radius << ", threshold "
               << params.threshold << ")\n"
-              << "pipeline time " << seconds << " s, " << double(count) / seconds << " FPS\n";
+              << "pipeline time " << seconds << " s, " << double(count) / seconds << " FPS\n"
+              << "phase times decode " << decode / 1000 << " s, engine " << compute / 1000 << " s, masks "
+              << masks / 1000 << " s, overlay " << overlay / 1000 << " s\n";
 }
 
 // Measurement mode. The frames are decoded and the masks allocated before the clock starts. Each
@@ -210,6 +230,7 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
 // written only after the last frame.
 void measure(const Options& options) {
     const std::vector<Image<uint8_t>> frames = load_frames(options.input);
+    check_reference(options.measure.reference, frames.size());
     const MeasureOptions& m = options.measure;
     const int W = frames.front().width, H = frames.front().height;
     const int64_t total = m.warmup + (m.frames > 0 ? m.frames : int64_t(frames.size()));
@@ -233,19 +254,21 @@ void measure(const Options& options) {
         r.frame_id = i;
         r.warmup = i < m.warmup;
         r.available_ms = ms_between(t0, available);
+        r.wait_ms = ms_between(available, begin);
         r.ready_ms = ms_between(t0, ready);
         r.compute_ms = ms_between(begin, ready);
     }
 
-    const std::vector<Image<uint8_t>> reference = reference_masks(options.params, frames);
+    const std::vector<Image<uint8_t>> reference = reference_masks(options.params, frames, m.reference);
     for (int64_t i = 0; i < total; ++i)
         records[std::size_t(i)].diff_pixels =
             count_differences(masks[std::size_t(i)].view(), reference[std::size_t(i) % frames.size()].view());
     // The CUDA engine of this program waits for every frame and times it on the host, unlike
     // pipeline_cuda, so its rows get their own name.
     const bool cuda = options.engine == "cuda";
-    const RunInfo run{cuda ? "cuda-sync" : options.engine, cuda ? options.variant : "", W, H, options.sigma,
-                      options.params.radius, options.params.threshold, engine_workers(options.engine)};
+    const RunInfo run{cuda ? "cuda-sync" : options.engine, cuda ? options.variant : "", "",
+                      W, H, options.sigma, options.params.radius, options.params.threshold,
+                      engine_workers(options.engine)};
     append_csv(m, run, records);
     if (!options.output.empty()) {
         std::filesystem::create_directories(options.output);

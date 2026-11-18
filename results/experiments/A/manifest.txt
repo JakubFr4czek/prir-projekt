@@ -1,0 +1,25 @@
+date=2026-11-18T14:22:47+01:00
+os=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+distribution=Ubuntu 26.04.1 LTS
+cpu=AMD Ryzen 5 8400F 6-Core Processor
+cores=12
+ram_gb=31.0
+gpu=NVIDIA GeForce RTX 4060, 621.14, 8188 MiB
+gpu_state=P2, 2400 MHz, 8251 MHz
+cxx=c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+nvcc=Build cuda_13.3.r13.3/compiler.38244171_0
+mpi=Open MPI v5.0.10
+build_type=Release
+cxx_flags= -O3 -DNDEBUG
+cuda_flags= -O3 -DNDEBUG
+cuda_arch=native
+omp_threads=default
+measured=1000 warmup=100 repeats=5 few_repeats=3
+queue_policy=no frame is dropped
+data=checksums of the frames in ../data.txt
+data=data/experiments/synthetic
+thresholds=0 50 100 200 sigma=1 radius=3
+gpu_stages=the GPU keeps its intermediate images in device memory, so its masks are compared
+at every threshold, here and on random images in tests/test_cuda.cpp
+ctest=passed
+verdict=passed (ctest passed, runs with wrong masks 0, MPI mismatches 0, CPU stage mismatches 0)

@@ -1,0 +1,2482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="154"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="DESKTOP-K2GPD5P"
+	time="33"
+	timestamp="2026-11-18T14:22:48"
+	>
+	<testcase name="PgmTest.WriteThenReadReturnsTheSameBytes" classname="PgmTest.WriteThenReadReturnsTheSameBytes" time="0.0527227" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.WriteThenReadReturnsTheSameBytes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.WriteThenReadReturnsTheSameBytes
+[       OK ] PgmTest.WriteThenReadReturnsTheSameBytes (0 ms)
+[----------] 1 test from PgmTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PgmTest.WriteLeavesOutPaddingWhenStrideIsLargerThanWidth" classname="PgmTest.WriteLeavesOutPaddingWhenStrideIsLargerThanWidth" time="0.0207938" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.WriteLeavesOutPaddingWhenStrideIsLargerThanWidth
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.WriteLeavesOutPaddingWhenStrideIsLargerThanWidth
+[       OK ] PgmTest.WriteLeavesOutPaddingWhenStrideIsLargerThanWidth (0 ms)
+[----------] 1 test from PgmTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PgmTest.ReadSkipsCommentsInTheHeader" classname="PgmTest.ReadSkipsCommentsInTheHeader" time="0.0226024" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.ReadSkipsCommentsInTheHeader
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.ReadSkipsCommentsInTheHeader
+[       OK ] PgmTest.ReadSkipsCommentsInTheHeader (0 ms)
+[----------] 1 test from PgmTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PgmTest.ReadRejectsFilesThatAreNotCompleteGray8Images" classname="PgmTest.ReadRejectsFilesThatAreNotCompleteGray8Images" time="0.0393031" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.ReadRejectsFilesThatAreNotCompleteGray8Images
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.ReadRejectsFilesThatAreNotCompleteGray8Images
+[       OK ] PgmTest.ReadRejectsFilesThatAreNotCompleteGray8Images (17 ms)
+[----------] 1 test from PgmTest (17 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (17 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PgmTest.OpenSourceReadsADirectoryInNameOrder" classname="PgmTest.OpenSourceReadsADirectoryInNameOrder" time="0.022739" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.OpenSourceReadsADirectoryInNameOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.OpenSourceReadsADirectoryInNameOrder
+[       OK ] PgmTest.OpenSourceReadsADirectoryInNameOrder (0 ms)
+[----------] 1 test from PgmTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="PgmTest.OpenSourceRejectsADirectoryWithoutFrames" classname="PgmTest.OpenSourceRejectsADirectoryWithoutFrames" time="0.0212949" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PgmTest.OpenSourceRejectsADirectoryWithoutFrames
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PgmTest
+[ RUN      ] PgmTest.OpenSourceRejectsADirectoryWithoutFrames
+[       OK ] PgmTest.OpenSourceRejectsADirectoryWithoutFrames (0 ms)
+[----------] 1 test from PgmTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussWeights.MatchReferenceTable" classname="GaussWeights.MatchReferenceTable" time="0.0231746" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussWeights.MatchReferenceTable
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussWeights
+[ RUN      ] GaussWeights.MatchReferenceTable
+[       OK ] GaussWeights.MatchReferenceTable (0 ms)
+[----------] 1 test from GaussWeights (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussWeights.SumTo256AndAreSymmetric" classname="GaussWeights.SumTo256AndAreSymmetric" time="0.0214916" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussWeights.SumTo256AndAreSymmetric
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussWeights
+[ RUN      ] GaussWeights.SumTo256AndAreSymmetric
+[       OK ] GaussWeights.SumTo256AndAreSymmetric (0 ms)
+[----------] 1 test from GaussWeights (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="ParseParams.AcceptsValidTextAndRejectsTheRest" classname="ParseParams.AcceptsValidTextAndRejectsTheRest" time="0.024478" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = ParseParams.AcceptsValidTextAndRejectsTheRest
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ParseParams
+[ RUN      ] ParseParams.AcceptsValidTextAndRejectsTheRest
+[       OK ] ParseParams.AcceptsValidTextAndRejectsTheRest (0 ms)
+[----------] 1 test from ParseParams (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Reflect101.MapsOutsideIndicesToPixelsInside" classname="Reflect101.MapsOutsideIndicesToPixelsInside" time="0.0217923" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Reflect101.MapsOutsideIndicesToPixelsInside
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Reflect101
+[ RUN      ] Reflect101.MapsOutsideIndicesToPixelsInside
+[       OK ] Reflect101.MapsOutsideIndicesToPixelsInside (0 ms)
+[----------] 1 test from Reflect101 (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussBlur.ImpulseGivesExpectedImage" classname="GaussBlur.ImpulseGivesExpectedImage" time="0.0210331" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussBlur.ImpulseGivesExpectedImage
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussBlur
+[ RUN      ] GaussBlur.ImpulseGivesExpectedImage
+[       OK ] GaussBlur.ImpulseGivesExpectedImage (0 ms)
+[----------] 1 test from GaussBlur (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussBlur.ConstantImageStaysUnchanged" classname="GaussBlur.ConstantImageStaysUnchanged" time="0.0234942" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussBlur.ConstantImageStaysUnchanged
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussBlur
+[ RUN      ] GaussBlur.ConstantImageStaysUnchanged
+[       OK ] GaussBlur.ConstantImageStaysUnchanged (1 ms)
+[----------] 1 test from GaussBlur (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussBlur.SeparablePassesMatchDirect2D" classname="GaussBlur.SeparablePassesMatchDirect2D" time="0.0227026" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussBlur.SeparablePassesMatchDirect2D
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussBlur
+[ RUN      ] GaussBlur.SeparablePassesMatchDirect2D
+[       OK ] GaussBlur.SeparablePassesMatchDirect2D (1 ms)
+[----------] 1 test from GaussBlur (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="GaussBlur.ThinImagesMatchDirect2D" classname="GaussBlur.ThinImagesMatchDirect2D" time="0.0221552" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussBlur.ThinImagesMatchDirect2D
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussBlur
+[ RUN      ] GaussBlur.ThinImagesMatchDirect2D
+[       OK ] GaussBlur.ThinImagesMatchDirect2D (0 ms)
+[----------] 1 test from GaussBlur (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Sobel.UniformNeighbourhoodGivesZero" classname="Sobel.UniformNeighbourhoodGivesZero" time="0.0228292" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Sobel.UniformNeighbourhoodGivesZero
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sobel
+[ RUN      ] Sobel.UniformNeighbourhoodGivesZero
+[       OK ] Sobel.UniformNeighbourhoodGivesZero (0 ms)
+[----------] 1 test from Sobel (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Sobel.VerticalEdgeGivesHorizontalChange" classname="Sobel.VerticalEdgeGivesHorizontalChange" time="0.0215177" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Sobel.VerticalEdgeGivesHorizontalChange
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sobel
+[ RUN      ] Sobel.VerticalEdgeGivesHorizontalChange
+[       OK ] Sobel.VerticalEdgeGivesHorizontalChange (0 ms)
+[----------] 1 test from Sobel (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Sobel.DiagonalEdgeGivesBothChanges" classname="Sobel.DiagonalEdgeGivesBothChanges" time="0.0220292" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Sobel.DiagonalEdgeGivesBothChanges
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sobel
+[ RUN      ] Sobel.DiagonalEdgeGivesBothChanges
+[       OK ] Sobel.DiagonalEdgeGivesBothChanges (0 ms)
+[----------] 1 test from Sobel (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Sobel.ReadsPixelsOutsideTheImageThroughReflect101" classname="Sobel.ReadsPixelsOutsideTheImageThroughReflect101" time="0.0207935" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Sobel.ReadsPixelsOutsideTheImageThroughReflect101
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Sobel
+[ RUN      ] Sobel.ReadsPixelsOutsideTheImageThroughReflect101
+[       OK ] Sobel.ReadsPixelsOutsideTheImageThroughReflect101 (0 ms)
+[----------] 1 test from Sobel (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Threshold.VerticalStepRespectsStrictComparison" classname="Threshold.VerticalStepRespectsStrictComparison" time="0.020726" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Threshold.VerticalStepRespectsStrictComparison
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Threshold
+[ RUN      ] Threshold.VerticalStepRespectsStrictComparison
+[       OK ] Threshold.VerticalStepRespectsStrictComparison (0 ms)
+[----------] 1 test from Threshold (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Threshold.MaskHoldsOnly0And255" classname="Threshold.MaskHoldsOnly0And255" time="0.0221571" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Threshold.MaskHoldsOnly0And255
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Threshold
+[ RUN      ] Threshold.MaskHoldsOnly0And255
+[       OK ] Threshold.MaskHoldsOnly0And255 (0 ms)
+[----------] 1 test from Threshold (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.ConstantImagesStayUnchangedWithoutEdges" classname="Pipeline.ConstantImagesStayUnchangedWithoutEdges" time="0.0220708" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.ConstantImagesStayUnchangedWithoutEdges
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.ConstantImagesStayUnchangedWithoutEdges
+[       OK ] Pipeline.ConstantImagesStayUnchangedWithoutEdges (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.VerticalStepRespectsStrictThreshold" classname="Pipeline.VerticalStepRespectsStrictThreshold" time="0.0218211" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.VerticalStepRespectsStrictThreshold
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.VerticalStepRespectsStrictThreshold
+[       OK ] Pipeline.VerticalStepRespectsStrictThreshold (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.HorizontalStepGivesTransposedMask" classname="Pipeline.HorizontalStepGivesTransposedMask" time="0.0214952" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.HorizontalStepGivesTransposedMask
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.HorizontalStepGivesTransposedMask
+[       OK ] Pipeline.HorizontalStepGivesTransposedMask (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.DiagonalStepGivesSignedDerivativesAndStrength" classname="Pipeline.DiagonalStepGivesSignedDerivativesAndStrength" time="0.0215847" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.DiagonalStepGivesSignedDerivativesAndStrength
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.DiagonalStepGivesSignedDerivativesAndStrength
+[       OK ] Pipeline.DiagonalStepGivesSignedDerivativesAndStrength (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.ImpulseInCentreCornerAndNextToBorder" classname="Pipeline.ImpulseInCentreCornerAndNextToBorder" time="0.0217121" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.ImpulseInCentreCornerAndNextToBorder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.ImpulseInCentreCornerAndNextToBorder
+[       OK ] Pipeline.ImpulseInCentreCornerAndNextToBorder (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.TwoPassesMatchDirect2DBlur" classname="Pipeline.TwoPassesMatchDirect2DBlur" time="0.0224629" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.TwoPassesMatchDirect2DBlur
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.TwoPassesMatchDirect2DBlur
+[       OK ] Pipeline.TwoPassesMatchDirect2DBlur (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.SeededNoiseMatchesReferenceNearThreshold" classname="Pipeline.SeededNoiseMatchesReferenceNearThreshold" time="0.0539708" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.SeededNoiseMatchesReferenceNearThreshold
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.SeededNoiseMatchesReferenceNearThreshold
+[       OK ] Pipeline.SeededNoiseMatchesReferenceNearThreshold (31 ms)
+[----------] 1 test from Pipeline (31 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (31 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.TinyImagesMatchReference" classname="Pipeline.TinyImagesMatchReference" time="0.0227502" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.TinyImagesMatchReference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.TinyImagesMatchReference
+[       OK ] Pipeline.TinyImagesMatchReference (0 ms)
+[----------] 1 test from Pipeline (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.OddSizesWithPaddingMatchReference" classname="Pipeline.OddSizesWithPaddingMatchReference" time="0.174639" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.OddSizesWithPaddingMatchReference
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.OddSizesWithPaddingMatchReference
+[       OK ] Pipeline.OddSizesWithPaddingMatchReference (151 ms)
+[----------] 1 test from Pipeline (151 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (151 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Pipeline.MovingEdgeAcrossFramesReusesBuffers" classname="Pipeline.MovingEdgeAcrossFramesReusesBuffers" time="0.0230951" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Pipeline.MovingEdgeAcrossFramesReusesBuffers
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Pipeline
+[ RUN      ] Pipeline.MovingEdgeAcrossFramesReusesBuffers
+[       OK ] Pipeline.MovingEdgeAcrossFramesReusesBuffers (1 ms)
+[----------] 1 test from Pipeline (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Overlay.ChangesOnlyPixelsWithMask255" classname="Overlay.ChangesOnlyPixelsWithMask255" time="0.0209963" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Overlay.ChangesOnlyPixelsWithMask255
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Overlay
+[ RUN      ] Overlay.ChangesOnlyPixelsWithMask255
+[       OK ] Overlay.ChangesOnlyPixelsWithMask255 (0 ms)
+[----------] 1 test from Overlay (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="FrameRange.EveryFrameGoesToExactlyOneProcess" classname="FrameRange.EveryFrameGoesToExactlyOneProcess" time="0.0209358" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = FrameRange.EveryFrameGoesToExactlyOneProcess
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameRange
+[ RUN      ] FrameRange.EveryFrameGoesToExactlyOneProcess
+[       OK ] FrameRange.EveryFrameGoesToExactlyOneProcess (0 ms)
+[----------] 1 test from FrameRange (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="FrameRange.MoreProcessesThanFrames" classname="FrameRange.MoreProcessesThanFrames" time="0.0216581" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = FrameRange.MoreProcessesThanFrames
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FrameRange
+[ RUN      ] FrameRange.MoreProcessesThanFrames
+[       OK ] FrameRange.MoreProcessesThanFrames (0 ms)
+[----------] 1 test from FrameRange (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/1x1_r3_t100" classname="Omp/EngineConformance.MaskEqualsSequentialReference/1x1_r3_t100" time="0.028293" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/1x1_r3_t100
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/1x1_r3_t100 (6 ms)
+[----------] 1 test from Omp/EngineConformance (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (6 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/1x37_r3_t100" classname="Omp/EngineConformance.MaskEqualsSequentialReference/1x37_r3_t100" time="0.0251559" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/1x37_r3_t100
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/1x37_r3_t100 (3 ms)
+[----------] 1 test from Omp/EngineConformance (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/37x1_r3_t100" classname="Omp/EngineConformance.MaskEqualsSequentialReference/37x1_r3_t100" time="0.0274889" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/37x1_r3_t100
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/37x1_r3_t100 (5 ms)
+[----------] 1 test from Omp/EngineConformance (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/3x2_r15_t50" classname="Omp/EngineConformance.MaskEqualsSequentialReference/3x2_r15_t50" time="0.0227052" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/3x2_r15_t50
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/3x2_r15_t50 (1 ms)
+[----------] 1 test from Omp/EngineConformance (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/9x5_r0_t399" classname="Omp/EngineConformance.MaskEqualsSequentialReference/9x5_r0_t399" time="0.0293399" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/9x5_r0_t399
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/9x5_r0_t399 (6 ms)
+[----------] 1 test from Omp/EngineConformance (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (6 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/16x9_r3_t0" classname="Omp/EngineConformance.MaskEqualsSequentialReference/16x9_r3_t0" time="0.0276654" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/16x9_r3_t0
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/16x9_r3_t0 (5 ms)
+[----------] 1 test from Omp/EngineConformance (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/64x48_r6_t60" classname="Omp/EngineConformance.MaskEqualsSequentialReference/64x48_r6_t60" time="0.0272692" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/64x48_r6_t60
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/64x48_r6_t60 (3 ms)
+[----------] 1 test from Omp/EngineConformance (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/641x479_r3_t100" classname="Omp/EngineConformance.MaskEqualsSequentialReference/641x479_r3_t100" time="0.0366487" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/641x479_r3_t100
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/641x479_r3_t100 (14 ms)
+[----------] 1 test from Omp/EngineConformance (14 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (14 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/70x40_r15_t50" classname="Omp/EngineConformance.MaskEqualsSequentialReference/70x40_r15_t50" time="0.025934" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/70x40_r15_t50
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/70x40_r15_t50 (3 ms)
+[----------] 1 test from Omp/EngineConformance (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Omp/EngineConformance.MaskEqualsSequentialReference/1279x719_r3_t100" classname="Omp/EngineConformance.MaskEqualsSequentialReference/1279x719_r3_t100" time="0.0555551" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Omp/EngineConformance.MaskEqualsSequentialReference/1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Omp/EngineConformance
+[ RUN      ] Omp/EngineConformance.MaskEqualsSequentialReference/1279x719_r3_t100
+[       OK ] Omp/EngineConformance.MaskEqualsSequentialReference/1279x719_r3_t100 (33 ms)
+[----------] 1 test from Omp/EngineConformance (33 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (33 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x1_r3_t100" time="0.535679" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x1_r3_t100 (333 ms)
+[----------] 1 test from Gpu/CudaConformance (333 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (333 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x37_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x37_r3_t100" time="0.281992" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x37_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1x37_r3_t100 (218 ms)
+[----------] 1 test from Gpu/CudaConformance (218 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (218 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_37x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_37x1_r3_t100" time="0.277717" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_37x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_37x1_r3_t100 (214 ms)
+[----------] 1 test from Gpu/CudaConformance (214 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (214 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_3x2_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_3x2_r15_t50" time="0.269175" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_3x2_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_3x2_r15_t50 (208 ms)
+[----------] 1 test from Gpu/CudaConformance (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_9x5_r0_t399" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_9x5_r0_t399" time="0.269914" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_9x5_r0_t399
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_9x5_r0_t399 (208 ms)
+[----------] 1 test from Gpu/CudaConformance (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_16x9_r3_t0" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_16x9_r3_t0" time="0.273776" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_16x9_r3_t0
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_16x9_r3_t0 (212 ms)
+[----------] 1 test from Gpu/CudaConformance (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_64x48_r6_t60" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_64x48_r6_t60" time="0.289234" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_64x48_r6_t60
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_64x48_r6_t60 (225 ms)
+[----------] 1 test from Gpu/CudaConformance (225 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (225 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_641x479_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_641x479_r3_t100" time="0.292739" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_641x479_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_641x479_r3_t100 (225 ms)
+[----------] 1 test from Gpu/CudaConformance (225 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (225 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_70x40_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_70x40_r15_t50" time="0.268977" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_70x40_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_70x40_r15_t50 (208 ms)
+[----------] 1 test from Gpu/CudaConformance (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1279x719_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/R_1279x719_r3_t100" time="0.318469" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/R_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1279x719_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/R_1279x719_r3_t100 (251 ms)
+[----------] 1 test from Gpu/CudaConformance (251 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (251 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x1_r3_t100" time="0.282738" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x1_r3_t100 (220 ms)
+[----------] 1 test from Gpu/CudaConformance (220 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (220 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x37_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x37_r3_t100" time="0.272691" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x37_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1x37_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaConformance (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_37x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_37x1_r3_t100" time="0.272351" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_37x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_37x1_r3_t100 (209 ms)
+[----------] 1 test from Gpu/CudaConformance (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_3x2_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_3x2_r15_t50" time="0.276148" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_3x2_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_3x2_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaConformance (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_9x5_r0_t399" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_9x5_r0_t399" time="0.270517" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_9x5_r0_t399
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_9x5_r0_t399 (208 ms)
+[----------] 1 test from Gpu/CudaConformance (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_16x9_r3_t0" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_16x9_r3_t0" time="0.2708" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_16x9_r3_t0
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_16x9_r3_t0 (209 ms)
+[----------] 1 test from Gpu/CudaConformance (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_64x48_r6_t60" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_64x48_r6_t60" time="0.265835" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_64x48_r6_t60
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_64x48_r6_t60 (204 ms)
+[----------] 1 test from Gpu/CudaConformance (204 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (205 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_641x479_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_641x479_r3_t100" time="0.283622" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_641x479_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_641x479_r3_t100 (220 ms)
+[----------] 1 test from Gpu/CudaConformance (220 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (220 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_70x40_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_70x40_r15_t50" time="0.273294" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_70x40_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_70x40_r15_t50 (210 ms)
+[----------] 1 test from Gpu/CudaConformance (210 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (210 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1279x719_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/S_1279x719_r3_t100" time="0.312228" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/S_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1279x719_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/S_1279x719_r3_t100 (246 ms)
+[----------] 1 test from Gpu/CudaConformance (247 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (247 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x1_r3_t100" time="0.280151" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x1_r3_t100 (218 ms)
+[----------] 1 test from Gpu/CudaConformance (218 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (218 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x37_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x37_r3_t100" time="0.283673" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x37_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1x37_r3_t100 (221 ms)
+[----------] 1 test from Gpu/CudaConformance (221 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (221 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_37x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_37x1_r3_t100" time="0.270645" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_37x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_37x1_r3_t100 (210 ms)
+[----------] 1 test from Gpu/CudaConformance (210 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_3x2_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_3x2_r15_t50" time="0.267701" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_3x2_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_3x2_r15_t50 (208 ms)
+[----------] 1 test from Gpu/CudaConformance (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_9x5_r0_t399" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_9x5_r0_t399" time="0.279679" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_9x5_r0_t399
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_9x5_r0_t399 (218 ms)
+[----------] 1 test from Gpu/CudaConformance (218 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (218 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_16x9_r3_t0" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_16x9_r3_t0" time="0.276818" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_16x9_r3_t0
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_16x9_r3_t0 (214 ms)
+[----------] 1 test from Gpu/CudaConformance (214 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (214 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_64x48_r6_t60" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_64x48_r6_t60" time="0.280263" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_64x48_r6_t60
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_64x48_r6_t60 (217 ms)
+[----------] 1 test from Gpu/CudaConformance (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_641x479_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_641x479_r3_t100" time="0.288662" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_641x479_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_641x479_r3_t100 (223 ms)
+[----------] 1 test from Gpu/CudaConformance (223 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (223 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_70x40_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_70x40_r15_t50" time="0.280807" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_70x40_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_70x40_r15_t50 (217 ms)
+[----------] 1 test from Gpu/CudaConformance (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1279x719_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1279x719_r3_t100" time="0.313939" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1279x719_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F1_1279x719_r3_t100 (248 ms)
+[----------] 1 test from Gpu/CudaConformance (248 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (248 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x1_r3_t100" time="0.275669" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x1_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaConformance (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x37_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x37_r3_t100" time="0.277866" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x37_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1x37_r3_t100 (214 ms)
+[----------] 1 test from Gpu/CudaConformance (214 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (214 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_37x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_37x1_r3_t100" time="0.28113" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_37x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_37x1_r3_t100 (217 ms)
+[----------] 1 test from Gpu/CudaConformance (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_3x2_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_3x2_r15_t50" time="0.277293" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_3x2_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_3x2_r15_t50 (215 ms)
+[----------] 1 test from Gpu/CudaConformance (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_9x5_r0_t399" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_9x5_r0_t399" time="0.279591" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_9x5_r0_t399
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_9x5_r0_t399 (216 ms)
+[----------] 1 test from Gpu/CudaConformance (216 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (216 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_16x9_r3_t0" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_16x9_r3_t0" time="0.277608" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_16x9_r3_t0
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_16x9_r3_t0 (215 ms)
+[----------] 1 test from Gpu/CudaConformance (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_64x48_r6_t60" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_64x48_r6_t60" time="0.276113" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_64x48_r6_t60
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_64x48_r6_t60 (215 ms)
+[----------] 1 test from Gpu/CudaConformance (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_641x479_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_641x479_r3_t100" time="0.288066" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_641x479_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_641x479_r3_t100 (223 ms)
+[----------] 1 test from Gpu/CudaConformance (223 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (223 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_70x40_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_70x40_r15_t50" time="0.26942" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_70x40_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_70x40_r15_t50 (207 ms)
+[----------] 1 test from Gpu/CudaConformance (207 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (207 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1279x719_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1279x719_r3_t100" time="0.319978" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1279x719_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F2_1279x719_r3_t100 (254 ms)
+[----------] 1 test from Gpu/CudaConformance (254 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (254 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x1_r3_t100" time="0.278861" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x1_r3_t100 (215 ms)
+[----------] 1 test from Gpu/CudaConformance (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x37_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x37_r3_t100" time="0.282073" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x37_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1x37_r3_t100 (219 ms)
+[----------] 1 test from Gpu/CudaConformance (219 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (219 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_37x1_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_37x1_r3_t100" time="0.275855" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_37x1_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_37x1_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaConformance (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_3x2_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_3x2_r15_t50" time="0.280174" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_3x2_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_3x2_r15_t50 (215 ms)
+[----------] 1 test from Gpu/CudaConformance (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_9x5_r0_t399" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_9x5_r0_t399" time="0.278734" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_9x5_r0_t399
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_9x5_r0_t399 (217 ms)
+[----------] 1 test from Gpu/CudaConformance (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_16x9_r3_t0" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_16x9_r3_t0" time="0.277042" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_16x9_r3_t0
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_16x9_r3_t0 (216 ms)
+[----------] 1 test from Gpu/CudaConformance (216 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (216 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_64x48_r6_t60" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_64x48_r6_t60" time="0.274585" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_64x48_r6_t60
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_64x48_r6_t60 (212 ms)
+[----------] 1 test from Gpu/CudaConformance (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_641x479_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_641x479_r3_t100" time="0.287438" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_641x479_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_641x479_r3_t100 (223 ms)
+[----------] 1 test from Gpu/CudaConformance (223 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (223 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_70x40_r15_t50" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_70x40_r15_t50" time="0.274139" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_70x40_r15_t50
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_70x40_r15_t50 (214 ms)
+[----------] 1 test from Gpu/CudaConformance (214 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (214 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1279x719_r3_t100" classname="Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1279x719_r3_t100" time="0.315382" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaConformance
+[ RUN      ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1279x719_r3_t100
+[       OK ] Gpu/CudaConformance.MaskEqualsSequentialReference/F3_1279x719_r3_t100 (250 ms)
+[----------] 1 test from Gpu/CudaConformance (250 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (250 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x1_r3_t100" time="0.272843" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x1_r3_t100 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x37_r3_t100" time="0.287028" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1x37_r3_t100 (222 ms)
+[----------] 1 test from Gpu/CudaTiles (222 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (222 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_37x1_r3_t100" time="0.275734" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_37x1_r3_t100 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_3x2_r15_t50" time="0.280602" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_3x2_r15_t50 (219 ms)
+[----------] 1 test from Gpu/CudaTiles (219 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (219 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_9x5_r0_t399" time="0.282488" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_9x5_r0_t399 (217 ms)
+[----------] 1 test from Gpu/CudaTiles (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_16x9_r3_t0" time="0.283111" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_16x9_r3_t0 (218 ms)
+[----------] 1 test from Gpu/CudaTiles (218 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (218 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_64x48_r6_t60" time="0.274193" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_64x48_r6_t60 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_641x479_r3_t100" time="0.289853" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_641x479_r3_t100 (227 ms)
+[----------] 1 test from Gpu/CudaTiles (227 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (227 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_70x40_r15_t50" time="0.27408" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_70x40_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1279x719_r3_t100" time="0.316308" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_16x16_1279x719_r3_t100 (250 ms)
+[----------] 1 test from Gpu/CudaTiles (250 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (250 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x1_r3_t100" time="0.270175" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x1_r3_t100 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x37_r3_t100" time="0.273909" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1x37_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_37x1_r3_t100" time="0.277226" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_37x1_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_3x2_r15_t50" time="0.285352" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_3x2_r15_t50 (219 ms)
+[----------] 1 test from Gpu/CudaTiles (219 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (219 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_9x5_r0_t399" time="0.275112" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_9x5_r0_t399 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_16x9_r3_t0" time="0.27356" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_16x9_r3_t0 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_64x48_r6_t60" time="0.277989" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_64x48_r6_t60 (214 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_641x479_r3_t100" time="0.286027" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_641x479_r3_t100 (224 ms)
+[----------] 1 test from Gpu/CudaTiles (224 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (224 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_70x40_r15_t50" time="0.278188" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_70x40_r15_t50 (216 ms)
+[----------] 1 test from Gpu/CudaTiles (216 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (216 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1279x719_r3_t100" time="0.313864" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_32x8_1279x719_r3_t100 (246 ms)
+[----------] 1 test from Gpu/CudaTiles (246 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (246 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x1_r3_t100" time="0.273353" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x1_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x37_r3_t100" time="0.275825" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1x37_r3_t100 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_37x1_r3_t100" time="0.271571" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_37x1_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_3x2_r15_t50" time="0.274024" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_3x2_r15_t50 (210 ms)
+[----------] 1 test from Gpu/CudaTiles (210 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (210 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_9x5_r0_t399" time="0.285926" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_9x5_r0_t399 (210 ms)
+[----------] 1 test from Gpu/CudaTiles (210 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (210 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_16x9_r3_t0" time="0.277269" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_16x9_r3_t0 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_64x48_r6_t60" time="0.277788" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_64x48_r6_t60 (215 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_641x479_r3_t100" time="0.286861" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_641x479_r3_t100 (224 ms)
+[----------] 1 test from Gpu/CudaTiles (224 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (224 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_70x40_r15_t50" time="0.280398" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_70x40_r15_t50 (217 ms)
+[----------] 1 test from Gpu/CudaTiles (217 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (217 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1279x719_r3_t100" time="0.316326" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F2_64x8_1279x719_r3_t100 (249 ms)
+[----------] 1 test from Gpu/CudaTiles (250 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (250 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x1_r3_t100" time="0.275599" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x1_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x37_r3_t100" time="0.276388" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1x37_r3_t100 (214 ms)
+[----------] 1 test from Gpu/CudaTiles (214 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (214 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_37x1_r3_t100" time="0.277984" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_37x1_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_3x2_r15_t50" time="0.271707" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_3x2_r15_t50 (208 ms)
+[----------] 1 test from Gpu/CudaTiles (208 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (208 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_9x5_r0_t399" time="0.270028" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_9x5_r0_t399 (206 ms)
+[----------] 1 test from Gpu/CudaTiles (206 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (206 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_16x9_r3_t0" time="0.27404" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_16x9_r3_t0 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_64x48_r6_t60" time="0.277982" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_64x48_r6_t60 (215 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_641x479_r3_t100" time="0.299441" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_641x479_r3_t100 (234 ms)
+[----------] 1 test from Gpu/CudaTiles (234 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (234 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_70x40_r15_t50" time="0.275014" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_70x40_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1279x719_r3_t100" time="0.316194" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_16x16_1279x719_r3_t100 (249 ms)
+[----------] 1 test from Gpu/CudaTiles (249 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (249 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x1_r3_t100" time="0.27411" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x1_r3_t100 (210 ms)
+[----------] 1 test from Gpu/CudaTiles (210 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (210 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x37_r3_t100" time="0.272856" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1x37_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_37x1_r3_t100" time="0.274813" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_37x1_r3_t100 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_3x2_r15_t50" time="0.277145" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_3x2_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_9x5_r0_t399" time="0.273163" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_9x5_r0_t399 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_16x9_r3_t0" time="0.274179" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_16x9_r3_t0 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_64x48_r6_t60" time="0.277717" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_64x48_r6_t60 (215 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_641x479_r3_t100" time="0.289201" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_641x479_r3_t100 (223 ms)
+[----------] 1 test from Gpu/CudaTiles (223 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (223 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_70x40_r15_t50" time="0.276527" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_70x40_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1279x719_r3_t100" time="0.316865" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_32x8_1279x719_r3_t100 (250 ms)
+[----------] 1 test from Gpu/CudaTiles (250 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (250 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x1_r3_t100" time="0.277645" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x1_r3_t100 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x37_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x37_r3_t100" time="0.272008" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x37_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x37_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1x37_r3_t100 (211 ms)
+[----------] 1 test from Gpu/CudaTiles (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (211 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_37x1_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_37x1_r3_t100" time="0.275776" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_37x1_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_37x1_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_37x1_r3_t100 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_3x2_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_3x2_r15_t50" time="0.273566" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_3x2_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_3x2_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_3x2_r15_t50 (212 ms)
+[----------] 1 test from Gpu/CudaTiles (212 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (212 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_9x5_r0_t399" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_9x5_r0_t399" time="0.274391" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_9x5_r0_t399
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_9x5_r0_t399
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_9x5_r0_t399 (213 ms)
+[----------] 1 test from Gpu/CudaTiles (213 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (213 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_16x9_r3_t0" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_16x9_r3_t0" time="0.279065" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_16x9_r3_t0
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_16x9_r3_t0
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_16x9_r3_t0 (215 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_64x48_r6_t60" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_64x48_r6_t60" time="0.272804" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_64x48_r6_t60
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_64x48_r6_t60
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_64x48_r6_t60 (209 ms)
+[----------] 1 test from Gpu/CudaTiles (209 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (209 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_641x479_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_641x479_r3_t100" time="0.290742" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_641x479_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_641x479_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_641x479_r3_t100 (226 ms)
+[----------] 1 test from Gpu/CudaTiles (226 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (226 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_70x40_r15_t50" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_70x40_r15_t50" time="0.279167" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_70x40_r15_t50
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_70x40_r15_t50
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_70x40_r15_t50 (215 ms)
+[----------] 1 test from Gpu/CudaTiles (215 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (215 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1279x719_r3_t100" classname="Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1279x719_r3_t100" time="0.310286" status="run">
+		<properties/>
+		<system-out>Running main() from /home/fraczek/prir-projekt/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1279x719_r3_t100
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Gpu/CudaTiles
+[ RUN      ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1279x719_r3_t100
+[       OK ] Gpu/CudaTiles.MaskEqualsSequentialReference/F3_64x8_1279x719_r3_t100 (246 ms)
+[----------] 1 test from Gpu/CudaTiles (246 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (246 ms total)
+[  PASSED  ] 1 test.
+</system-out>
+	</testcase>
+	<testcase name="mpi_4_procs" classname="mpi_4_procs" time="1.0299" status="run">
+		<properties/>
+		<system-out>[NON-XML-CHAR-0x1B][0;32m[==========] [NON-XML-CHAR-0x1B][mRunning 2 tests from 1 test suite.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][mGlobal test environment set-up.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][m2 tests from Mpi
+[NON-XML-CHAR-0x1B][0;32m[ RUN      ] [NON-XML-CHAR-0x1B][mMpi.BroadcastWeightsAreIdenticalOnEveryProcess
+[NON-XML-CHAR-0x1B][0;32m[==========] [NON-XML-CHAR-0x1B][mRunning 2 tests from 1 test suite.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][mGlobal test environment set-up.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][m2 tests from Mpi
+[NON-XML-CHAR-0x1B][0;32m[ RUN      ] [NON-XML-CHAR-0x1B][mMpi.BroadcastWeightsAreIdenticalOnEveryProcess
+[NON-XML-CHAR-0x1B][0;32m[==========] [NON-XML-CHAR-0x1B][mRunning 2 tests from 1 test suite.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][mGlobal test environment set-up.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][m2 tests from Mpi
+[NON-XML-CHAR-0x1B][0;32m[ RUN      ] [NON-XML-CHAR-0x1B][mMpi.BroadcastWeightsAreIdenticalOnEveryProcess
+[NON-XML-CHAR-0x1B][0;32m[==========] [NON-XML-CHAR-0x1B][mRunning 2 tests from 1 test suite.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][mGlobal test environment set-up.
+[NON-XML-CHAR-0x1B][0;32m[----------] [NON-XML-CHAR-0x1B][m2 tests from Mpi
+[NON-XML-CHAR-0x1B][0;32m[ RUN      ] [NON-XML-CHAR-0x1B][mMpi.BroadcastWeightsAreIdenticalOnEveryProcess
+[NON-XML-CHAR-0x1B][0;32m[       OK ] [NON-XML-CHAR-0x1B][mMpi.BroadcastWeightsAreIdenticalOnEveryProcess (0 ms)
+[NON-XML-CHAR-0x1B][0;32m[ RUN      ] [NON-XML-CHAR-0x1B][mMpi.FrameRangesOfAllProcessesSum...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

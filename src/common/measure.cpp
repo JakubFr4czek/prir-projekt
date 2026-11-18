@@ -8,6 +8,7 @@
 #include <stdexcept>
 
 #include "pipeline/frame_source.hpp"
+#include "pipeline/pgm.hpp"
 #include "pipeline/pipeline.hpp"
 
 namespace {
@@ -45,6 +46,8 @@ bool parse_measure_option(const std::string& name, const std::string& value, Mea
         m.frames = to_count(name, value);
     } else if (name == "--warmup") {
         m.warmup = to_count(name, value);
+    } else if (name == "--reference") {
+        m.reference = value;
     } else if (name == "--run-id") {
         if (value.empty() || value.find_first_of(",\n") != std::string::npos)
             throw std::invalid_argument("--run-id must be non-empty and contain no comma or newline");
@@ -66,13 +69,14 @@ void append_csv(const MeasureOptions& m, const RunInfo& run, const std::vector<F
     std::ofstream out(m.csv, std::ios::app);
     out << std::setprecision(9);  // keeps 0.1 µs in times of long runs
     if (is_new)
-        out << "run_id,frame_id,warmup,engine,variant,width,height,sigma,radius,threshold,workers,hz,"
-               "available_ms,ready_ms,latency_ms,compute_ms,gpu_ms,diff_pixels,dropped\n";
+        out << "run_id,frame_id,warmup,engine,variant,tile,width,height,sigma,radius,threshold,workers,hz,"
+               "available_ms,ready_ms,latency_ms,wait_ms,compute_ms,gpu_ms,diff_pixels,dropped\n";
     for (const FrameRecord& r : records) {
         out << m.run_id << ',' << r.frame_id << ',' << (r.warmup ? 1 : 0) << ',' << run.engine << ','
-            << run.variant << ',' << run.width << ',' << run.height << ',' << run.sigma << ',' << run.radius
-            << ',' << run.threshold << ',' << run.workers << ',' << m.hz << ',' << r.available_ms << ','
-            << r.ready_ms << ',' << r.ready_ms - r.available_ms << ',' << r.compute_ms << ',';
+            << run.variant << ',' << run.tile << ',' << run.width << ',' << run.height << ',' << run.sigma
+            << ',' << run.radius << ',' << run.threshold << ',' << run.workers << ',' << m.hz << ','
+            << r.available_ms << ',' << r.ready_ms << ',' << r.ready_ms - r.available_ms << ',' << r.wait_ms
+            << ',' << r.compute_ms << ',';
         if (r.gpu_ms >= 0) out << r.gpu_ms;
         out << ',' << r.diff_pixels << ",0\n";
     }
@@ -94,7 +98,18 @@ std::vector<Image<uint8_t>> load_frames(const std::filesystem::path& input) {
     return frames;
 }
 
-std::vector<Image<uint8_t>> reference_masks(const Params& p, const std::vector<Image<uint8_t>>& frames) {
+std::vector<Image<uint8_t>> reference_masks(const Params& p, const std::vector<Image<uint8_t>>& frames,
+                                            const std::filesystem::path& directory) {
+    if (!directory.empty()) {
+        std::vector<Image<uint8_t>> masks;
+        for (std::size_t i = 0; i < frames.size(); ++i) {
+            masks.push_back(read_pgm(directory / mask_name(i)));
+            if (masks.back().width != frames[i].width || masks.back().height != frames[i].height)
+                throw std::runtime_error("the reference mask " + mask_name(i) +
+                                         " differs in size from its frame");
+        }
+        return masks;
+    }
     Workspace ws(frames.front().width, frames.front().height);
     std::vector<Image<uint8_t>> masks;
     for (const Image<uint8_t>& frame : frames) {
@@ -102,6 +117,14 @@ std::vector<Image<uint8_t>> reference_masks(const Params& p, const std::vector<I
         process_frame_seq(p, frame.view(), masks.back().view(), ws);
     }
     return masks;
+}
+
+void check_reference(const std::filesystem::path& directory, std::size_t count) {
+    if (directory.empty()) return;
+    for (std::size_t i = 0; i < count; ++i)
+        if (!std::filesystem::exists(directory / mask_name(i)))
+            throw std::runtime_error("the reference directory " + directory.string() + " has no " +
+                                     mask_name(i));
 }
 
 int64_t count_differences(ImageView<const uint8_t> a, ImageView<const uint8_t> b) {

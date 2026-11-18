@@ -5,6 +5,7 @@
 #   REPEATS=3 MEASURED=500 scripts/run_measurements.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/lib.sh
 
 BUILD=${BUILD:-build}                    # build directory with pipeline (and pipeline_cuda)
 FRAMES_DIR=${FRAMES_DIR:-data/gray}      # frames measured per engine, read into RAM first
@@ -29,34 +30,12 @@ grep -q '^PIPELINE_WITH_CUDA:BOOL=ON' "$BUILD/CMakeCache.txt" && has_cuda=1
 mkdir -p "$OUT"
 csv="$OUT/frames.csv"
 
-# Numbers alone are not comparable without the machine and software that produced them.
-cache() { grep -m1 "^$1:" "$BUILD/CMakeCache.txt" | cut -d= -f2- || true; }
+write_machine_manifest "$OUT/manifest.txt"
 {
-    echo "date=$(date -Iseconds)"
-    echo "commit=$(git rev-parse HEAD)$(git diff --quiet HEAD -- . ':!results' || echo -dirty)"
-    echo "os=$(uname -srm)"
-    echo "distribution=$( (. /etc/os-release 2>/dev/null && echo "$PRETTY_NAME") ||
-                          sw_vers -productVersion 2>/dev/null || true)"
-    echo "cpu=$( (grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2- | xargs) ||
-                 sysctl -n machdep.cpu.brand_string)"
-    echo "cores=$(getconf _NPROCESSORS_ONLN)"
-    echo "ram_gb=$(awk '/MemTotal/ {printf "%.1f", $2 / 1048576}' /proc/meminfo 2>/dev/null ||
-                   sysctl -n hw.memsize | awk '{printf "%.1f", $1 / 1073741824}')"
-    echo "gpu=$(nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader 2>/dev/null ||
-                 echo none)"
-    echo "cxx=$("$(cache CMAKE_CXX_COMPILER)" --version | head -1)"
-    echo "nvcc=$(command -v nvcc > /dev/null && nvcc --version | tail -1 || echo none)"
-    echo "mpi=$( (ompi_info --version 2>/dev/null || mpirun --version 2>/dev/null) |
-                 grep -m1 -iE 'mpi.*[0-9]' || echo unknown)"
-    echo "build_type=$(cache CMAKE_BUILD_TYPE)"
-    echo "cxx_flags=$(cache CMAKE_CXX_FLAGS) $(cache CMAKE_CXX_FLAGS_RELEASE)"
-    echo "cuda_flags=$(cache CMAKE_CUDA_FLAGS) $(cache CMAKE_CUDA_FLAGS_RELEASE)"
-    echo "cuda_arch=$(cache PIPELINE_CUDA_ARCH)"
-    echo "omp_threads=${OMP_NUM_THREADS:-default}"
     echo "frames_dir=$FRAMES_DIR measured=$MEASURED warmup=$WARMUP repeats=$REPEATS"
     echo "camera_hz=$CAMERA_HZ camera_repeats=$CAMERA_REPEATS"
     echo "queue_policy=no frame is dropped"
-} > "$OUT/manifest.txt"
+} >> "$OUT/manifest.txt"
 
 # One configuration per line: run name, then the program and its options.
 configs=("seq $BUILD/pipeline --engine seq" "omp $BUILD/pipeline --engine omp")
@@ -70,23 +49,8 @@ if [ "$has_cuda" = 1 ]; then
     camera+=("cuda-F3-s2 $BUILD/pipeline_cuda --variant F3 --slots 2")
 fi
 
-# Runs every configuration once per repeat, in a different random order each time, so that a slow
-# phase of the machine does not always hit the same variant.
-run_all() {
-    local hz=$1 repeats=$2; shift 2
-    for ((r = 1; r <= repeats; ++r)); do
-        printf '%s\n' "$@" |
-        awk -v r="$r" -v hz="$hz" 'BEGIN { srand(r * 7919 + hz) } { print rand() "\t" $0 }' |
-        sort | cut -f2- |
-        while read -r name program args; do
-            echo "hz=$hz repeat $r/$repeats: $name"
-            "$program" $args --input "$FRAMES_DIR" --csv "$csv" --frames "$MEASURED" --warmup "$WARMUP" \
-                --hz "$hz" --run-id "$name-hz$hz-r$r" > /dev/null
-        done
-    done
-}
-run_all 0 "$REPEATS" "${configs[@]}"
-run_all "$CAMERA_HZ" "$CAMERA_REPEATS" "${camera[@]}"
+run_configs "$FRAMES_DIR" "$csv" "$MEASURED" "$WARMUP" 0 "$REPEATS" "${configs[@]}"
+run_configs "$FRAMES_DIR" "$csv" "$MEASURED" "$WARMUP" "$CAMERA_HZ" "$CAMERA_REPEATS" "${camera[@]}"
 
 # The whole pipeline: decoding the video, the engine, the masks and the overlay video.
 echo "engine,variant,run,frames,wall_s,fps" > "$OUT/pipeline.csv"

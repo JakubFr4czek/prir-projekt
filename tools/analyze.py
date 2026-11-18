@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Summarizes a measurement run made by scripts/run_measurements.sh, e.g.
-`python3 tools/analyze.py results/<run>`.
+"""Summarizes a directory with the per-frame CSV of a measurement run, made by
+scripts/run_measurements.sh or by a stage of scripts/run_experiments.sh, e.g.
+`python3 tools/analyze.py results/<run>` or `python3 tools/analyze.py results/<run>/B/crowd_run`.
 
-Every run (one row of frames.csv per frame) gives P50, P95, maximum latency, the computation FPS and
-the number of late frames; warm-up frames are left out, except that wrong masks among them are
-counted separately. These values are saved per run as runs.csv. Runs of the same configuration are
-then summarized by the median and the range (min..max) of those values; the range is not a
-confidence interval. The pipeline FPS comes from pipeline.csv. The result is printed and saved as summary.csv.
+Every run (one row of frames.csv per frame) gives P50, P95, maximum latency, the computation FPS,
+the throughput of the whole run, the P95 of the queue wait and the number of late frames; warm-up
+frames are left out, except that wrong masks among them are counted separately. These values are
+saved per run as runs.csv. Runs of the same configuration (engine, variant, tile, workers, rate of
+frames, size and filter settings) are then summarized by the median and the range (min..max) of
+those values; the range is not a confidence interval. The pipeline FPS comes from pipeline.csv. The
+result is printed and saved as summary.csv.
 """
 
 import csv
@@ -33,18 +36,19 @@ def summarize_run(rows):
     latency = np.array([float(r["latency_ms"]) for r in measured])
     first = rows[0]
     hz = float(first["hz"])
+    # Throughput of the whole run, transfers and host work included, which is comparable between any
+    # numbers of slots. Under camera emulation it only repeats the camera rate, so it is not given.
+    span_ms = max(float(r["ready_ms"]) for r in measured) - min(float(r["available_ms"]) for r in measured)
+    throughput = 1000 * len(measured) / span_ms if hz == 0 else None
     # Frames that overlap in time (several GPU slots) must not have their computation times added
-    # up; then the computation FPS is the number of frames over the duration of the run.
-    # Under camera emulation that duration only shows the camera rate, so it is not given.
+    # up; then the computation FPS is the throughput.
     overlapping = first["engine"] == "cuda" and int(first["workers"]) > 1
     if not overlapping:
         fps_basis, fps_compute = "sum_C", 1000 * len(measured) / sum(float(r["compute_ms"]) for r in measured)
-    elif hz == 0:
-        start = min(float(r["available_ms"]) for r in measured)
-        span_ms = max(float(r["ready_ms"]) for r in measured) - start
-        fps_basis, fps_compute = "span", 1000 * len(measured) / span_ms
     else:
-        fps_basis, fps_compute = "-", None
+        fps_basis, fps_compute = ("span", throughput) if hz == 0 else ("-", None)
+    # Older runs have no queue column.
+    wait = np.array([float(r.get("wait_ms") or 0) for r in measured])
     return {
         "frames": len(measured),
         "p50": float(np.percentile(latency, 50, method="inverted_cdf")),
@@ -52,6 +56,8 @@ def summarize_run(rows):
         "max": float(latency.max()),
         "fps_compute": fps_compute,
         "fps_basis": fps_basis,
+        "fps_throughput": throughput,
+        "wait_p95": p95(wait),
         "late": int((latency > 1000 / hz).sum()) if hz > 0 else 0,
         "wrong": sum(int(r["diff_pixels"]) > 0 for r in measured),
         "wrong_warmup": sum(int(r["diff_pixels"]) > 0 for r in rows if r["warmup"] != "0"),
@@ -60,8 +66,9 @@ def summarize_run(rows):
     }
 
 
-RUN_FIELDS = ["frames", "p50", "p95", "max", "fps_compute", "fps_basis", "late", "wrong", "wrong_warmup",
-              "dropped", "first_ms"]
+KEY_FIELDS = ["engine", "variant", "tile", "workers", "hz", "size", "sigma", "radius", "threshold"]
+RUN_FIELDS = ["frames", "p50", "p95", "max", "fps_compute", "fps_basis", "fps_throughput", "wait_p95", "late",
+              "wrong", "wrong_warmup", "dropped", "first_ms"]
 
 
 def describe(values):
@@ -88,25 +95,34 @@ def main():
     per_run = []
     for run_id, rows in runs.items():
         r = rows[0]
-        key = (r["engine"], r["variant"] or "-", r["workers"], r["hz"], f'{r["width"]}x{r["height"]}')
+        # Runs older than the tile column have no tile and are shown with "-".
+        key = (r["engine"], r["variant"] or "-", r.get("tile") or "-", r["workers"], r["hz"],
+               f'{r["width"]}x{r["height"]}', r["sigma"], r["radius"], r["threshold"])
         summary = summarize_run(rows)
         configs[key].append(summary)
         per_run.append([run_id, *key] + [summary[k] for k in RUN_FIELDS])
 
     with open(run_dir / "runs.csv", "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["run_id", "engine", "variant", "workers", "hz", "size", *RUN_FIELDS])
+        writer.writerow(["run_id", *KEY_FIELDS, *RUN_FIELDS])
         writer.writerows(per_run)
 
-    header = ["engine", "variant", "workers", "hz", "size", "runs", "frames_per_run", "p50_ms", "p95_ms",
-              "max_ms", "fps_compute", "fps_basis", "late_frames", "wrong_frames", "wrong_warmup_frames",
+    header = [*KEY_FIELDS, "runs", "frames_per_run", "p50_ms", "p95_ms", "max_ms", "fps_compute", "fps_basis",
+              "fps_throughput", "wait_p95_ms", "late_frames", "wrong_frames", "wrong_warmup_frames",
               "dropped", "first_frame_ms"]
     table = []
-    for key in sorted(configs, key=lambda k: (float(k[3]), k[0], k[1], int(k[2]))):
+    # Camera rate first, then the image size and the radius, then the configuration.
+    def order(key):
+        width, height = key[5].split("x")
+        return float(key[4]), int(width) * int(height), int(key[7]), key[0], key[1], key[2], int(key[3])
+
+    for key in sorted(configs, key=order):
         s = configs[key]
         table.append(list(key) + [len(s), s[0]["frames"], describe([x["p50"] for x in s]),
                                   describe([x["p95"] for x in s]), describe([x["max"] for x in s]),
                                   describe([x["fps_compute"] for x in s]), s[0]["fps_basis"],
+                                  describe([x["fps_throughput"] for x in s]),
+                                  describe([x["wait_p95"] for x in s]),
                                   sum(x["late"] for x in s), sum(x["wrong"] for x in s),
                                   sum(x["wrong_warmup"] for x in s), sum(x["dropped"] for x in s),
                                   describe([x["first_ms"] for x in s])])
