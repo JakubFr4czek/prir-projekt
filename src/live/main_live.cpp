@@ -156,13 +156,38 @@ std::string status_line(double fps, double latency_ms, long dropped, uint32_t th
 void run(Options options) {
     cv::VideoCapture capture;
     if (options.camera) {
+#ifdef __linux__
+        // On Linux OpenCV tries GStreamer first, which ignores the format asked for below, so the
+        // camera is opened directly through V4L2.
+        capture.open(*options.camera, cv::CAP_V4L2);
+#else
         capture.open(*options.camera);
+#endif
+        // USB cameras usually offer raw YUYV and compressed MJPG. OpenCV asks for YUYV, which needs
+        // several times more bandwidth, so at higher resolutions, or over a USB link forwarded into
+        // WSL, it gives fewer frames or none at all. A camera without MJPG keeps its own format.
+        capture.set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'));
         if (options.width > 0) capture.set(cv::CAP_PROP_FRAME_WIDTH, options.width);
         if (options.height > 0) capture.set(cv::CAP_PROP_FRAME_HEIGHT, options.height);
     } else {
         capture.open(options.file);
     }
     if (!capture.isOpened()) throw std::runtime_error("cannot open the camera or the file");
+    const Engine engine = find_engine(options.engine, options.variant);
+
+    // The first call of an engine is slow: the CUDA engine creates its context and buffers then,
+    // which takes a few hundred milliseconds. It is made on a blank frame of the reported size
+    // before the first read, because a camera on Linux starts sending frames at the first read and
+    // the frames sent during this call would be dropped.
+    const int w = static_cast<int>(capture.get(cv::CAP_PROP_FRAME_WIDTH));
+    const int h = static_cast<int>(capture.get(cv::CAP_PROP_FRAME_HEIGHT));
+    if (w > 0 && h > 0) {
+        const cv::Mat blank(h, w, CV_8UC1, cv::Scalar(0));
+        cv::Mat out(h, w, CV_8UC1);
+        Workspace warmup(w, h);
+        engine(options.params, GrayIn{blank.data, w, h, static_cast<std::ptrdiff_t>(blank.step)},
+               GrayOut{out.data, w, h, static_cast<std::ptrdiff_t>(out.step)}, warmup);
+    }
 
     // The first frame is read before the camera thread starts, because a camera may deliver another
     // resolution than requested, and the buffers are allocated for the one it really gives.
@@ -172,7 +197,6 @@ void run(Options options) {
     cv::Mat gray(H, W, CV_8UC1), mask(H, W, CV_8UC1);
     Workspace ws(W, H);
     const GrayOut mask_view{mask.data, W, H, static_cast<std::ptrdiff_t>(mask.step)};
-    const Engine engine = find_engine(options.engine, options.variant);
 
     // A file is played at the tempo of the recording, so that it behaves like a camera.
     LatestFrame latest;
@@ -232,8 +256,14 @@ void run(Options options) {
 
         if (!show_mask) bgr.setTo(cv::Scalar(120, 255, 0), mask);  // edge color RGB (0, 255, 120) as BGR
         cv::Mat& view = show_mask ? mask : bgr;
-        cv::putText(view, status_line(fps, latency, latest.dropped(), options.params.threshold), {16, 36},
-                    cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(255, 255, 255), 2);
+        // White text on a black box, so that it stays readable over the white edges of the mask.
+        const std::string status = status_line(fps, latency, latest.dropped(), options.params.threshold);
+        const cv::Point origin{16, 36};
+        int baseline = 0;
+        const cv::Size text = cv::getTextSize(status, cv::FONT_HERSHEY_SIMPLEX, 0.8, 2, &baseline);
+        cv::rectangle(view, origin + cv::Point(-8, -text.height - 8),
+                      origin + cv::Point(text.width + 8, baseline + 8), cv::Scalar::all(0), cv::FILLED);
+        cv::putText(view, status, origin, cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(255, 255, 255), 2);
         cv::imshow("pipeline_live", view);
 
         const int key = cv::waitKey(1) & 0xFF;
