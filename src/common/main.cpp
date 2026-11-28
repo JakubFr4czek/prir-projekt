@@ -1,26 +1,67 @@
+#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
 #include "pipeline/frame_source.hpp"
 #include "pipeline/pgm.hpp"
+#include "pipeline/pipeline.hpp"
 
 namespace {
 
+// Without --radius the radius follows from sigma as ceil(3σ), which covers almost the whole
+// Gaussian bell.
 struct Options {
     std::filesystem::path input;
     std::filesystem::path dump_frames;
+    std::filesystem::path output;
+    std::filesystem::path dump_stages;
+    std::string engine = "seq";
+    double sigma = 1.0;
+    std::optional<int> radius;
+    uint32_t threshold = 100;
 };
 
 std::runtime_error usage_error(const std::string& problem) {
-    return std::runtime_error(problem + "\nusage: pipeline --input <video file or directory of PGM frames> "
-                                        "--dump-frames <directory>");
+    return std::runtime_error(
+        problem +
+        "\nusage: pipeline --input <video file or directory of PGM frames> --dump-frames <directory>"
+        "\n       pipeline --input <...> --output <directory> [--engine seq] [--sigma 1]"
+        "\n                [--radius ceil(3*sigma)] [--threshold 100] [--dump-stages <directory>]");
+}
+
+// std::stod and std::stoul accept trailing garbage such as "3x", so the whole value is checked.
+double parse_double(const std::string& name, const std::string& value) {
+    std::size_t used = 0;
+    double result = 0;
+    try {
+        result = std::stod(value, &used);
+    } catch (const std::exception&) {
+        used = 0;
+    }
+    if (used == 0 || used != value.size() || !std::isfinite(result))
+        throw usage_error("invalid value of " + name + ": " + value);
+    return result;
+}
+
+long parse_integer(const std::string& name, const std::string& value) {
+    std::size_t used = 0;
+    long result = 0;
+    try {
+        result = std::stol(value, &used);
+    } catch (const std::exception&) {
+        used = 0;
+    }
+    if (used == 0 || used != value.size()) throw usage_error("invalid value of " + name + ": " + value);
+    return result;
 }
 
 // Every option is followed by exactly one value.
@@ -29,23 +70,42 @@ Options parse_options(int argc, char** argv) {
     for (int i = 1; i < argc; i += 2) {
         const std::string name = argv[i];
         if (i + 1 == argc) throw usage_error("missing value for " + name);
+        const std::string value = argv[i + 1];
         if (name == "--input") {
-            options.input = argv[i + 1];
+            options.input = value;
         } else if (name == "--dump-frames") {
-            options.dump_frames = argv[i + 1];
+            options.dump_frames = value;
+        } else if (name == "--output") {
+            options.output = value;
+        } else if (name == "--dump-stages") {
+            options.dump_stages = value;
+        } else if (name == "--engine") {
+            options.engine = value;
+        } else if (name == "--sigma") {
+            options.sigma = parse_double(name, value);
+        } else if (name == "--radius") {
+            const long radius = parse_integer(name, value);
+            if (radius < 0 || radius > kMaxRadius) throw usage_error("--radius must be in 0..15");
+            options.radius = static_cast<int>(radius);
+        } else if (name == "--threshold") {
+            const long threshold = parse_integer(name, value);
+            if (threshold < 0 || threshold > 65535) throw usage_error("--threshold must be in 0..65535");
+            options.threshold = static_cast<uint32_t>(threshold);
         } else {
             throw usage_error("unknown option " + name);
         }
     }
-    if (options.input.empty() || options.dump_frames.empty())
-        throw usage_error("--input and --dump-frames are required");
+    if (options.input.empty()) throw usage_error("--input is required");
+    if (options.dump_frames.empty() == options.output.empty())
+        throw usage_error("exactly one of --dump-frames and --output is required");
+    if (options.engine != "seq") throw usage_error("unknown engine " + options.engine + " (available: seq)");
     return options;
 }
 
 // The number is zero-padded so that sorting the file names gives the order of the frames.
-std::string frame_name(std::size_t index) {
-    char name[32];
-    std::snprintf(name, sizeof(name), "frame_%06zu.pgm", index);
+std::string numbered_name(const char* prefix, std::size_t index, const char* extension) {
+    char name[64];
+    std::snprintf(name, sizeof(name), "%s_%06zu.%s", prefix, index, extension);
     return name;
 }
 
@@ -59,9 +119,63 @@ void dump_frames(FrameSource& source, const std::filesystem::path& directory) {
                                                       "another directory");
     Image<uint8_t> gray;
     std::size_t count = 0;
-    while (source.next(gray, nullptr)) write_pgm(directory / frame_name(count++), gray.view());
+    while (source.next(gray, nullptr))
+        write_pgm(directory / numbered_name("frame", count++, "pgm"), gray.view());
     std::cout << "wrote " << count << " frames (" << gray.width << 'x' << gray.height << ") to "
               << directory.string() << '\n';
+}
+
+// gx and gy do not fit in 8 bits, so they are written as raw int16 values in the byte order of
+// the machine, row by row, without a header. The width and height are those of the matching
+// b_*.pgm file.
+void write_int16(const std::filesystem::path& path, const Image<int16_t>& image) {
+    std::ofstream out(path, std::ios::binary);
+    out.write(reinterpret_cast<const char*>(image.pixels.data()),
+              static_cast<std::streamsize>(image.pixels.size() * sizeof(int16_t)));
+    out.flush();
+    if (!out) throw std::runtime_error("cannot write " + path.string());
+}
+
+// Diagnostic mode: equal masks can hide a difference in an earlier stage, for example a wrong
+// rounding of B, so the blurred image and both derivatives are saved for every frame.
+void dump_stages(const Workspace& ws, const std::filesystem::path& directory, std::size_t index) {
+    const GrayIn B = ws.B.view();
+    Image<int16_t> gx(B.width, B.height), gy(B.width, B.height);
+    for (int y = 0; y < B.height; ++y) sobel_gradient_row(B, gx.view(), gy.view(), y);
+    write_pgm(directory / numbered_name("b", index, "pgm"), B);
+    write_int16(directory / numbered_name("gx", index, "i16"), gx);
+    write_int16(directory / numbered_name("gy", index, "i16"), gy);
+}
+
+// Computes the edge mask of every frame with the chosen engine and saves it under mask_name.
+void write_masks(FrameSource& source, const Options& options) {
+    const int radius = options.radius ? *options.radius : static_cast<int>(std::ceil(3.0 * options.sigma));
+    if (radius > kMaxRadius)
+        throw usage_error("radius ceil(3*sigma) = " + std::to_string(radius) +
+                          " is above 15; pass a smaller --radius");
+    // Masks are PGM files too, so in the input directory they would be read as frames next time.
+    if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
+        throw usage_error("--output must not be the input directory");
+    const Params params = make_params(options.sigma, radius, options.threshold);
+    std::filesystem::create_directories(options.output);
+    if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
+
+    Image<uint8_t> gray, mask;
+    std::optional<Workspace> ws;
+    std::size_t count = 0;
+    while (source.next(gray, nullptr)) {
+        if (!ws || ws->B.width != gray.width || ws->B.height != gray.height) {
+            ws.emplace(gray.width, gray.height);
+            mask = Image<uint8_t>(gray.width, gray.height);
+        }
+        process_frame_seq(params, gray.view(), mask.view(), *ws);
+        write_pgm(options.output / mask_name(count), mask.view());
+        if (!options.dump_stages.empty()) dump_stages(*ws, options.dump_stages, count);
+        ++count;
+    }
+    std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine " << options.engine
+              << ", sigma " << options.sigma << ", radius " << radius << ", threshold " << options.threshold
+              << ")\n";
 }
 
 }  // namespace
@@ -70,7 +184,10 @@ int main(int argc, char** argv) {
     try {
         const Options options = parse_options(argc, argv);
         const std::unique_ptr<FrameSource> source = open_source(options.input);
-        dump_frames(*source, options.dump_frames);
+        if (!options.dump_frames.empty())
+            dump_frames(*source, options.dump_frames);
+        else
+            write_masks(*source, options);
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "pipeline: " << error.what() << '\n';

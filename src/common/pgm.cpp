@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <charconv>
+#include <cstdio>
 #include <fstream>
 #include <limits>
 #include <stdexcept>
@@ -72,4 +73,10 @@ std::vector<std::filesystem::path> list_frames(const std::filesystem::path& dire
         if (entry.is_regular_file() && entry.path().extension() == ".pgm") frames.push_back(entry.path());
     std::sort(frames.begin(), frames.end());
     return frames;
+}
+
+std::string mask_name(std::size_t index) {
+    char name[32];
+    std::snprintf(name, sizeof(name), "mask_%06zu.pgm", index);
+    return name;
 }
