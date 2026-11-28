@@ -151,4 +151,40 @@ TEST(Sobel, ReadsPixelsOutsideTheImageThroughReflect101) {
     }
 }
 
+// Thresholds the edge strength of the whole image B with the threshold T.
+Image<uint8_t> mask_of(uint32_t T, GrayIn B) {
+    Image<uint8_t> M(B.width, B.height);
+    for (int y = 0; y < B.height; ++y) sobel_threshold_row(T * T, B, M.view(), y);
+    return M;
+}
+
+// A step from 0 to 100 between columns 3 and 4, blurred with radius 0, which leaves it unchanged.
+// Both columns next to the step get gx = 4 * 100 = 400, so D = 160,000 = 400². The comparison is
+// strict, so T = 399 marks exactly those two columns and T = 400 marks nothing.
+TEST(Threshold, VerticalStepRespectsStrictComparison) {
+    Image<uint8_t> in(9, 5);
+    for (int y = 0; y < in.height; ++y)
+        for (int x = 0; x < in.width; ++x) in.view().at(x, y) = x < 4 ? 0 : 100;
+    const Image<uint8_t> B = blur(make_params(1.0, 0, 0), in.view());
+
+    const Image<uint8_t> below = mask_of(399, B.view());
+    for (int y = 0; y < below.height; ++y)
+        for (int x = 0; x < below.width; ++x)
+            EXPECT_EQ(int(below.view().at(x, y)), x == 3 || x == 4 ? 255 : 0)
+                << "x = " << x << ", y = " << y;
+
+    const Image<uint8_t> at = mask_of(400, B.view());
+    for (uint8_t m : at.pixels) EXPECT_EQ(int(m), 0);
+}
+
+// The mask is binary whatever the input, so random images are thresholded at several levels.
+TEST(Threshold, MaskHoldsOnly0And255) {
+    const Image<uint8_t> B = random_image(23, 17, 7);
+    for (uint32_t T : {0u, 50u, 100u, 400u, 1000u}) {
+        const Image<uint8_t> M = mask_of(T, B.view());
+        for (uint8_t m : M.pixels)
+            ASSERT_TRUE(m == 0 || m == 255) << "T = " << T << ", value " << int(m);
+    }
+}
+
 }  // namespace

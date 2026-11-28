@@ -31,3 +31,8 @@ PIPELINE_FN inline uint32_t sobel_d(Sample a) {
     const int gy = -a(-1, -1) - 2 * a(0, -1) - a(1, -1) + a(-1, 1) + 2 * a(0, 1) + a(1, 1);
     return static_cast<uint32_t>(gx * gx + gy * gy);
 }
+
+// Reads the blurred image B and writes row y of the mask M: 255 for an edge, 0 for background.
+// A pixel is an edge when the gradient length exceeds the threshold T, which is checked as D > T²
+// to avoid the square root. T2 = T² comes from the caller; T up to 65,535 keeps it within uint32_t.
+void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y);
