@@ -21,3 +21,14 @@ void gauss_v_row(const Params& p, ImageView<const uint16_t> A, GrayOut B, int y)
         dst[x] = static_cast<uint8_t>((sum + 32768u) >> 16);  // the only rounding
     }
 }
+
+void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y) {
+    const int W = B.width, H = B.height;
+    uint8_t* dst = M.row(y);
+    for (int x = 0; x < W; ++x) {
+        const uint32_t d = sobel_d([&](int dx, int dy) -> int {
+            return B.at(reflect101(x + dx, W), reflect101(y + dy, H));
+        });
+        dst[x] = d > T2 ? 255 : 0;  // strict >, as the result contract requires
+    }
+}
