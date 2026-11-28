@@ -66,7 +66,8 @@ if(BUILD_TESTING)
     tests/test_pgm.cpp
     tests/test_weights.cpp
     tests/test_border.cpp
-    tests/test_filters.cpp)
+    tests/test_filters.cpp
+    tests/test_pipeline.cpp)
   target_link_libraries(pipeline_tests PRIVATE pipeline_core GTest::gtest_main)
   if(PIPELINE_WITH_OPENMP)
     target_compile_definitions(pipeline_tests PRIVATE PIPELINE_HAVE_OPENMP)

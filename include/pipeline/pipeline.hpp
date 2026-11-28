@@ -20,19 +20,46 @@ void gauss_h_row(const Params& p, GrayIn I, ImageView<uint16_t> A, int y);
 // which divides by 65,536 = 256² and rounds halves up. This is the only rounding of the blur.
 void gauss_v_row(const Params& p, ImageView<const uint16_t> A, GrayOut B, int y);
 
+struct Gradient {
+    int gx;
+    int gy;
+};
+
 // The Sobel filter measures how sharply brightness changes around a pixel of the blurred image B.
-// gx > 0 means it is brighter to the right, gy > 0 that it is brighter below. Only the strength
-// of the change matters, so the result is D = gx² + gy², at most 2 * 1020² = 2,080,800.
+// gx > 0 means it is brighter to the right, gy > 0 that it is brighter below; both lie in ±1020.
 // `a(dx, dy)` returns the pixel at offset (dx, dy), each in -1..1, as an int. The caller applies
 // the border rule, so the same code runs on the CPU and the GPU.
 template <class Sample>
-PIPELINE_FN inline uint32_t sobel_d(Sample a) {
+PIPELINE_FN inline Gradient sobel_gradient(Sample a) {
     const int gx = -a(-1, -1) + a(1, -1) - 2 * a(-1, 0) + 2 * a(1, 0) - a(-1, 1) + a(1, 1);
     const int gy = -a(-1, -1) - 2 * a(0, -1) - a(1, -1) + a(-1, 1) + 2 * a(0, 1) + a(1, 1);
-    return static_cast<uint32_t>(gx * gx + gy * gy);
+    return {gx, gy};
+}
+
+// Only the strength of the change matters for edges, so the result is D = gx² + gy², at most
+// 2 * 1020² = 2,080,800.
+template <class Sample>
+PIPELINE_FN inline uint32_t sobel_d(Sample a) {
+    const Gradient g = sobel_gradient(a);
+    return static_cast<uint32_t>(g.gx * g.gx + g.gy * g.gy);
 }
 
 // Reads the blurred image B and writes row y of the mask M: 255 for an edge, 0 for background.
 // A pixel is an edge when the gradient length exceeds the threshold T, which is checked as D > T²
 // to avoid the square root. T2 = T² comes from the caller; T up to 65,535 keeps it within uint32_t.
 void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y);
+
+// Diagnostic version of the row above: writes gx and gy of row y instead of the mask, so that two
+// engines can be compared stage by stage. Both fit in int16_t.
+void sobel_gradient_row(GrayIn B, ImageView<int16_t> GX, ImageView<int16_t> GY, int y);
+
+// Buffers between the stages, allocated once per resolution, outside the measured part.
+struct Workspace {
+    Image<uint16_t> A;
+    Image<uint8_t> B;
+    Workspace(int w, int h) : A(w, h), B(w, h) {}
+};
+
+// Reference engine: blur, Sobel and threshold of one frame, row by row. Other engines must
+// produce the same mask byte for byte. ws.B holds the blurred frame afterwards.
+void process_frame_seq(const Params& p, GrayIn in, GrayOut mask, Workspace& ws);

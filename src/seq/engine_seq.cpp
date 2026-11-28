@@ -32,3 +32,22 @@ void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y) {
         dst[x] = d > T2 ? 255 : 0;  // strict >, as the result contract requires
     }
 }
+
+void sobel_gradient_row(GrayIn B, ImageView<int16_t> GX, ImageView<int16_t> GY, int y) {
+    const int W = B.width, H = B.height;
+    for (int x = 0; x < W; ++x) {
+        const Gradient g = sobel_gradient([&](int dx, int dy) -> int {
+            return B.at(reflect101(x + dx, W), reflect101(y + dy, H));
+        });
+        GX.at(x, y) = static_cast<int16_t>(g.gx);
+        GY.at(x, y) = static_cast<int16_t>(g.gy);
+    }
+}
+
+void process_frame_seq(const Params& p, GrayIn in, GrayOut mask, Workspace& ws) {
+    const int H = in.height;
+    const uint32_t T2 = p.threshold * p.threshold;
+    for (int y = 0; y < H; ++y) gauss_h_row(p, in, ws.A.view(), y);
+    for (int y = 0; y < H; ++y) gauss_v_row(p, ws.A.view(), ws.B.view(), y);
+    for (int y = 0; y < H; ++y) sobel_threshold_row(T2, ws.B.view(), mask, y);
+}
