@@ -67,3 +67,10 @@ void process_frame_seq(const Params& p, GrayIn in, GrayOut mask, Workspace& ws);
 // Draws the edges on the color frame: pixels whose mask is 255 are blended with the edge color,
 // the rest of the frame stays unchanged.
 void apply_overlay(RgbImage& frame, ImageView<const uint8_t> mask);
+
+// Every engine has this signature, so the program and the tests can pick one at run time.
+using EngineFn = void (*)(const Params&, GrayIn, GrayOut, Workspace&);
+
+// The OpenMP engine splits the rows of each stage between threads. It exists only in builds with
+// PIPELINE_WITH_OPENMP=ON, which define PIPELINE_HAVE_OPENMP.
+void process_frame_omp(const Params& p, GrayIn in, GrayOut mask, Workspace& ws);

@@ -35,6 +35,7 @@ target_link_libraries(pipeline PRIVATE pipeline_core)
 
 if(PIPELINE_WITH_OPENMP)
   find_package(OpenMP REQUIRED)
+  target_sources(pipeline PRIVATE src/omp/engine_omp.cpp)
   target_compile_definitions(pipeline PRIVATE PIPELINE_HAVE_OPENMP)
   target_link_libraries(pipeline PRIVATE OpenMP::OpenMP_CXX)
 endif()
@@ -69,9 +70,11 @@ if(BUILD_TESTING)
     tests/test_border.cpp
     tests/test_filters.cpp
     tests/test_pipeline.cpp
-    tests/test_overlay.cpp)
+    tests/test_overlay.cpp
+    tests/test_conformance.cpp)
   target_link_libraries(pipeline_tests PRIVATE pipeline_core GTest::gtest_main)
   if(PIPELINE_WITH_OPENMP)
+    target_sources(pipeline_tests PRIVATE src/omp/engine_omp.cpp)
     target_compile_definitions(pipeline_tests PRIVATE PIPELINE_HAVE_OPENMP)
     target_link_libraries(pipeline_tests PRIVATE OpenMP::OpenMP_CXX)
   endif()

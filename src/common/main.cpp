@@ -38,7 +38,7 @@ std::runtime_error usage_error(const std::string& problem) {
     return std::runtime_error(
         problem +
         "\nusage: pipeline --input <video file or directory of PGM frames> --dump-frames <directory>"
-        "\n       pipeline --input <...> --output <directory> [--engine seq] [--sigma 1]"
+        "\n       pipeline --input <...> --output <directory> [--engine seq|omp] [--sigma 1]"
         "\n                [--radius ceil(3*sigma)] [--threshold 100] [--dump-stages <directory>]"
         "\n                [--overlay <video file>]");
 }
@@ -67,6 +67,17 @@ long parse_integer(const std::string& name, const std::string& value) {
     }
     if (used == 0 || used != value.size()) throw usage_error("invalid value of " + name + ": " + value);
     return result;
+}
+
+// The engines this build contains, by their name in --engine.
+EngineFn find_engine(const std::string& name) {
+    if (name == "seq") return process_frame_seq;
+#ifdef PIPELINE_HAVE_OPENMP
+    if (name == "omp") return process_frame_omp;
+    throw usage_error("unknown engine " + name + " (available: seq, omp)");
+#else
+    throw usage_error("unknown engine " + name + " (available: seq; omp needs PIPELINE_WITH_OPENMP=ON)");
+#endif
 }
 
 // Every option is followed by exactly one value.
@@ -110,7 +121,7 @@ Options parse_options(int argc, char** argv) {
     if (options.dump_frames.empty() == options.output.empty())
         throw usage_error("exactly one of --dump-frames and --output is required");
     if (!options.overlay.empty() && options.output.empty()) throw usage_error("--overlay needs --output");
-    if (options.engine != "seq") throw usage_error("unknown engine " + options.engine + " (available: seq)");
+    find_engine(options.engine);
     return options;
 }
 
@@ -170,6 +181,7 @@ void write_masks(FrameSource& source, const Options& options) {
     if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
         throw usage_error("--output must not be the input directory");
     const Params params = make_params(options.sigma, radius, options.threshold);
+    const EngineFn engine = find_engine(options.engine);
     std::filesystem::create_directories(options.output);
     if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
 
@@ -186,7 +198,7 @@ void write_masks(FrameSource& source, const Options& options) {
             ws.emplace(gray.width, gray.height);
             mask = Image<uint8_t>(gray.width, gray.height);
         }
-        process_frame_seq(params, gray.view(), mask.view(), *ws);
+        engine(params, gray.view(), mask.view(), *ws);
         write_pgm(options.output / mask_name(count), mask.view());
         if (!options.dump_stages.empty()) dump_stages(*ws, options.dump_stages, count);
 #ifdef PIPELINE_HAVE_VIDEO
