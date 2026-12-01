@@ -32,6 +32,9 @@ public:
         return true;
     }
 
+    // PGM files do not record the tempo of the film, so a common one is assumed.
+    FrameRate fps() const override { return {30, 1}; }
+
 private:
     std::vector<std::filesystem::path> frames_;
     std::size_t next_ = 0;
