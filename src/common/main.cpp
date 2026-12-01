@@ -14,6 +14,9 @@
 #include "pipeline/frame_source.hpp"
 #include "pipeline/pgm.hpp"
 #include "pipeline/pipeline.hpp"
+#ifdef PIPELINE_HAVE_VIDEO
+#include "video.hpp"
+#endif
 
 namespace {
 
@@ -24,6 +27,7 @@ struct Options {
     std::filesystem::path dump_frames;
     std::filesystem::path output;
     std::filesystem::path dump_stages;
+    std::filesystem::path overlay;
     std::string engine = "seq";
     double sigma = 1.0;
     std::optional<int> radius;
@@ -35,7 +39,8 @@ std::runtime_error usage_error(const std::string& problem) {
         problem +
         "\nusage: pipeline --input <video file or directory of PGM frames> --dump-frames <directory>"
         "\n       pipeline --input <...> --output <directory> [--engine seq] [--sigma 1]"
-        "\n                [--radius ceil(3*sigma)] [--threshold 100] [--dump-stages <directory>]");
+        "\n                [--radius ceil(3*sigma)] [--threshold 100] [--dump-stages <directory>]"
+        "\n                [--overlay <video file>]");
 }
 
 // std::stod and std::stoul accept trailing garbage such as "3x", so the whole value is checked.
@@ -79,6 +84,12 @@ Options parse_options(int argc, char** argv) {
             options.output = value;
         } else if (name == "--dump-stages") {
             options.dump_stages = value;
+        } else if (name == "--overlay") {
+#ifdef PIPELINE_HAVE_VIDEO
+            options.overlay = value;
+#else
+            throw usage_error("--overlay needs a build with PIPELINE_WITH_VIDEO=ON");
+#endif
         } else if (name == "--engine") {
             options.engine = value;
         } else if (name == "--sigma") {
@@ -98,6 +109,7 @@ Options parse_options(int argc, char** argv) {
     if (options.input.empty()) throw usage_error("--input is required");
     if (options.dump_frames.empty() == options.output.empty())
         throw usage_error("exactly one of --dump-frames and --output is required");
+    if (!options.overlay.empty() && options.output.empty()) throw usage_error("--overlay needs --output");
     if (options.engine != "seq") throw usage_error("unknown engine " + options.engine + " (available: seq)");
     return options;
 }
@@ -148,6 +160,7 @@ void dump_stages(const Workspace& ws, const std::filesystem::path& directory, st
 }
 
 // Computes the edge mask of every frame with the chosen engine and saves it under mask_name.
+// With --overlay the edges are also drawn on the color frames, which are encoded into a video.
 void write_masks(FrameSource& source, const Options& options) {
     const int radius = options.radius ? *options.radius : static_cast<int>(std::ceil(3.0 * options.sigma));
     if (radius > kMaxRadius)
@@ -161,9 +174,14 @@ void write_masks(FrameSource& source, const Options& options) {
     if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
 
     Image<uint8_t> gray, mask;
+    RgbImage rgb;
+    RgbImage* const color = options.overlay.empty() ? nullptr : &rgb;
+#ifdef PIPELINE_HAVE_VIDEO
+    std::optional<VideoWriter> video;
+#endif
     std::optional<Workspace> ws;
     std::size_t count = 0;
-    while (source.next(gray, nullptr)) {
+    while (source.next(gray, color)) {
         if (!ws || ws->B.width != gray.width || ws->B.height != gray.height) {
             ws.emplace(gray.width, gray.height);
             mask = Image<uint8_t>(gray.width, gray.height);
@@ -171,8 +189,18 @@ void write_masks(FrameSource& source, const Options& options) {
         process_frame_seq(params, gray.view(), mask.view(), *ws);
         write_pgm(options.output / mask_name(count), mask.view());
         if (!options.dump_stages.empty()) dump_stages(*ws, options.dump_stages, count);
+#ifdef PIPELINE_HAVE_VIDEO
+        if (color) {
+            apply_overlay(rgb, mask.view());
+            if (!video) video.emplace(options.overlay, rgb.width, rgb.height, source.fps());
+            video->write(rgb);
+        }
+#endif
         ++count;
     }
+#ifdef PIPELINE_HAVE_VIDEO
+    if (video) video->finish();
+#endif
     std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine " << options.engine
               << ", sigma " << options.sigma << ", radius " << radius << ", threshold " << options.threshold
               << ")\n";

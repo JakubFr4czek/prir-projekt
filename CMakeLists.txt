@@ -18,6 +18,7 @@ add_library(pipeline_core STATIC
   src/common/weights.cpp
   src/common/pgm.cpp
   src/common/frame_source.cpp
+  src/common/overlay.cpp
   src/seq/engine_seq.cpp)
 target_include_directories(pipeline_core PUBLIC include)
 
@@ -67,7 +68,8 @@ if(BUILD_TESTING)
     tests/test_weights.cpp
     tests/test_border.cpp
     tests/test_filters.cpp
-    tests/test_pipeline.cpp)
+    tests/test_pipeline.cpp
+    tests/test_overlay.cpp)
   target_link_libraries(pipeline_tests PRIVATE pipeline_core GTest::gtest_main)
   if(PIPELINE_WITH_OPENMP)
     target_compile_definitions(pipeline_tests PRIVATE PIPELINE_HAVE_OPENMP)

@@ -63,3 +63,7 @@ struct Workspace {
 // Reference engine: blur, Sobel and threshold of one frame, row by row. Other engines must
 // produce the same mask byte for byte. ws.B holds the blurred frame afterwards.
 void process_frame_seq(const Params& p, GrayIn in, GrayOut mask, Workspace& ws);
+
+// Draws the edges on the color frame: pixels whose mask is 255 are blended with the edge color,
+// the rest of the frame stays unchanged.
+void apply_overlay(RgbImage& frame, ImageView<const uint8_t> mask);
