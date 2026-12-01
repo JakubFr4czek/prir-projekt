@@ -74,3 +74,15 @@ using EngineFn = void (*)(const Params&, GrayIn, GrayOut, Workspace&);
 // The OpenMP engine splits the rows of each stage between threads. It exists only in builds with
 // PIPELINE_WITH_OPENMP=ON, which define PIPELINE_HAVE_OPENMP.
 void process_frame_omp(const Params& p, GrayIn in, GrayOut mask, Workspace& ws);
+
+// Half-open range [begin, end) of frame indices.
+struct FrameRange {
+    int64_t begin;
+    int64_t end;
+};
+
+// Frames of process `rank` out of `size` when n independent frames are split statically: rank r
+// takes [r*n/size, (r+1)*n/size), which gives every frame to exactly one process, also for n < size.
+inline FrameRange frame_range(int rank, int size, int64_t n) {
+    return {rank * n / size, (rank + 1) * n / size};
+}
