@@ -2,6 +2,8 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
+#include <string>
 
 constexpr int kMaxRadius = 15;
 
@@ -19,3 +21,9 @@ struct Params {
 // Throws std::invalid_argument when radius is outside 0..15, threshold is above 65535 or, for a
 // non-zero radius, sigma is not positive.
 Params make_params(double sigma, int radius, uint32_t threshold);
+
+// make_params for values given as text on the command line, shared by all programs. Each text must
+// be a whole number (sigma may have a fraction); without a radius it is ceil(3σ), which covers
+// almost the whole Gaussian bell. Throws std::invalid_argument naming the wrong value.
+Params parse_params(const std::string& sigma, const std::optional<std::string>& radius,
+                    const std::string& threshold);

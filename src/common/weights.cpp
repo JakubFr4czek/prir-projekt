@@ -1,8 +1,58 @@
 #include <cmath>
+#include <cstddef>
+#include <optional>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include "pipeline/params.hpp"
+
+namespace {
+
+// std::stod and std::stol accept trailing garbage such as "3x", so the whole text is checked.
+double to_double(const char* name, const std::string& text) {
+    std::size_t used = 0;
+    double value = 0;
+    try {
+        value = std::stod(text, &used);
+    } catch (const std::logic_error&) {
+        used = 0;
+    }
+    if (used == 0 || used != text.size() || !std::isfinite(value))
+        throw std::invalid_argument(std::string("invalid ") + name + ": " + text);
+    return value;
+}
+
+long to_integer(const char* name, const std::string& text) {
+    std::size_t used = 0;
+    long value = 0;
+    try {
+        value = std::stol(text, &used);
+    } catch (const std::logic_error&) {
+        used = 0;
+    }
+    if (used == 0 || used != text.size())
+        throw std::invalid_argument(std::string("invalid ") + name + ": " + text);
+    return value;
+}
+
+}  // namespace
+
+Params parse_params(const std::string& sigma, const std::optional<std::string>& radius,
+                    const std::string& threshold) {
+    const double s = to_double("sigma", sigma);
+    if (s < 0) throw std::invalid_argument("sigma " + sigma + " is negative");
+    // Checked before the conversion to long, which a huge sigma would overflow.
+    if (!radius && 3.0 * s > kMaxRadius)
+        throw std::invalid_argument("sigma " + sigma +
+                                    " needs radius ceil(3*sigma) above 15; give a smaller radius");
+    const long r = radius ? to_integer("radius", *radius) : static_cast<long>(std::ceil(3.0 * s));
+    if (r < 0 || r > kMaxRadius)
+        throw std::invalid_argument("radius " + std::to_string(r) + " outside 0..15");
+    const long t = to_integer("threshold", threshold);
+    if (t < 0 || t > 65535) throw std::invalid_argument("threshold " + threshold + " outside 0..65535");
+    return make_params(s, static_cast<int>(r), static_cast<uint32_t>(t));
+}
 
 Params make_params(double sigma, int radius, uint32_t threshold) {
     if (radius < 0 || radius > kMaxRadius) throw std::invalid_argument("radius outside 0..15");

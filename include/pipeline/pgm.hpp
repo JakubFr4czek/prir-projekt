@@ -17,6 +17,10 @@ void write_pgm(const std::filesystem::path& path, ImageView<const uint8_t> image
 // Returns the .pgm files of a directory sorted by name, which is the order of the frames.
 std::vector<std::filesystem::path> list_frames(const std::filesystem::path& directory);
 
+// Name of a numbered file, e.g. frame_000042.pgm. The number is zero-padded, so sorting the names
+// gives the order of the frames.
+std::string numbered_name(const char* prefix, std::size_t index, const char* extension);
+
 // Name of the mask of frame `index`, e.g. mask_000042.pgm. Every engine uses the same names, so
 // that the masks of two engines can be compared file by file.
 std::string mask_name(std::size_t index);
