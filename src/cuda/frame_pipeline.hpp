@@ -21,6 +21,11 @@ inline void check(cudaError_t result) {
 
 inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
 
+// Tile of the fused variants F2 and F3; its block of (TW+2)×(TH+2) threads must fit the limit of
+// 1024 threads per block.
+constexpr int kTileW = 32, kTileH = 16;
+static_assert((kTileW + 2) * (kTileH + 2) <= 1024, "the block of a tile exceeds 1024 threads");
+
 // Everything a frame needs besides its pixels.
 struct Job {
     int W, H;
@@ -53,7 +58,7 @@ struct Slot {
     cudaEvent_t done = nullptr;
 };
 
-// Both variants get the same allocations and kind of host memory, so that only the place of the
+// All variants get the same allocations and kind of host memory, so that only the place of the
 // data differs between them. `n` is the number of pixels of the largest frame.
 inline void create_slot(Slot& s, std::size_t n) {
     check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostIn), n, cudaHostAllocDefault));
@@ -92,6 +97,8 @@ inline void enqueue_frame(const Job& job, Slot& s) {
     const std::size_t n = std::size_t(W) * H;
     const dim3 block(32, 8);
     const dim3 grid(ceil_div(W, 32), ceil_div(H, 8));
+    const dim3 tile_block(kTileW + 2, kTileH + 2);
+    const dim3 tile_grid(ceil_div(W, kTileW), ceil_div(H, kTileH));
     const cudaStream_t st = s.stream;
 
     const auto h2d = [&](void* dst, const void* src, std::size_t bytes) {
@@ -120,6 +127,18 @@ inline void enqueue_frame(const Job& job, Slot& s) {
             gauss_v<<<grid, block, 0, st>>>(s.A, s.B, W, H, t);
             sobel<<<grid, block, 0, st>>>(s.B, s.D, W, H);
             threshold<<<grid, block, 0, st>>>(s.D, s.M, W, H, job.T2);
+            break;
+        case Variant::F1:
+            gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
+            gauss_v<<<grid, block, 0, st>>>(s.A, s.B, W, H, t);
+            sobel_threshold<<<grid, block, 0, st>>>(s.B, s.M, W, H, job.T2);
+            break;
+        case Variant::F2:
+            gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
+            fused_v_sobel<kTileW, kTileH><<<tile_grid, tile_block, 0, st>>>(s.A, s.M, W, H, t, job.T2);
+            break;
+        case Variant::F3:
+            fused_all<kTileW, kTileH><<<tile_grid, tile_block, 0, st>>>(s.I, s.M, W, H, t, job.T2);
             break;
     }
     check(cudaGetLastError());  // a kernel that could not be launched reports it here

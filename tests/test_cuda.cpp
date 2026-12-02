@@ -9,7 +9,7 @@
 #include "reference.hpp"
 
 // The same check as EngineConformance for the CPU engines: on every case the GPU mask must equal
-// the mask of the sequential reference engine, in both variants of buffer handling.
+// the mask of the sequential reference engine, in every variant.
 namespace {
 
 class CudaConformance : public testing::TestWithParam<std::tuple<Variant, Case>> {};
@@ -27,10 +27,12 @@ TEST_P(CudaConformance, MaskEqualsSequentialReference) {
 }
 
 INSTANTIATE_TEST_SUITE_P(Gpu, CudaConformance,
-                         testing::Combine(testing::Values(Variant::R, Variant::S), testing::ValuesIn(kCases)),
+                         testing::Combine(
+                             testing::Values(Variant::R, Variant::S, Variant::F1, Variant::F2, Variant::F3),
+                             testing::ValuesIn(kCases)),
                          [](const auto& info) {
-                             const std::string variant = std::get<0>(info.param) == Variant::R ? "R" : "S";
-                             return variant + "_" + case_name(std::get<1>(info.param));
+                             return std::string(variant_name(std::get<0>(info.param))) + "_" +
+                                    case_name(std::get<1>(info.param));
                          });
 
 }  // namespace

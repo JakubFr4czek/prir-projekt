@@ -9,8 +9,9 @@
 // Helpers shared by the tests of the filters and of the engines.
 
 // Image sizes and filter settings on which every parallel engine must match the reference engine:
-// single pixels, single rows and columns, a radius larger than the image, a threshold of 0 and
-// frames whose sizes do not divide into blocks of rows or GPU thread blocks.
+// single pixels, single rows and columns, a radius larger than the image, a threshold of 0, the
+// largest radius across several GPU tiles and frames whose sizes do not divide into blocks of rows
+// or GPU thread blocks.
 struct Case {
     int width, height;
     double sigma;
@@ -21,7 +22,7 @@ struct Case {
 inline const Case kCases[] = {
     {1, 1, 1.0, 3, 100},     {1, 37, 1.0, 3, 100},    {37, 1, 1.0, 3, 100},     {3, 2, 5.0, 15, 50},
     {9, 5, 1.0, 0, 399},     {16, 9, 1.0, 3, 0},      {64, 48, 2.0, 6, 60},     {641, 479, 1.0, 3, 100},
-    {1279, 719, 1.0, 3, 100},
+    {70, 40, 5.0, 15, 50},   {1279, 719, 1.0, 3, 100},
 };
 
 // Names a case after its size and parameters, e.g. 641x479_r3_t100.

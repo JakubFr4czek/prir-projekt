@@ -29,8 +29,8 @@ struct Options {
 std::runtime_error usage_error(const std::string& problem) {
     return std::runtime_error(problem +
                               "\nusage: pipeline_cuda --input <directory of PGM frames> --output <directory>"
-                              "\n                     [--variant R|S] [--sigma 1] [--radius ceil(3*sigma)]"
-                              " [--threshold 100]");
+                              "\n                     [--variant R|S|F1|F2|F3] [--sigma 1]"
+                              "\n                     [--radius ceil(3*sigma)] [--threshold 100]");
 }
 
 // Every option is followed by exactly one value.
@@ -47,12 +47,14 @@ Options parse_options(int argc, char** argv) {
         } else if (name == "--output") {
             options.output = value;
         } else if (name == "--variant") {
-            if (value == "R")
-                options.variant = Variant::R;
-            else if (value == "S")
-                options.variant = Variant::S;
-            else
-                throw usage_error("unknown variant " + value + " (available: R, S)");
+            bool known = false;
+            for (Variant v : {Variant::R, Variant::S, Variant::F1, Variant::F2, Variant::F3})
+                if (value == variant_name(v)) {
+                    options.variant = v;
+                    known = true;
+                    break;
+                }
+            if (!known) throw usage_error("unknown variant " + value + " (available: R, S, F1, F2, F3)");
         } else if (name == "--sigma") {
             options.sigma = value;
         } else if (name == "--radius") {
@@ -102,7 +104,7 @@ void write_masks(const Options& options) {
     }
     free_slot(slot);
     std::cout << "wrote " << frames.size() << " masks to " << options.output.string() << " (variant "
-              << (options.variant == Variant::R ? "R" : "S") << ", sigma " << options.sigma << ", radius "
+              << variant_name(options.variant) << ", sigma " << options.sigma << ", radius "
               << options.params.radius << ", threshold " << options.params.threshold << ")\n";
 }
 
