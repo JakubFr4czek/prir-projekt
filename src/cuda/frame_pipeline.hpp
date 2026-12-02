@@ -1,0 +1,128 @@
+#pragma once
+
+// Host side of the GPU engine, shared by the program and the tests.
+
+#include <cuda_runtime.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <stdexcept>
+#include <string>
+
+#include "kernels.hpp"
+#include "pipeline/engine_cuda.hpp"
+
+// CUDA reports errors as return codes. This turns a failure into an exception, which ends the
+// program with CUDA's description of the error.
+inline void check(cudaError_t result) {
+    if (result != cudaSuccess) throw std::runtime_error(std::string("CUDA: ") + cudaGetErrorString(result));
+}
+
+inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
+
+// Everything a frame needs besides its pixels.
+struct Job {
+    int W, H;
+    Taps taps;
+    uint32_t T2;
+    Variant variant;
+};
+
+inline Job make_job(const Params& p, int W, int H, Variant v) {
+    Job job{W, H, {}, p.threshold * p.threshold, v};
+    job.taps.r = p.radius;
+    std::memcpy(job.taps.q, p.q.data(), sizeof(job.taps.q));
+    return job;
+}
+
+// Resources of one frame in flight: GPU buffers, host memory and the stream its work goes to.
+// Host memory is pinned (page-locked), which lets the GPU copy it without an extra staging copy.
+struct Slot {
+    uint8_t* hostIn = nullptr;
+    uint8_t* hostOut = nullptr;
+    uint8_t* I = nullptr;
+    uint16_t* A = nullptr;
+    uint8_t* B = nullptr;
+    uint32_t* D = nullptr;
+    uint8_t* M = nullptr;
+    uint16_t* hostA = nullptr;  // used only by variant R
+    uint8_t* hostB = nullptr;
+    uint32_t* hostD = nullptr;
+    cudaStream_t stream = nullptr;
+    cudaEvent_t done = nullptr;
+};
+
+// Both variants get the same allocations and kind of host memory, so that only the place of the
+// data differs between them. `n` is the number of pixels of the largest frame.
+inline void create_slot(Slot& s, std::size_t n) {
+    check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostIn), n, cudaHostAllocDefault));
+    check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostOut), n, cudaHostAllocDefault));
+    check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostA), 2 * n, cudaHostAllocDefault));
+    check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostB), n, cudaHostAllocDefault));
+    check(cudaHostAlloc(reinterpret_cast<void**>(&s.hostD), 4 * n, cudaHostAllocDefault));
+    check(cudaMalloc(reinterpret_cast<void**>(&s.I), n));
+    check(cudaMalloc(reinterpret_cast<void**>(&s.A), 2 * n));
+    check(cudaMalloc(reinterpret_cast<void**>(&s.B), n));
+    check(cudaMalloc(reinterpret_cast<void**>(&s.D), 4 * n));
+    check(cudaMalloc(reinterpret_cast<void**>(&s.M), n));
+    check(cudaStreamCreate(&s.stream));
+    check(cudaEventCreate(&s.done));
+}
+
+// Releases what create_slot allocated; errors are ignored, because this also runs on error paths.
+inline void free_slot(Slot& s) {
+    for (void* p : {static_cast<void*>(s.hostIn), static_cast<void*>(s.hostOut), static_cast<void*>(s.hostA),
+                    static_cast<void*>(s.hostB), static_cast<void*>(s.hostD)})
+        if (p) cudaFreeHost(p);
+    for (void* p : {static_cast<void*>(s.I), static_cast<void*>(s.A), static_cast<void*>(s.B),
+                    static_cast<void*>(s.D), static_cast<void*>(s.M)})
+        if (p) cudaFree(p);
+    if (s.done) cudaEventDestroy(s.done);
+    if (s.stream) cudaStreamDestroy(s.stream);
+    s = Slot{};
+}
+
+// Queues the whole frame in the stream of the slot and returns at once: the frame in hostIn goes
+// to the GPU, through the four kernels, and its mask comes back to hostOut. The stream runs its
+// work in order, so no synchronization is needed between the stages; `done` is recorded at the end.
+inline void enqueue_frame(const Job& job, Slot& s) {
+    const int W = job.W, H = job.H;
+    const Taps& t = job.taps;
+    const std::size_t n = std::size_t(W) * H;
+    const dim3 block(32, 8);
+    const dim3 grid(ceil_div(W, 32), ceil_div(H, 8));
+    const cudaStream_t st = s.stream;
+
+    const auto h2d = [&](void* dst, const void* src, std::size_t bytes) {
+        check(cudaMemcpyAsync(dst, src, bytes, cudaMemcpyHostToDevice, st));
+    };
+    const auto d2h = [&](void* dst, const void* src, std::size_t bytes) {
+        check(cudaMemcpyAsync(dst, src, bytes, cudaMemcpyDeviceToHost, st));
+    };
+
+    h2d(s.I, s.hostIn, n);
+    switch (job.variant) {
+        case Variant::R:  // after every stage the data travel to the host and back
+            gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
+            d2h(s.hostA, s.A, 2 * n);
+            h2d(s.A, s.hostA, 2 * n);
+            gauss_v<<<grid, block, 0, st>>>(s.A, s.B, W, H, t);
+            d2h(s.hostB, s.B, n);
+            h2d(s.B, s.hostB, n);
+            sobel<<<grid, block, 0, st>>>(s.B, s.D, W, H);
+            d2h(s.hostD, s.D, 4 * n);
+            h2d(s.D, s.hostD, 4 * n);
+            threshold<<<grid, block, 0, st>>>(s.D, s.M, W, H, job.T2);
+            break;
+        case Variant::S:  // the intermediate buffers stay on the GPU
+            gauss_h<<<grid, block, 0, st>>>(s.I, s.A, W, H, t);
+            gauss_v<<<grid, block, 0, st>>>(s.A, s.B, W, H, t);
+            sobel<<<grid, block, 0, st>>>(s.B, s.D, W, H);
+            threshold<<<grid, block, 0, st>>>(s.D, s.M, W, H, job.T2);
+            break;
+    }
+    check(cudaGetLastError());  // a kernel that could not be launched reports it here
+    d2h(s.hostOut, s.M, n);
+    check(cudaEventRecord(s.done, st));
+}
