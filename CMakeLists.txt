@@ -13,7 +13,6 @@ option(PIPELINE_WITH_CUDA   "CUDA engine"   OFF)
 option(PIPELINE_WITH_VIDEO  "Video support via the FFmpeg libraries" ON)
 
 # Source files are added to the targets below as later steps of the plan create them.
-# The CUDA block already names its sources, so that option stays OFF until the files exist.
 add_library(pipeline_core STATIC
   src/common/weights.cpp
   src/common/pgm.cpp
@@ -79,7 +78,7 @@ if(BUILD_TESTING)
     target_compile_definitions(pipeline_tests PRIVATE PIPELINE_HAVE_OPENMP)
     target_link_libraries(pipeline_tests PRIVATE OpenMP::OpenMP_CXX)
   endif()
-  gtest_discover_tests(pipeline_tests)
+  gtest_discover_tests(pipeline_tests NO_PRETTY_VALUES)
 
   if(PIPELINE_WITH_MPI)
     add_executable(test_mpi tests/test_mpi.cpp)
@@ -93,6 +92,6 @@ if(BUILD_TESTING)
     target_include_directories(test_cuda PRIVATE src/cuda)
     target_link_libraries(test_cuda PRIVATE pipeline_core GTest::gtest_main)
     set_target_properties(test_cuda PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
-    gtest_discover_tests(test_cuda)
+    gtest_discover_tests(test_cuda NO_PRETTY_VALUES)
   endif()
 endif()

@@ -1,7 +1,5 @@
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
-#include <cstdio>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -20,8 +18,6 @@
 
 namespace {
 
-// Without --radius the radius follows from sigma as ceil(3σ), which covers almost the whole
-// Gaussian bell.
 struct Options {
     std::filesystem::path input;
     std::filesystem::path dump_frames;
@@ -29,9 +25,8 @@ struct Options {
     std::filesystem::path dump_stages;
     std::filesystem::path overlay;
     std::string engine = "seq";
-    double sigma = 1.0;
-    std::optional<int> radius;
-    uint32_t threshold = 100;
+    std::string sigma = "1";  // as given, for the summary line
+    Params params;
 };
 
 std::runtime_error usage_error(const std::string& problem) {
@@ -41,32 +36,6 @@ std::runtime_error usage_error(const std::string& problem) {
         "\n       pipeline --input <...> --output <directory> [--engine seq|omp] [--sigma 1]"
         "\n                [--radius ceil(3*sigma)] [--threshold 100] [--dump-stages <directory>]"
         "\n                [--overlay <video file>]");
-}
-
-// std::stod and std::stoul accept trailing garbage such as "3x", so the whole value is checked.
-double parse_double(const std::string& name, const std::string& value) {
-    std::size_t used = 0;
-    double result = 0;
-    try {
-        result = std::stod(value, &used);
-    } catch (const std::exception&) {
-        used = 0;
-    }
-    if (used == 0 || used != value.size() || !std::isfinite(result))
-        throw usage_error("invalid value of " + name + ": " + value);
-    return result;
-}
-
-long parse_integer(const std::string& name, const std::string& value) {
-    std::size_t used = 0;
-    long result = 0;
-    try {
-        result = std::stol(value, &used);
-    } catch (const std::exception&) {
-        used = 0;
-    }
-    if (used == 0 || used != value.size()) throw usage_error("invalid value of " + name + ": " + value);
-    return result;
 }
 
 // The engines this build contains, by their name in --engine.
@@ -83,6 +52,8 @@ EngineFn find_engine(const std::string& name) {
 // Every option is followed by exactly one value.
 Options parse_options(int argc, char** argv) {
     Options options;
+    std::optional<std::string> radius;  // without it the radius is ceil(3σ)
+    std::string threshold = "100";
     for (int i = 1; i < argc; i += 2) {
         const std::string name = argv[i];
         if (i + 1 == argc) throw usage_error("missing value for " + name);
@@ -104,15 +75,11 @@ Options parse_options(int argc, char** argv) {
         } else if (name == "--engine") {
             options.engine = value;
         } else if (name == "--sigma") {
-            options.sigma = parse_double(name, value);
+            options.sigma = value;
         } else if (name == "--radius") {
-            const long radius = parse_integer(name, value);
-            if (radius < 0 || radius > kMaxRadius) throw usage_error("--radius must be in 0..15");
-            options.radius = static_cast<int>(radius);
+            radius = value;
         } else if (name == "--threshold") {
-            const long threshold = parse_integer(name, value);
-            if (threshold < 0 || threshold > 65535) throw usage_error("--threshold must be in 0..65535");
-            options.threshold = static_cast<uint32_t>(threshold);
+            threshold = value;
         } else {
             throw usage_error("unknown option " + name);
         }
@@ -122,14 +89,12 @@ Options parse_options(int argc, char** argv) {
         throw usage_error("exactly one of --dump-frames and --output is required");
     if (!options.overlay.empty() && options.output.empty()) throw usage_error("--overlay needs --output");
     find_engine(options.engine);
+    try {
+        options.params = parse_params(options.sigma, radius, threshold);
+    } catch (const std::invalid_argument& error) {
+        throw usage_error(error.what());
+    }
     return options;
-}
-
-// The number is zero-padded so that sorting the file names gives the order of the frames.
-std::string numbered_name(const char* prefix, std::size_t index, const char* extension) {
-    char name[64];
-    std::snprintf(name, sizeof(name), "%s_%06zu.%s", prefix, index, extension);
-    return name;
 }
 
 // Saves every frame of the source as a PGM file. The engines are compared on such files, because
@@ -173,14 +138,10 @@ void dump_stages(const Workspace& ws, const std::filesystem::path& directory, st
 // Computes the edge mask of every frame with the chosen engine and saves it under mask_name.
 // With --overlay the edges are also drawn on the color frames, which are encoded into a video.
 void write_masks(FrameSource& source, const Options& options) {
-    const int radius = options.radius ? *options.radius : static_cast<int>(std::ceil(3.0 * options.sigma));
-    if (radius > kMaxRadius)
-        throw usage_error("radius ceil(3*sigma) = " + std::to_string(radius) +
-                          " is above 15; pass a smaller --radius");
     // Masks are PGM files too, so in the input directory they would be read as frames next time.
     if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
         throw usage_error("--output must not be the input directory");
-    const Params params = make_params(options.sigma, radius, options.threshold);
+    const Params& params = options.params;
     const EngineFn engine = find_engine(options.engine);
     std::filesystem::create_directories(options.output);
     if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
@@ -214,8 +175,8 @@ void write_masks(FrameSource& source, const Options& options) {
     if (video) video->finish();
 #endif
     std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine " << options.engine
-              << ", sigma " << options.sigma << ", radius " << radius << ", threshold " << options.threshold
-              << ")\n";
+              << ", sigma " << options.sigma << ", radius " << params.radius << ", threshold "
+              << params.threshold << ")\n";
 }
 
 }  // namespace

@@ -2,6 +2,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <optional>
+#include <stdexcept>
+#include <string>
+#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -47,6 +51,30 @@ TEST(GaussWeights, SumTo256AndAreSymmetric) {
         for (std::size_t i = 0; i < q.size(); ++i)
             EXPECT_EQ(q[i], q[q.size() - 1 - i]) << "i = " << i;
     }
+}
+
+// Command-line text: an empty radius follows from sigma as ceil(3σ), and every value must be a
+// whole number within its range, so "3x" is not read as 3.
+TEST(ParseParams, AcceptsValidTextAndRejectsTheRest) {
+    EXPECT_EQ(parse_params("1", std::nullopt, "100").radius, 3);
+    EXPECT_EQ(parse_params("0.5", std::nullopt, "100").radius, 2);
+    const Params p = parse_params("2", "6", "60");
+    EXPECT_EQ(p.radius, 6);
+    EXPECT_EQ(p.threshold, 60u);
+    EXPECT_EQ(p.q, make_params(2.0, 6, 60).q);
+    // Limits that must still pass: the largest radius and threshold, and sigma 5, the largest one
+    // whose ceil(3σ) fits; sigma 0 gives radius 0, which means no blur.
+    EXPECT_EQ(parse_params("1", "15", "65535").radius, 15);
+    EXPECT_EQ(parse_params("5", std::nullopt, "0").radius, 15);
+    EXPECT_EQ(parse_params("0", std::nullopt, "0").radius, 0);
+
+    const std::optional<std::string> none;
+    for (const auto& [sigma, radius, threshold] :
+         {std::tuple{"1x", none, "100"}, {"nan", none, "100"}, {"6", none, "100"}, {"-1", none, "100"},
+          {"1", "", "100"}, {"1", "3x", "100"}, {"1", "16", "100"}, {"1", "-1", "100"},
+          {"1", "3", "100.5"}, {"1", "3", "-1"}, {"1", "3", "65536"}})
+        EXPECT_THROW(parse_params(sigma, radius, threshold), std::invalid_argument)
+            << sigma << " " << radius.value_or("(none)") << " " << threshold;
 }
 
 }  // namespace

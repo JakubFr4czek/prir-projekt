@@ -2,10 +2,34 @@
 
 #include <cstdint>
 #include <random>
+#include <string>
 
 #include "pipeline/pipeline.hpp"
 
-// Helpers shared by the tests of the filters and of the whole engine.
+// Helpers shared by the tests of the filters and of the engines.
+
+// Image sizes and filter settings on which every parallel engine must match the reference engine:
+// single pixels, single rows and columns, a radius larger than the image, a threshold of 0, the
+// largest radius across several GPU tiles and frames whose sizes do not divide into blocks of rows
+// or GPU thread blocks.
+struct Case {
+    int width, height;
+    double sigma;
+    int radius;
+    uint32_t threshold;
+};
+
+inline const Case kCases[] = {
+    {1, 1, 1.0, 3, 100},     {1, 37, 1.0, 3, 100},    {37, 1, 1.0, 3, 100},     {3, 2, 5.0, 15, 50},
+    {9, 5, 1.0, 0, 399},     {16, 9, 1.0, 3, 0},      {64, 48, 2.0, 6, 60},     {641, 479, 1.0, 3, 100},
+    {70, 40, 5.0, 15, 50},   {1279, 719, 1.0, 3, 100},
+};
+
+// Names a case after its size and parameters, e.g. 641x479_r3_t100.
+inline std::string case_name(const Case& c) {
+    return std::to_string(c.width) + "x" + std::to_string(c.height) + "_r" + std::to_string(c.radius) +
+           "_t" + std::to_string(c.threshold);
+}
 
 inline Image<uint8_t> random_image(int w, int h, unsigned seed) {
     std::mt19937 rng(seed);

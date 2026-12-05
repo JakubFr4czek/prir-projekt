@@ -2,7 +2,6 @@
 // its frames with the sequential engine and saves the masks under their frame numbers.
 #include <mpi.h>
 
-#include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -33,20 +32,6 @@ int count_nodes(int rank) {
     return nodes;
 }
 
-// The whole argument must be a finite number; std::stod alone would accept "3x" as 3.
-double parse_number(const char* text) {
-    std::size_t used = 0;
-    double value = 0;
-    try {
-        value = std::stod(text, &used);
-    } catch (const std::logic_error&) {
-        used = 0;
-    }
-    if (used == 0 || text[used] != '\0' || !std::isfinite(value))
-        throw std::runtime_error(std::string("not a number: ") + text);
-    return value;
-}
-
 void run(int argc, char** argv, int rank, int size) {
     if (argc != 6)
         throw std::runtime_error("usage: pipeline_mpi <directory of PGM frames> <output directory> "
@@ -55,16 +40,7 @@ void run(int argc, char** argv, int rank, int size) {
     // Only rank 0 computes the weights with exp(); the others receive the same bytes, because
     // Params holds plain fields only.
     Params params;
-    if (rank == 0) {
-        const double sigma = parse_number(argv[3]);
-        const double radius = parse_number(argv[4]);
-        const double threshold = parse_number(argv[5]);
-        if (radius != std::floor(radius) || radius < 0 || radius > kMaxRadius)
-            throw std::runtime_error("radius must be an integer in 0..15");
-        if (threshold != std::floor(threshold) || threshold < 0 || threshold > 65535)
-            throw std::runtime_error("threshold must be an integer in 0..65535");
-        params = make_params(sigma, static_cast<int>(radius), static_cast<uint32_t>(threshold));
-    }
+    if (rank == 0) params = parse_params(argv[3], argv[4], argv[5]);
     MPI_Bcast(&params, sizeof(params), MPI_BYTE, 0, MPI_COMM_WORLD);
 
     const auto frames = list_frames(argv[1]);

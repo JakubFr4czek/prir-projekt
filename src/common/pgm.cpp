@@ -75,8 +75,10 @@ std::vector<std::filesystem::path> list_frames(const std::filesystem::path& dire
     return frames;
 }
 
-std::string mask_name(std::size_t index) {
-    char name[32];
-    std::snprintf(name, sizeof(name), "mask_%06zu.pgm", index);
+std::string numbered_name(const char* prefix, std::size_t index, const char* extension) {
+    char name[64];
+    std::snprintf(name, sizeof(name), "%s_%06zu.%s", prefix, index, extension);
     return name;
 }
+
+std::string mask_name(std::size_t index) { return numbered_name("mask", index, "pgm"); }

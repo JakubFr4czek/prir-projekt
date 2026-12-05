@@ -1,6 +1,18 @@
 // Reference engine: readable code without optimizations, which the other engines must match.
 #include "pipeline/pipeline.hpp"
 
+namespace {
+
+// Reads the 3×3 neighbourhood of (x, y) in B for the Sobel filter, mirroring the pixels outside
+// the image with reflect101.
+auto neighbours(GrayIn B, int x, int y) {
+    return [B, x, y](int dx, int dy) -> int {
+        return B.at(reflect101(x + dx, B.width), reflect101(y + dy, B.height));
+    };
+}
+
+}  // namespace
+
 void gauss_h_row(const Params& p, GrayIn I, ImageView<uint16_t> A, int y) {
     const uint8_t* src = I.row(y);
     uint16_t* dst = A.row(y);
@@ -23,22 +35,16 @@ void gauss_v_row(const Params& p, ImageView<const uint16_t> A, GrayOut B, int y)
 }
 
 void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y) {
-    const int W = B.width, H = B.height;
     uint8_t* dst = M.row(y);
-    for (int x = 0; x < W; ++x) {
-        const uint32_t d = sobel_d([&](int dx, int dy) -> int {
-            return B.at(reflect101(x + dx, W), reflect101(y + dy, H));
-        });
+    for (int x = 0; x < B.width; ++x) {
+        const uint32_t d = sobel_d(neighbours(B, x, y));
         dst[x] = d > T2 ? 255 : 0;  // strict >, as the result contract requires
     }
 }
 
 void sobel_gradient_row(GrayIn B, ImageView<int16_t> GX, ImageView<int16_t> GY, int y) {
-    const int W = B.width, H = B.height;
-    for (int x = 0; x < W; ++x) {
-        const Gradient g = sobel_gradient([&](int dx, int dy) -> int {
-            return B.at(reflect101(x + dx, W), reflect101(y + dy, H));
-        });
+    for (int x = 0; x < B.width; ++x) {
+        const Gradient g = sobel_gradient(neighbours(B, x, y));
         GX.at(x, y) = static_cast<int16_t>(g.gx);
         GY.at(x, y) = static_cast<int16_t>(g.gy);
     }
