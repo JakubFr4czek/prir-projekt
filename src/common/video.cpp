@@ -178,6 +178,10 @@ struct VideoWriter::Encoder {
 VideoWriter::VideoWriter(const std::filesystem::path& file, int width, int height, FrameRate fps)
     : encoder_(std::make_unique<Encoder>()) {
     const std::string name = file.string();
+    // libx264 stores colors at half the resolution (YUV 4:2:0), so it refuses odd sizes.
+    if (width % 2 != 0 || height % 2 != 0)
+        throw std::runtime_error("the overlay video needs an even width and height, the frames are " +
+                                 std::to_string(width) + "x" + std::to_string(height));
     Encoder& e = *encoder_;
     // libx264 prints statistics of the encoding at the info level, which would bury the program's output.
     av_log_set_level(AV_LOG_WARNING);

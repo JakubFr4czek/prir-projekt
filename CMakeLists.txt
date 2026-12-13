@@ -12,7 +12,7 @@ option(PIPELINE_WITH_MPI    "MPI engine"    OFF)
 option(PIPELINE_WITH_CUDA   "CUDA engine"   OFF)
 option(PIPELINE_WITH_VIDEO  "Video support via the FFmpeg libraries" ON)
 
-# Source files are added to the targets below as later steps of the plan create them.
+# Every part of the project adds its source files to the targets below.
 add_library(pipeline_core STATIC
   src/common/weights.cpp
   src/common/pgm.cpp

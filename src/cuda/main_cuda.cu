@@ -92,6 +92,11 @@ Options parse_options(int argc, char** argv) {
     if (options.input.empty() || (options.output.empty() && options.measure.csv.empty()))
         throw usage_error("--input and at least one of --output and --csv are required");
     try {
+        if (!options.output.empty()) require_separate_output(options.output, options.input);
+    } catch (const std::runtime_error& error) {
+        throw usage_error(error.what());
+    }
+    try {
         options.params = parse_params(options.sigma, radius, threshold);
     } catch (const std::invalid_argument& error) {
         throw usage_error(error.what());
@@ -196,7 +201,7 @@ void run(const Options& options) {
         FrameRecord& r = records[std::size_t(i)];
         r.diff_pixels =
             count_differences(masks[std::size_t(i)].view(), reference[std::size_t(i) % frames.size()].view());
-        different += r.diff_pixels > 0;
+        different += i >= m.warmup && r.diff_pixels > 0;  // the summary counts measured frames
         last_ready = std::max(last_ready, r.ready_ms);
     }
     // The tile matters only to the fused variants, so the other rows leave it empty.
@@ -208,9 +213,6 @@ void run(const Options& options) {
                            options.params.radius, options.params.threshold, options.slots},
                    records);
     if (!options.output.empty()) {
-        // Masks are PGM files too, so in the input directory they would be read as frames next time.
-        if (fs::exists(options.output) && fs::equivalent(options.output, options.input))
-            throw usage_error("--output must not be the input directory");
         fs::create_directories(options.output);
         for (int64_t i = m.warmup; i < total; ++i)
             write_pgm(options.output / mask_name(std::size_t(i - m.warmup)), masks[std::size_t(i)].view());

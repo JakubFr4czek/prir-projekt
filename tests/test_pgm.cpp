@@ -114,4 +114,18 @@ TEST_F(PgmTest, OpenSourceRejectsADirectoryWithoutFrames) {
     EXPECT_THROW(open_source(dir_), std::runtime_error);
 }
 
+// After 255 the format allows one whitespace byte; a header ended by "\r\n" would shift every pixel
+// by one byte, which the leftover byte at the end reveals.
+TEST_F(PgmTest, ReadRejectsAHeaderEndedByTwoBytes) {
+    std::ofstream(dir_ / "crlf.pgm", std::ios::binary) << "P5\r\n2 2\r\n255\r\n"
+                                                        << std::string("\x0a\x14\x1e\x28");
+    EXPECT_THROW(read_pgm(dir_ / "crlf.pgm"), std::runtime_error);
+}
+
+TEST_F(PgmTest, OutputDirectoryMustNotBeTheInput) {
+    EXPECT_THROW(require_separate_output(dir_, dir_), std::runtime_error);
+    EXPECT_THROW(require_separate_output(dir_ / ".", dir_), std::runtime_error);
+    EXPECT_NO_THROW(require_separate_output(dir_ / "masks", dir_));
+}
+
 }  // namespace

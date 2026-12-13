@@ -109,8 +109,18 @@ Options parse_options(int argc, char** argv) {
         throw usage_error("exactly one of --dump-frames and --output (or --csv) is required");
     if (!options.overlay.empty() && (options.output.empty() || measuring))
         throw usage_error("--overlay needs --output and does not work with --csv");
-    if (!options.dump_stages.empty() && measuring)
-        throw usage_error("--dump-stages does not work with --csv");
+    if (!options.dump_stages.empty() && (measuring || !options.dump_frames.empty()))
+        throw usage_error("--dump-stages works only with --output, without --csv");
+    // The GPU keeps its intermediate images in device memory, so there are no stages to save.
+    if (!options.dump_stages.empty() && options.engine == "cuda")
+        throw usage_error("--dump-stages does not work with --engine cuda");
+    if (!options.output.empty()) {
+        try {
+            require_separate_output(options.output, options.input);
+        } catch (const std::runtime_error& error) {
+            throw usage_error(error.what());
+        }
+    }
     engine_of(options);
     try {
         options.params = parse_params(options.sigma, radius, threshold);
@@ -164,9 +174,6 @@ void dump_stages(const Workspace& ws, const std::filesystem::path& directory, st
 // mask is written and the video file is closed. It is also split into phases, which shows how much
 // of it the engine takes and how much the decoding and writing around it.
 void write_masks(FrameSource& source, const Options& options, Clock::time_point start) {
-    // Masks are PGM files too, so in the input directory they would be read as frames next time.
-    if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
-        throw usage_error("--output must not be the input directory");
     const Params& params = options.params;
     const Engine engine = engine_of(options);
     std::filesystem::create_directories(options.output);
@@ -190,6 +197,14 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
     };
     while (source.next(gray, color)) {
         lap(decode);
+#ifdef PIPELINE_HAVE_VIDEO
+        // The encoder is opened before the first mask is written, so that a frame size it refuses
+        // stops the program before it has written anything.
+        if (color && !video) {
+            video.emplace(options.overlay, rgb.width, rgb.height, source.fps());
+            lap(overlay);
+        }
+#endif
         if (!ws || ws->B.width != gray.width || ws->B.height != gray.height) {
             ws.emplace(gray.width, gray.height);
             mask = Image<uint8_t>(gray.width, gray.height);
@@ -202,7 +217,6 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
 #ifdef PIPELINE_HAVE_VIDEO
         if (color) {
             apply_overlay(rgb, mask.view());
-            if (!video) video.emplace(options.overlay, rgb.width, rgb.height, source.fps());
             video->write(rgb);
         }
 #endif

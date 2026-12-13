@@ -72,7 +72,7 @@ TEST(ParseParams, AcceptsValidTextAndRejectsTheRest) {
     for (const auto& [sigma, radius, threshold] :
          {std::tuple{"1x", none, "100"}, {"nan", none, "100"}, {"6", none, "100"}, {"-1", none, "100"},
           {"1", "", "100"}, {"1", "3x", "100"}, {"1", "16", "100"}, {"1", "-1", "100"},
-          {"1", "3", "100.5"}, {"1", "3", "-1"}, {"1", "3", "65536"}})
+          {"1", "3", "100.5"}, {"1", "3", "-1"}, {"1", "3", "65536"}, {"1e-200", "3", "100"}})
         EXPECT_THROW(parse_params(sigma, radius, threshold), std::invalid_argument)
             << sigma << " " << radius.value_or("(none)") << " " << threshold;
 }

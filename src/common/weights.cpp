@@ -67,7 +67,9 @@ Params make_params(double sigma, int radius, uint32_t threshold) {
         p.q[0] = 256;
         return p;
     }
-    if (!(sigma > 0)) throw std::invalid_argument("sigma must be > 0");
+    // A sigma so small that 2·sigma² underflows to 0 would divide 0 by 0 below.
+    if (!(2.0 * sigma * sigma > 0))
+        throw std::invalid_argument("sigma must be > 0 and not vanishingly small");
 
     // Gaussian bell exp(-i² / (2σ²)) for i = -r..r, normalized below by its sum.
     std::vector<double> g(2 * r + 1);

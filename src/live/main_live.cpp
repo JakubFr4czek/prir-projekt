@@ -210,7 +210,12 @@ void run(Options options) {
             cv::Mat frame;
             for (long i = 1; !stop; ++i) {
                 if (file_fps > 0) std::this_thread::sleep_until(planned_time(start, i, file_fps));
-                if (!capture.read(frame) || frame.empty()) break;
+                // A file ends normally; a camera that stops delivering frames, e.g. one unplugged,
+                // is an error, which must not look like a normal end of the program.
+                if (!capture.read(frame) || frame.empty()) {
+                    if (options.camera) throw std::runtime_error("the camera stopped delivering frames");
+                    break;
+                }
                 latest.put(frame, Clock::now());
             }
         } catch (...) {

@@ -21,6 +21,10 @@ std::vector<std::filesystem::path> list_frames(const std::filesystem::path& dire
 // gives the order of the frames.
 std::string numbered_name(const char* prefix, std::size_t index, const char* extension);
 
+// Throws when `output` is the directory `input`. Masks are PGM files too, so written among the
+// input frames they would be read as frames by the next run.
+void require_separate_output(const std::filesystem::path& output, const std::filesystem::path& input);
+
 // Name of the mask of frame `index`, e.g. mask_000042.pgm. Every engine uses the same names, so
 // that the masks of two engines can be compared file by file.
 std::string mask_name(std::size_t index);

@@ -54,6 +54,10 @@ Image<uint8_t> read_pgm(const std::filesystem::path& path) {
     const auto size = static_cast<std::streamsize>(image.pixels.size());
     if (!in.read(reinterpret_cast<char*>(image.pixels.data()), size))
         throw std::runtime_error(path.string() + " ends before its last pixel");
+    // A header ended by "\r\n" instead of one whitespace byte would shift every pixel by one, which
+    // shows up as a byte left over after the last pixel.
+    if (in.peek() != std::ifstream::traits_type::eof())
+        throw std::runtime_error(path.string() + " is longer than its header declares");
     return image;
 }
 
@@ -79,6 +83,12 @@ std::string numbered_name(const char* prefix, std::size_t index, const char* ext
     char name[64];
     std::snprintf(name, sizeof(name), "%s_%06zu.%s", prefix, index, extension);
     return name;
+}
+
+void require_separate_output(const std::filesystem::path& output, const std::filesystem::path& input) {
+    if (std::filesystem::exists(output) && std::filesystem::exists(input) &&
+        std::filesystem::equivalent(output, input))
+        throw std::runtime_error("the output directory must not be the input directory " + input.string());
 }
 
 std::string mask_name(std::size_t index) { return numbered_name("mask", index, "pgm"); }

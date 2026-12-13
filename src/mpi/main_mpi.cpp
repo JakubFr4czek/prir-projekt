@@ -46,6 +46,7 @@ void run(int argc, char** argv, int rank, int size) {
     const auto frames = list_frames(argv[1]);
     if (frames.empty()) throw std::runtime_error(std::string(argv[1]) + " contains no PGM frames");
     const fs::path output = argv[2];
+    require_separate_output(output, argv[1]);
     if (rank == 0) fs::create_directories(output);
     MPI_Barrier(MPI_COMM_WORLD);
 

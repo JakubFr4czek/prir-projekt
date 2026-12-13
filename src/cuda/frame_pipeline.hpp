@@ -53,7 +53,7 @@ struct Slot {
     uint32_t* hostD = nullptr;
     cudaStream_t stream = nullptr;
     cudaEvent_t done = nullptr;
-    cudaEvent_t kernels_begin = nullptr;  // around the kernels, for the computation time C_i
+    cudaEvent_t kernels_begin = nullptr;  // around the kernels (in R also its copies), for the time C_i
     cudaEvent_t kernels_end = nullptr;
     int frame = -1;                // number of the frame in flight, -1 when the slot is free
     bool downloading = false;      // the download of that frame and `done` are queued
