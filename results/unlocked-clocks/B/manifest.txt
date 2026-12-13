@@ -1,0 +1,20 @@
+date=2026-11-18T12:21:36+01:00
+os=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+distribution=Ubuntu 26.04.1 LTS
+cpu=AMD Ryzen 5 8400F 6-Core Processor
+cores=12
+ram_gb=31.0
+gpu=NVIDIA GeForce RTX 4060, 621.14, 8188 MiB
+cxx=c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+nvcc=none
+mpi=Open MPI v5.0.10
+build_type=Release
+cxx_flags= -O3 -DNDEBUG
+cuda_flags= -O3 -DNDEBUG
+cuda_arch=native
+omp_threads=default
+measured=1000 warmup=100 repeats=5 few_repeats=3
+queue_policy=no frame is dropped
+data=checksums of the frames in ../data.txt
+scenes=crowd_run old_town_cross own main_scene=crowd_run resolutions=480p 720p 1080p 2160p
+sigma=1 radius=3 threshold=100 hz=0 slots=1 tile=32x16

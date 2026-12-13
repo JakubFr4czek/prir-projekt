@@ -1,0 +1,22 @@
+date=2026-11-18T16:33:14+01:00
+os=Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+distribution=Ubuntu 26.04.1 LTS
+cpu=AMD Ryzen 5 8400F 6-Core Processor
+cores=12
+ram_gb=31.0
+gpu=NVIDIA GeForce RTX 4060, 621.14, 8188 MiB
+gpu_state=P2, 2400 MHz, 8251 MHz
+cxx=c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+nvcc=Build cuda_13.3.r13.3/compiler.38244171_0
+mpi=Open MPI v5.0.10
+build_type=Release
+cxx_flags= -O3 -DNDEBUG
+cuda_flags= -O3 -DNDEBUG
+cuda_arch=native
+omp_threads=default
+measured=1000 warmup=100 repeats=5 few_repeats=3
+queue_policy=no frame is dropped
+data=checksums of the frames in ../data.txt
+scene=crowd_run frames=data/experiments/crowd_run/1080p/gray processes=1 2 3 4 6 physical_cores=6
+sigma=1 radius=3 threshold=100 binding=one process per core
+batch_time=includes reading the PGM frames and writing the masks of every process

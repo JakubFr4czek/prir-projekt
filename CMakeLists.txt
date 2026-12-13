@@ -18,6 +18,7 @@ add_library(pipeline_core STATIC
   src/common/pgm.cpp
   src/common/frame_source.cpp
   src/common/overlay.cpp
+  src/common/measure.cpp
   src/seq/engine_seq.cpp)
 target_include_directories(pipeline_core PUBLIC include)
 
@@ -49,9 +50,33 @@ if(PIPELINE_WITH_CUDA)
   enable_language(CUDA)
   set(CMAKE_CUDA_STANDARD 17)
   set(PIPELINE_CUDA_ARCH native CACHE STRING "GPU architecture, e.g. 90")
+  target_sources(pipeline PRIVATE src/cuda/engine_cuda.cu)
+  target_compile_definitions(pipeline PRIVATE PIPELINE_HAVE_CUDA)
+  set_target_properties(pipeline PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
   add_executable(pipeline_cuda src/cuda/main_cuda.cu)
   set_target_properties(pipeline_cuda PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
   target_link_libraries(pipeline_cuda PRIVATE pipeline_core)
+endif()
+
+option(PIPELINE_WITH_LIVE "Live camera prototype, needs OpenCV" OFF)
+
+if(PIPELINE_WITH_LIVE)
+  find_package(OpenCV REQUIRED COMPONENTS core imgproc videoio highgui)
+  find_package(Threads REQUIRED)
+  add_executable(pipeline_live src/live/main_live.cpp)
+  target_include_directories(pipeline_live PRIVATE ${OpenCV_INCLUDE_DIRS})
+  target_link_libraries(pipeline_live PRIVATE pipeline_core ${OpenCV_LIBS} Threads::Threads)
+  if(PIPELINE_WITH_OPENMP)
+    target_sources(pipeline_live PRIVATE src/omp/engine_omp.cpp)
+    target_compile_definitions(pipeline_live PRIVATE PIPELINE_HAVE_OPENMP)
+    target_link_libraries(pipeline_live PRIVATE OpenMP::OpenMP_CXX)
+  endif()
+  if(PIPELINE_WITH_CUDA)
+    target_sources(pipeline_live PRIVATE src/cuda/engine_cuda.cu)
+    target_include_directories(pipeline_live PRIVATE src/cuda)
+    target_compile_definitions(pipeline_live PRIVATE PIPELINE_HAVE_CUDA)
+    set_target_properties(pipeline_live PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
+  endif()
 endif()
 
 include(CTest)

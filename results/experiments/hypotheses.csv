@@ -1,0 +1,79 @@
+hypothesis,condition,comparison,values,verdict
+H1,"crowd_run 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",S vs R,"P95 0.365 ms vs 0.929 ms, wrong frames 0 and 0",supported
+H1,"crowd_run 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",S vs R,"P95 0.803 ms vs 1.994 ms, wrong frames 0 and 0",supported
+H1,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",S vs R,"P95 1.680 ms vs 4.055 ms, wrong frames 0 and 0",supported
+H1,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",S vs R,"P95 6.195 ms vs 15.192 ms, wrong frames 0 and 0",supported
+H1,"old_town_cross 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 0.370 ms vs 0.948 ms, wrong frames 0 and 0",supported
+H1,"old_town_cross 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 0.806 ms vs 1.983 ms, wrong frames 0 and 0",supported
+H1,"old_town_cross 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 1.635 ms vs 4.212 ms, wrong frames 0 and 0",supported
+H1,"old_town_cross 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 6.123 ms vs 15.241 ms, wrong frames 0 and 0",supported
+H1,"own 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 0.415 ms vs 0.932 ms, wrong frames 0 and 0",supported
+H1,"own 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 0.804 ms vs 1.975 ms, wrong frames 0 and 0",supported
+H1,"own 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 1.610 ms vs 4.203 ms, wrong frames 0 and 0",supported
+H1,"own 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",S vs R,"P95 6.093 ms vs 15.214 ms, wrong frames 0 and 0",supported
+H2,"crowd_run 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F1 vs S,"kernels 0.222 ms vs 0.228 ms, P95 0.365 ms vs 0.365 ms, wrong frames 0",supported
+H2,"crowd_run 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F2 vs S,"kernels 0.185 ms vs 0.228 ms, P95 0.325 ms vs 0.365 ms, wrong frames 0",supported
+H2,"crowd_run 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F1 vs S,"kernels 0.542 ms vs 0.552 ms, P95 0.800 ms vs 0.803 ms, wrong frames 0",supported
+H2,"crowd_run 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F2 vs S,"kernels 0.445 ms vs 0.552 ms, P95 0.699 ms vs 0.803 ms, wrong frames 0",supported
+H2,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F1 vs S,"kernels 1.141 ms vs 1.167 ms, P95 1.632 ms vs 1.680 ms, wrong frames 0",supported
+H2,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F2 vs S,"kernels 0.938 ms vs 1.167 ms, P95 1.415 ms vs 1.680 ms, wrong frames 0",supported
+H2,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F1 vs S,"kernels 4.356 ms vs 4.567 ms, P95 6.034 ms vs 6.195 ms, wrong frames 0",supported
+H2,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 5 runs",F2 vs S,"kernels 3.558 ms vs 4.567 ms, P95 5.194 ms vs 6.195 ms, wrong frames 0",supported
+H2,"old_town_cross 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 0.222 ms vs 0.227 ms, P95 0.367 ms vs 0.370 ms, wrong frames 0",supported
+H2,"old_town_cross 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.184 ms vs 0.227 ms, P95 0.323 ms vs 0.370 ms, wrong frames 0",supported
+H2,"old_town_cross 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 0.548 ms vs 0.553 ms, P95 0.862 ms vs 0.806 ms, wrong frames 0",rejected
+H2,"old_town_cross 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.445 ms vs 0.553 ms, P95 0.709 ms vs 0.806 ms, wrong frames 0",supported
+H2,"old_town_cross 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 1.145 ms vs 1.165 ms, P95 1.668 ms vs 1.635 ms, wrong frames 0",rejected
+H2,"old_town_cross 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.942 ms vs 1.165 ms, P95 1.455 ms vs 1.635 ms, wrong frames 0",supported
+H2,"old_town_cross 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 4.349 ms vs 4.569 ms, P95 5.870 ms vs 6.123 ms, wrong frames 0",supported
+H2,"old_town_cross 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 3.541 ms vs 4.569 ms, P95 5.035 ms vs 6.123 ms, wrong frames 0",supported
+H2,"own 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 0.223 ms vs 0.231 ms, P95 0.362 ms vs 0.415 ms, wrong frames 0",supported
+H2,"own 480p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.184 ms vs 0.231 ms, P95 0.327 ms vs 0.415 ms, wrong frames 0",supported
+H2,"own 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 0.543 ms vs 0.553 ms, P95 0.806 ms vs 0.804 ms, wrong frames 0",rejected
+H2,"own 720p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.445 ms vs 0.553 ms, P95 0.709 ms vs 0.804 ms, wrong frames 0",supported
+H2,"own 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 1.144 ms vs 1.164 ms, P95 1.612 ms vs 1.610 ms, wrong frames 0",rejected
+H2,"own 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 0.938 ms vs 1.164 ms, P95 1.418 ms vs 1.610 ms, wrong frames 0",supported
+H2,"own 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F1 vs S,"kernels 4.361 ms vs 4.562 ms, P95 6.001 ms vs 6.093 ms, wrong frames 0",supported
+H2,"own 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 1 runs",F2 vs S,"kernels 3.555 ms vs 4.562 ms, P95 5.087 ms vs 6.093 ms, wrong frames 0",supported
+H3,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 0.622 ms vs 0.939 ms, P95 1.100 ms vs 1.414 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 0.565 ms vs 0.939 ms, P95 1.040 ms vs 1.414 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 0.636 ms vs 0.939 ms, P95 1.112 ms vs 1.414 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 0.592 ms vs 0.939 ms, P95 1.071 ms vs 1.414 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 0.692 ms vs 0.959 ms, P95 1.176 ms vs 1.431 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 0.627 ms vs 0.959 ms, P95 1.102 ms vs 1.431 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 0.785 ms vs 0.959 ms, P95 1.263 ms vs 1.431 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 0.690 ms vs 0.959 ms, P95 1.165 ms vs 1.431 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 0.807 ms vs 1.000 ms, P95 1.282 ms vs 1.500 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 0.737 ms vs 1.000 ms, P95 1.214 ms vs 1.500 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 0.921 ms vs 1.000 ms, P95 1.396 ms vs 1.500 ms, wrong frames 0",F3 wins
+H3,"crowd_run 1080p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 0.843 ms vs 1.000 ms, P95 1.315 ms vs 1.500 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 2.307 ms vs 3.559 ms, P95 3.815 ms vs 5.215 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 2.082 ms vs 3.559 ms, P95 3.603 ms vs 5.215 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 2.391 ms vs 3.559 ms, P95 3.954 ms vs 5.215 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=1, r=3, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 2.199 ms vs 3.559 ms, P95 3.734 ms vs 5.215 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 2.590 ms vs 3.645 ms, P95 4.141 ms vs 5.224 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 2.318 ms vs 3.645 ms, P95 3.880 ms vs 5.224 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 2.977 ms vs 3.645 ms, P95 4.526 ms vs 5.224 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=2, r=6, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 2.566 ms vs 3.645 ms, P95 4.111 ms vs 5.224 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 16x16 vs fastest F2 (32x16),"kernels 3.018 ms vs 3.792 ms, P95 4.587 ms vs 5.333 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 32x16 vs fastest F2 (32x16),"kernels 2.746 ms vs 3.792 ms, P95 4.386 ms vs 5.333 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 32x8 vs fastest F2 (32x16),"kernels 3.533 ms vs 3.792 ms, P95 5.317 ms vs 5.333 ms, wrong frames 0",F3 wins
+H3,"crowd_run 2160p, sigma=3, r=9, T=100, max throughput, 1 slot, 3 runs",F3 64x8 vs fastest F2 (32x16),"kernels 3.153 ms vs 3.792 ms, P95 4.783 ms vs 5.333 ms, wrong frames 0",F3 wins
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, max throughput, 5 runs",2 slots vs 1,"FPS 774 vs 546, P95 2.416 ms vs 1.690 ms, wrong frames 0",FPS higher
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, max throughput, 5 runs",3 slots vs 1,"FPS 769 vs 546, P95 4.657 ms vs 1.690 ms, wrong frames 0",FPS higher
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, camera 30 Hz, 3 runs",2 slots vs 1,"P95 2.252 ms vs 2.307 ms, P95 queue wait 0.304 ms vs 0.296 ms, wrong frames 0",P95 lower
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, camera 30 Hz, 3 runs",3 slots vs 1,"P95 2.299 ms vs 2.307 ms, P95 queue wait 0.321 ms vs 0.296 ms, wrong frames 0",P95 lower
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, camera 60 Hz, 3 runs",2 slots vs 1,"P95 2.256 ms vs 2.289 ms, P95 queue wait 0.290 ms vs 0.260 ms, wrong frames 0",P95 lower
+H4,"crowd_run 1080p, S, sigma=1, r=3, T=100, camera 60 Hz, 3 runs",3 slots vs 1,"P95 2.260 ms vs 2.289 ms, P95 queue wait 0.284 ms vs 0.260 ms, wrong frames 0",P95 lower
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, max throughput, 5 runs",2 slots vs 1,"FPS 198 vs 142, P95 9.475 ms vs 6.150 ms, wrong frames 0",FPS higher
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, max throughput, 5 runs",3 slots vs 1,"FPS 196 vs 142, P95 18.264 ms vs 6.150 ms, wrong frames 0",FPS higher
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, camera 30 Hz, 3 runs",2 slots vs 1,"P95 7.173 ms vs 7.229 ms, P95 queue wait 0.902 ms vs 0.967 ms, wrong frames 0",P95 lower
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, camera 30 Hz, 3 runs",3 slots vs 1,"P95 7.217 ms vs 7.229 ms, P95 queue wait 0.907 ms vs 0.967 ms, wrong frames 0",P95 lower
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, camera 60 Hz, 3 runs",2 slots vs 1,"P95 6.941 ms vs 7.049 ms, P95 queue wait 0.745 ms vs 0.735 ms, wrong frames 0",P95 lower
+H4,"crowd_run 2160p, S, sigma=1, r=3, T=100, camera 60 Hz, 3 runs",3 slots vs 1,"P95 7.034 ms vs 7.049 ms, P95 queue wait 0.715 ms vs 0.735 ms, wrong frames 0",P95 lower
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node, 5 runs",1 processes vs 1,"batch 12.790 s vs 12.790 s, speedup 1.00, efficiency 1.00, masks identical: yes",reference
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node, 5 runs",2 processes vs 1,"batch 6.722 s vs 12.790 s, speedup 1.90, efficiency 0.95, masks identical: yes",speedup 1.90
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node, 5 runs",3 processes vs 1,"batch 4.629 s vs 12.790 s, speedup 2.76, efficiency 0.92, masks identical: yes",speedup 2.76
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node, 5 runs",4 processes vs 1,"batch 3.597 s vs 12.790 s, speedup 3.56, efficiency 0.89, masks identical: yes",speedup 3.56
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node, 5 runs",6 processes vs 1,"batch 2.719 s vs 12.790 s, speedup 4.70, efficiency 0.78, masks identical: yes",speedup 4.70
+H5,"crowd_run 1080p, sigma=1, r=3, T=100, batch of 250 frames, 1 node",limit of the speedup,"processes measured: 1, 2, 3, 4, 6",efficiency below 0.8 from 6 processes

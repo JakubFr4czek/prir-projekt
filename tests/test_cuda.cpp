@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <iterator>
 #include <string>
 #include <tuple>
 
@@ -9,21 +10,25 @@
 #include "reference.hpp"
 
 // The same check as EngineConformance for the CPU engines: on every case the GPU mask must equal
-// the mask of the sequential reference engine, in every variant.
+// the mask of the sequential reference engine, in every variant and with every tile.
 namespace {
 
-class CudaConformance : public testing::TestWithParam<std::tuple<Variant, Case>> {};
-
-TEST_P(CudaConformance, MaskEqualsSequentialReference) {
-    const auto [variant, c] = GetParam();
+void expect_reference_mask(Variant variant, TileSize tile, const Case& c) {
     const Image<uint8_t> in = random_image(c.width, c.height, 2024);
     const Params params = make_params(c.sigma, c.radius, c.threshold);
     Workspace ws(c.width, c.height);
     Image<uint8_t> reference(c.width, c.height), mask(c.width, c.height);
 
     process_frame_seq(params, in.view(), reference.view(), ws);
-    process_frame_cuda(variant, params, in.view(), mask.view());
+    process_frame_cuda(variant, params, in.view(), mask.view(), tile);
     EXPECT_EQ(mask.pixels, reference.pixels);
+}
+
+class CudaConformance : public testing::TestWithParam<std::tuple<Variant, Case>> {};
+
+TEST_P(CudaConformance, MaskEqualsSequentialReference) {
+    const auto [variant, c] = GetParam();
+    expect_reference_mask(variant, kTiles[0], c);
 }
 
 INSTANTIATE_TEST_SUITE_P(Gpu, CudaConformance,
@@ -33,6 +38,24 @@ INSTANTIATE_TEST_SUITE_P(Gpu, CudaConformance,
                          [](const auto& info) {
                              return std::string(variant_name(std::get<0>(info.param))) + "_" +
                                     case_name(std::get<1>(info.param));
+                         });
+
+// The other tile sizes of the fused variants; each one splits the image and its margins differently.
+class CudaTiles : public testing::TestWithParam<std::tuple<Variant, TileSize, Case>> {};
+
+TEST_P(CudaTiles, MaskEqualsSequentialReference) {
+    const auto [variant, tile, c] = GetParam();
+    expect_reference_mask(variant, tile, c);
+}
+
+INSTANTIATE_TEST_SUITE_P(Gpu, CudaTiles,
+                         testing::Combine(testing::Values(Variant::F2, Variant::F3),
+                                          testing::ValuesIn(std::begin(kTiles) + 1, std::end(kTiles)),
+                                          testing::ValuesIn(kCases)),
+                         [](const auto& info) {
+                             return std::string(variant_name(std::get<0>(info.param))) + "_" +
+                                    tile_name(std::get<1>(info.param)) + "_" +
+                                    case_name(std::get<2>(info.param));
                          });
 
 }  // namespace
