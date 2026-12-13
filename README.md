@@ -4,6 +4,8 @@ This project builds an image-processing pipeline whose output can be used as an 
 
 The same pipeline is implemented in sequential, OpenMP, MPI and CUDA engines that return byte-identical results. The project then measures how much each engine lowers latency and raises throughput, and whether fusing pipeline stages and limiting data transfers on the GPU pays off.
 
+![A video frame, its edge mask and the frame with the edges drawn as an overlay](report/figures/screens/overlay.jpg)
+
 ## How it works
 
 Every engine computes the same three stages:
