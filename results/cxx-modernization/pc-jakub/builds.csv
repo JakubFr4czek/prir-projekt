@@ -1,0 +1,8 @@
+build,sha,tests,ctest_seconds,changed_files
+base,854fec4c8ad5eed878f4afaa41ee11efd4a31d20,146,15,
+overwrite,ca2ba0d7986ecfb80d2df625f72946badcbf5cfe,146,14,include/pipeline/measured_masks.hpp src/common/main.cpp src/cuda/frame_pipeline.hpp src/cuda/main_cuda.cu
+jthread,78aac9deca70102255c4cd0d91487c8f03683ea6,146,14,src/live/main_live.cpp
+span,5484243d0553229d83abce35cb2ac679f7acc476,146,14,include/pipeline/image.hpp src/common/pgm.cpp
+mdspan,a682dbe17ff8f5a73f9b0b5e263725435e8eb03f,147,14,src/seq/engine_seq.cpp tests/test_filters.cpp
+f3-r3,4725a7765d92cf97656aa5f06716956bc3cb542f,146,14,src/cuda/frame_pipeline.hpp src/cuda/kernels.hpp
+combined,1aee405b6ce4602216e50497d846b6b2406a629b,147,15,include/pipeline/image.hpp include/pipeline/measured_masks.hpp src/common/main.cpp src/common/pgm.cpp src/cuda/frame_pipeline.hpp src/cuda/kernels.hpp src/cuda/main_cuda.cu src/live/main_live.cpp src/seq/engine_seq.cpp tests/test_filters.cpp

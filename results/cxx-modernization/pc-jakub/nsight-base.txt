@@ -1,0 +1,3 @@
+==PROF== Connected to process 40764 (C:\Users\Jaqb\.t3\scratch\2026-11-24-act-as-the-test-sub-db0c13b1\b-base\pipeline_cuda.exe)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+==PROF== Disconnected from process 40764

@@ -65,8 +65,10 @@ void write_pgm(const std::filesystem::path& path, ImageView<const uint8_t> image
     std::ofstream out(path, std::ios::binary);
     out << "P5\n" << image.width << ' ' << image.height << "\n255\n";
     // Rows are written one by one, because a view may keep padding after each row.
-    for (int y = 0; y < image.height; ++y)
-        out.write(reinterpret_cast<const char*>(image.row(y)), image.width);
+    for (int y = 0; y < image.height; ++y) {
+        const auto pixels = image.row_pixels(y);
+        out.write(reinterpret_cast<const char*>(pixels.data()), static_cast<std::streamsize>(pixels.size_bytes()));
+    }
     out.flush();
     if (!out) throw std::runtime_error("cannot write " + path.string());
 }

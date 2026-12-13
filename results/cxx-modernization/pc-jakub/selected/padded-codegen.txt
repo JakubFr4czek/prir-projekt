@@ -1,0 +1,168 @@
+write_pgm, archived x64 MSVC 19.44.35230 Release objects
+Symbol  ?write_pgm@@YAXAEBVpath@filesystem@std@@U?$ImageView@$$CBE@@@Z
+Object  CMakeFiles/pipeline_core.dir/src/common/pgm.cpp.obj
+Base object SHA-256      a8d8b2d2b886481922f700a1660fac2dbb0f5b50f1a608ef8c5da7c9ed994792
+Selected object SHA-256  ad9149df6e50d89531aadb4a23ceacdf957129cc3d2b39be184f22316c815524
+Writer section SHA-256   afd6f77b2edfd7ab711f11157d5b5017becc0438b081e89d6e9a1a53c6bf6987
+
+Both objects have these exact 652 bytes and 31 IMAGE_REL_AMD64_REL32 relocations.
+Offsets are relative to the external writer symbol. Targets come from each object's own
+COFF symbol table. The bytes include encoded addends, before the linker patches operands.
+The six associated destructor funclets also have identical bytes and relocation tuples.
+
+Offset  Unrelocated instruction bytes and Intel disassembly. Brackets mark relocation sites.
+
+0000    48 89 5c 24 18                 mov    QWORD PTR [rsp+0x18],rbx
+0005    48 89 74 24 20                 mov    QWORD PTR [rsp+0x20],rsi
+000a    55                             push   rbp
+000b    57                             push   rdi
+000c    41 54                          push   r12
+000e    41 56                          push   r14
+0010    41 57                          push   r15
+0012    48 8d ac 24 50 ff ff ff        lea    rbp,[rsp-0xb0]
+001a    48 81 ec b0 01 00 00           sub    rsp,0x1b0
+0021    48 8b 05 00 00 00 00           mov    rax,QWORD PTR [rip+0x0]  [0x0024 __security_cookie]
+0028    48 33 c4                       xor    rax,rsp
+002b    48 89 85 a0 00 00 00           mov    QWORD PTR [rbp+0xa0],rax
+0032    48 8b da                       mov    rbx,rdx
+0035    4c 8b f9                       mov    r15,rcx
+0038    33 f6                          xor    esi,esi
+003a    89 74 24 20                    mov    DWORD PTR [rsp+0x20],esi
+003e    48 8b f9                       mov    rdi,rcx
+0041    48 83 79 18 07                 cmp    QWORD PTR [rcx+0x18],0x7
+0046    76 03                          jbe    0x4b
+0048    48 8b 39                       mov    rdi,QWORD PTR [rcx]
+004b    48 8d 05 00 00 00 00           lea    rax,[rip+0x0]  [0x004e ??_8?$basic_ofstream@DU?$char_traits@D@std@@@std@@7B@]
+0052    48 89 44 24 30                 mov    QWORD PTR [rsp+0x30],rax
+0057    48 8d 4d d8                    lea    rcx,[rbp-0x28]
+005b    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x005d __imp_??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ]
+0061    90                             nop
+0062    c7 44 24 20 01 00 00 00        mov    DWORD PTR [rsp+0x20],0x1
+006a    45 33 c9                       xor    r9d,r9d
+006d    45 33 c0                       xor    r8d,r8d
+0070    48 8d 54 24 38                 lea    rdx,[rsp+0x38]
+0075    48 8d 4c 24 30                 lea    rcx,[rsp+0x30]
+007a    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x007c __imp_??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z]
+0080    90                             nop
+0081    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+0086    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+008a    4c 8d 25 00 00 00 00           lea    r12,[rip+0x0]  [0x008d ??_7?$basic_ofstream@DU?$char_traits@D@std@@@std@@6B@]
+0091    4c 89 64 0c 30                 mov    QWORD PTR [rsp+rcx*1+0x30],r12
+0096    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+009b    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+009f    8d 91 58 ff ff ff              lea    edx,[rcx-0xa8]
+00a5    89 54 0c 2c                    mov    DWORD PTR [rsp+rcx*1+0x2c],edx
+00a9    48 8d 4c 24 38                 lea    rcx,[rsp+0x38]
+00ae    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x00b0 __imp_??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ]
+00b4    48 8d 05 00 00 00 00           lea    rax,[rip+0x0]  [0x00b7 ??_7?$basic_filebuf@DU?$char_traits@D@std@@@std@@6B@]
+00bb    48 89 44 24 38                 mov    QWORD PTR [rsp+0x38],rax
+00c0    c6 45 b4 00                    mov    BYTE PTR [rbp-0x4c],0x0
+00c4    c6 45 a9 00                    mov    BYTE PTR [rbp-0x57],0x0
+00c8    48 8d 4c 24 38                 lea    rcx,[rsp+0x38]
+00cd    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x00cf __imp_?_Init@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAXXZ]
+00d3    48 89 75 b8                    mov    QWORD PTR [rbp-0x48],rsi
+00d7    48 8b 05 00 00 00 00           mov    rax,QWORD PTR [rip+0x0]  [0x00da ?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IEAAXPEAU_iobuf@@W4_Initfl@23@@Z@4U_Mbstatet@@A]
+00de    48 89 45 ac                    mov    QWORD PTR [rbp-0x54],rax
+00e2    48 89 75 a0                    mov    QWORD PTR [rbp-0x60],rsi
+00e6    41 b9 40 00 00 00              mov    r9d,0x40
+00ec    41 b8 22 00 00 00              mov    r8d,0x22
+00f2    48 8b d7                       mov    rdx,rdi
+00f5    48 8d 4c 24 38                 lea    rcx,[rsp+0x38]
+00fa    e8 00 00 00 00                 call   0xff  [0x00fb ?open@?$basic_filebuf@DU?$char_traits@D@std@@@std@@QEAAPEAV12@PEB_WHH@Z]
+00ff    48 85 c0                       test   rax,rax
+0102    75 20                          jne    0x124
+0104    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+0109    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+010d    48 8d 44 24 30                 lea    rax,[rsp+0x30]
+0112    48 03 c8                       add    rcx,rax
+0115    45 33 c0                       xor    r8d,r8d
+0118    ba 02 00 00 00                 mov    edx,0x2
+011d    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x011f __imp_?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z]
+0123    90                             nop
+0124    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+0129    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+012d    4c 89 64 0c 30                 mov    QWORD PTR [rsp+rcx*1+0x30],r12
+0132    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+0137    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+013b    8d 91 58 ff ff ff              lea    edx,[rcx-0xa8]
+0141    89 54 0c 2c                    mov    DWORD PTR [rsp+rcx*1+0x2c],edx
+0145    48 8d 15 00 00 00 00           lea    rdx,[rip+0x0]  [0x0148 ??_C@_03MNPJOALA@P5?6@]
+014c    48 8d 4c 24 30                 lea    rcx,[rsp+0x30]
+0151    e8 00 00 00 00                 call   0x156  [0x0152 ??$?6U?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@PEBD@Z]
+0156    48 63 73 08                    movsxd rsi,DWORD PTR [rbx+0x8]
+015a    8b d6                          mov    edx,esi
+015c    48 8b c8                       mov    rcx,rax
+015f    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x0161 __imp_??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z]
+0165    48 8b c8                       mov    rcx,rax
+0168    b2 20                          mov    dl,0x20
+016a    e8 00 00 00 00                 call   0x16f  [0x016b ??$?6U?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@D@Z]
+016f    8b 7b 0c                       mov    edi,DWORD PTR [rbx+0xc]
+0172    8b d7                          mov    edx,edi
+0174    48 8b c8                       mov    rcx,rax
+0177    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x0179 __imp_??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z]
+017d    48 8b c8                       mov    rcx,rax
+0180    48 8d 15 00 00 00 00           lea    rdx,[rip+0x0]  [0x0183 ??_C@_05CLPNFBLO@?6255?6@]
+0187    e8 00 00 00 00                 call   0x18c  [0x0188 ??$?6U?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@PEBD@Z]
+018c    85 ff                          test   edi,edi
+018e    7e 2a                          jle    0x1ba
+0190    4c 8b 73 10                    mov    r14,QWORD PTR [rbx+0x10]
+0194    48 8b 1b                       mov    rbx,QWORD PTR [rbx]
+0197    66 0f 1f 84 00 00 00 00 00     nop    WORD PTR [rax+rax*1+0x0]
+01a0    4c 8b c6                       mov    r8,rsi
+01a3    48 8b d3                       mov    rdx,rbx
+01a6    48 8d 4c 24 30                 lea    rcx,[rsp+0x30]
+01ab    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x01ad __imp_?write@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@PEBD_J@Z]
+01b1    49 03 de                       add    rbx,r14
+01b4    48 83 ef 01                    sub    rdi,0x1
+01b8    75 e6                          jne    0x1a0
+01ba    48 8d 4c 24 30                 lea    rcx,[rsp+0x30]
+01bf    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x01c1 __imp_?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ]
+01c5    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+01ca    48 63 50 04                    movsxd rdx,DWORD PTR [rax+0x4]
+01ce    48 8d 4c 24 30                 lea    rcx,[rsp+0x30]
+01d3    48 03 ca                       add    rcx,rdx
+01d6    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x01d8 __imp_??7ios_base@std@@QEBA_NXZ]
+01dc    84 c0                          test   al,al
+01de    75 6b                          jne    0x24b
+01e0    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+01e5    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+01e9    4c 89 64 0c 30                 mov    QWORD PTR [rsp+rcx*1+0x30],r12
+01ee    48 8b 44 24 30                 mov    rax,QWORD PTR [rsp+0x30]
+01f3    48 63 48 04                    movsxd rcx,DWORD PTR [rax+0x4]
+01f7    8d 91 58 ff ff ff              lea    edx,[rcx-0xa8]
+01fd    89 54 0c 2c                    mov    DWORD PTR [rsp+rcx*1+0x2c],edx
+0201    48 8d 4c 24 38                 lea    rcx,[rsp+0x38]
+0206    e8 00 00 00 00                 call   0x20b  [0x0207 ??1?$basic_filebuf@DU?$char_traits@D@std@@@std@@UEAA@XZ]
+020b    48 8d 4c 24 40                 lea    rcx,[rsp+0x40]
+0210    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x0212 __imp_??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ]
+0216    48 8d 4d d8                    lea    rcx,[rbp-0x28]
+021a    ff 15 00 00 00 00              call   QWORD PTR [rip+0x0]  [0x021c __imp_??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ]
+0220    48 8b 8d a0 00 00 00           mov    rcx,QWORD PTR [rbp+0xa0]
+0227    48 33 cc                       xor    rcx,rsp
+022a    e8 00 00 00 00                 call   0x22f  [0x022b __security_check_cookie]
+022f    4c 8d 9c 24 b0 01 00 00        lea    r11,[rsp+0x1b0]
+0237    49 8b 5b 40                    mov    rbx,QWORD PTR [r11+0x40]
+023b    49 8b 73 48                    mov    rsi,QWORD PTR [r11+0x48]
+023f    49 8b e3                       mov    rsp,r11
+0242    41 5f                          pop    r15
+0244    41 5e                          pop    r14
+0246    41 5c                          pop    r12
+0248    5f                             pop    rdi
+0249    5d                             pop    rbp
+024a    c3                             ret
+024b    48 8d 55 60                    lea    rdx,[rbp+0x60]
+024f    49 8b cf                       mov    rcx,r15
+0252    e8 00 00 00 00                 call   0x257  [0x0253 ?string@path@filesystem@std@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@XZ]
+0257    90                             nop
+0258    4c 8b c0                       mov    r8,rax
+025b    48 8d 15 00 00 00 00           lea    rdx,[rip+0x0]  [0x025e ??_C@_0O@HOELMPLK@cannot?5write?5@]
+0262    48 8d 8d 80 00 00 00           lea    rcx,[rbp+0x80]
+0269    e8 00 00 00 00                 call   0x26e  [0x026a ??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@QEBD$$QEAV10@@Z]
+026e    90                             nop
+026f    48 8b d0                       mov    rdx,rax
+0272    48 8d 4d 48                    lea    rcx,[rbp+0x48]
+0276    e8 00 00 00 00                 call   0x27b  [0x0277 ??0runtime_error@std@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z]
+027b    48 8d 15 00 00 00 00           lea    rdx,[rip+0x0]  [0x027e _TI2?AVruntime_error@std@@]
+0282    48 8d 4d 48                    lea    rcx,[rbp+0x48]
+0286    e8 00 00 00 00                 call   0x28b  [0x0287 _CxxThrowException]
+028b    cc                             int3

@@ -1,15 +1,42 @@
 // Reference engine: readable code without optimizations, which the other engines must match.
 #include "pipeline/pipeline.hpp"
 
+#include <version>
+#if defined(__cpp_lib_mdspan) && __cpp_lib_mdspan >= 202207L
+#include <array>
+#include <mdspan>
+#endif
+
 namespace {
+
+#if defined(__cpp_lib_mdspan) && __cpp_lib_mdspan >= 202207L
+using Pixels = std::mdspan<const uint8_t, std::dextents<std::ptrdiff_t, 2>, std::layout_stride>;
+
+Pixels pixels_of(GrayIn image) {
+    const Pixels::extents_type shape(image.height, image.width);
+    const std::array<std::ptrdiff_t, 2> strides{image.stride, 1};
+    return Pixels(image.data, Pixels::mapping_type(shape, strides));
+}
 
 // Reads the 3×3 neighbourhood of (x, y) in B for the Sobel filter, mirroring the pixels outside
 // the image with reflect101.
-auto neighbours(GrayIn B, int x, int y) {
-    return [B, x, y](int dx, int dy) -> int {
-        return B.at(reflect101(x + dx, B.width), reflect101(y + dy, B.height));
+auto neighbours(const Pixels& pixels, int x, int y) {
+    return [&pixels, x, y](int dx, int dy) -> int {
+        const int row = reflect101(y + dy, static_cast<int>(pixels.extent(0)));
+        const int col = reflect101(x + dx, static_cast<int>(pixels.extent(1)));
+        return pixels[row, col];
     };
 }
+#else
+// Keep using ImageView when the host standard library lacks std::mdspan.
+GrayIn pixels_of(GrayIn image) { return image; }
+
+auto neighbours(GrayIn image, int x, int y) {
+    return [image, x, y](int dx, int dy) -> int {
+        return image.at(reflect101(x + dx, image.width), reflect101(y + dy, image.height));
+    };
+}
+#endif
 
 }  // namespace
 
@@ -35,16 +62,20 @@ void gauss_v_row(const Params& p, ImageView<const uint16_t> A, GrayOut B, int y)
 }
 
 void sobel_threshold_row(uint32_t T2, GrayIn B, GrayOut M, int y) {
+    if (B.width == 0) return;
+    const auto pixels = pixels_of(B);
     uint8_t* dst = M.row(y);
     for (int x = 0; x < B.width; ++x) {
-        const uint32_t d = sobel_d(neighbours(B, x, y));
+        const uint32_t d = sobel_d(neighbours(pixels, x, y));
         dst[x] = d > T2 ? 255 : 0;  // strict >, as the result contract requires
     }
 }
 
 void sobel_gradient_row(GrayIn B, ImageView<int16_t> GX, ImageView<int16_t> GY, int y) {
+    if (B.width == 0) return;
+    const auto pixels = pixels_of(B);
     for (int x = 0; x < B.width; ++x) {
-        const Gradient g = sobel_gradient(neighbours(B, x, y));
+        const Gradient g = sobel_gradient(neighbours(pixels, x, y));
         GX.at(x, y) = static_cast<int16_t>(g.gx);
         GY.at(x, y) = static_cast<int16_t>(g.gy);
     }

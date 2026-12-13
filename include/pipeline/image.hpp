@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <type_traits>
 #include <vector>
 
@@ -17,11 +18,13 @@ struct ImageView {
     std::ptrdiff_t stride = 0;
 
     T* row(int y) const { return data + y * stride; }
+    std::span<T> row_pixels(int y) const { return {row(y), static_cast<std::size_t>(width)}; }
     T& at(int x, int y) const { return row(y)[x]; }
 
     // Lets a writable view be passed where a function only reads.
-    template <class U = T, std::enable_if_t<!std::is_const_v<U>, int> = 0>
-    operator ImageView<const U>() const { return {data, width, height, stride}; }
+    operator ImageView<const T>() const requires (!std::is_const_v<T>) {
+        return {data, width, height, stride};
+    }
 };
 
 // Owns its pixels and stores them without padding, so its stride equals its width.

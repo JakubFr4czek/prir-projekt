@@ -2,7 +2,6 @@
 // mask with the chosen engine and draws the edges on the picture in a window. Keys: + and - change
 // the threshold, m toggles between the picture and the mask, q or Esc quits.
 #include <algorithm>
-#include <atomic>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -13,6 +12,7 @@
 #include <optional>
 #include <sstream>
 #include <stdexcept>
+#include <stop_token>
 #include <string>
 #include <thread>
 #include <vector>
@@ -201,15 +201,17 @@ void run(Options options) {
     // A file is played at the tempo of the recording, so that it behaves like a camera.
     LatestFrame latest;
     latest.put(bgr, Clock::now());
-    std::atomic<bool> stop{false};
     std::exception_ptr camera_error;
     const double file_fps = options.file.empty() ? 0 : capture.get(cv::CAP_PROP_FPS);
-    std::thread camera([&] {
+    std::jthread camera([&](std::stop_token stop) {
         try {
             const Clock::time_point start = Clock::now();
             cv::Mat frame;
-            for (long i = 1; !stop; ++i) {
-                if (file_fps > 0) std::this_thread::sleep_until(planned_time(start, i, file_fps));
+            for (long i = 1; !stop.stop_requested(); ++i) {
+                if (file_fps > 0) {
+                    std::this_thread::sleep_until(planned_time(start, i, file_fps));
+                    if (stop.stop_requested()) break;
+                }
                 // A file ends normally; a camera that stops delivering frames, e.g. one unplugged,
                 // is an error, which must not look like a normal end of the program.
                 if (!capture.read(frame) || frame.empty()) {
@@ -223,16 +225,6 @@ void run(Options options) {
         }
         latest.close();
     });
-    // Stops and joins the camera thread however the main loop ends, also by an exception, because a
-    // std::thread destroyed while running ends the whole program.
-    struct StopCamera {
-        std::atomic<bool>& stop;
-        std::thread& thread;
-        ~StopCamera() {
-            stop = true;
-            if (thread.joinable()) thread.join();
-        }
-    } stop_camera{stop, camera};
 
     // The window runs in the main thread, which macOS requires.
     bool show_mask = false;
@@ -279,8 +271,7 @@ void run(Options options) {
         if (key == '+' || key == '=') T = std::min<uint32_t>(T + 10, 65535);
         if (key == '-') T -= std::min<uint32_t>(T, 10);
     }
-    // The camera thread stops after its current read, which takes at most one frame period.
-    stop = true;
+    camera.request_stop();
     camera.join();
     cv::destroyAllWindows();
     if (camera_error) std::rethrow_exception(camera_error);

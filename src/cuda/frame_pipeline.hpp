@@ -100,6 +100,8 @@ void enqueue_fused(const Job& job, Slot& s) {
     const dim3 block(TW + 2, TH + 2), grid(ceil_div(job.W, TW), ceil_div(job.H, TH));
     if (job.variant == Variant::F2)
         fused_v_sobel<TW, TH><<<grid, block, 0, s.stream>>>(s.A, s.M, job.W, job.H, job.taps, job.T2);
+    else if (job.taps.r == 3)
+        fused_all<TW, TH, 3><<<grid, block, 0, s.stream>>>(s.I, s.M, job.W, job.H, job.taps, job.T2);
     else
         fused_all<TW, TH><<<grid, block, 0, s.stream>>>(s.I, s.M, job.W, job.H, job.taps, job.T2);
 }

@@ -39,7 +39,7 @@ The live prototype `pipeline_live` takes frames from a camera or a video file an
 
 ## Setup
 
-You need a C++17 compiler, CMake 3.24 or newer, Ninja, pkg-config, OpenMP and the FFmpeg development libraries. The Python tools also need NumPy. The project builds on macOS and on Windows through WSL 2; the CUDA engine needs an NVIDIA GPU, so it runs only on Windows.
+You need a C++23 compiler, CMake 3.24 or newer, Ninja, pkg-config, OpenMP and the FFmpeg development libraries. The Python tools also need NumPy. The project builds on macOS and on Windows through WSL 2; the CUDA engine needs an NVIDIA GPU, so it runs only on Windows.
 
 Clone the repository first. The first configuration downloads GoogleTest, so it needs internet access.
 
@@ -82,6 +82,8 @@ sudo apt install build-essential cmake ninja-build pkg-config git python3-numpy 
     libavformat-dev libavcodec-dev libswscale-dev libavutil-dev \
     openmpi-bin libopenmpi-dev libopencv-dev
 ```
+
+CUDA sources use C++23 when CMake and the CUDA compiler support it, or C++20 on toolchains such as NVCC 12.9. Shared CPU/GPU headers must also compile in that C++20 mode.
 
 For the CUDA engine, install the NVIDIA graphics driver in Windows only; WSL uses it, and no driver is installed inside Ubuntu. Then install the CUDA Toolkit in Ubuntu from NVIDIA's repository for WSL-Ubuntu, following the steps on NVIDIA's CUDA download page, and add its compiler to the path:
 

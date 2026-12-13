@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(prir-projekt LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)   # performance is measured only in optimized builds
@@ -48,7 +48,16 @@ endif()
 
 if(PIPELINE_WITH_CUDA)
   enable_language(CUDA)
-  set(CMAKE_CUDA_STANDARD 17)
+  # CUDA 12.9 on the RTX test machine supports C++20.
+  if("cuda_std_23" IN_LIST CMAKE_CUDA_COMPILE_FEATURES)
+    set(CMAKE_CUDA_STANDARD 23)
+  else()
+    set(CMAKE_CUDA_STANDARD 20)
+  endif()
+  set(CMAKE_CUDA_STANDARD_REQUIRED ON)
+  # pipeline was created before enabling the optional CUDA language.
+  set_target_properties(pipeline PROPERTIES
+    CUDA_STANDARD ${CMAKE_CUDA_STANDARD} CUDA_STANDARD_REQUIRED ON)
   set(PIPELINE_CUDA_ARCH native CACHE STRING "GPU architecture, e.g. 90")
   target_sources(pipeline PRIVATE src/cuda/engine_cuda.cu)
   target_compile_definitions(pipeline PRIVATE PIPELINE_HAVE_CUDA)

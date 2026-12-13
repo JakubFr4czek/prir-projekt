@@ -70,20 +70,21 @@ __global__ void sobel_threshold(const uint8_t* B, uint8_t* M, int W, int H, uint
 // and below, so the window of A has TH + 2r + 2 rows. Every pixel of a window is read through
 // reflect101, also where the margin lies outside the image; blurring such reflected data gives
 // exactly the reflected blurred pixel, because both reflect101 and the weights are symmetric.
-template <int TW, int TH>
-using TileA = uint16_t[TH + 2 * kMaxRadius + 2][TW + 2];
+template <int TW, int TH, int Capacity = kMaxRadius>
+using TileA = uint16_t[TH + 2 * Capacity + 2][TW + 2];
 template <int TW, int TH>
 using TileB = uint8_t[TH + 2][TW + 2];
 
 // Last part of F2 and F3: vertical blur of the A window into B, then Sobel and threshold for the
 // pixels of the tile. Every thread of the block must call it, because it contains a barrier.
-template <int TW, int TH>
-__device__ void blur_v_sobel_tile(const TileA<TW, TH>& sA, TileB<TW, TH>& sB, uint8_t* M, int W, int H,
-                                  const Taps& t, uint32_t T2) {
+template <int TW, int TH, int Capacity = kMaxRadius>
+__device__ __forceinline__ void blur_v_sobel_tile(const TileA<TW, TH, Capacity>& sA, TileB<TW, TH>& sB,
+                                                  uint8_t* M, int W, int H, const Taps& t, int r,
+                                                  uint32_t T2) {
     const int tx = int(threadIdx.x), ty = int(threadIdx.y);
     uint32_t sum = 0;
-    for (int j = -t.r; j <= t.r; ++j)
-        sum += t.q[j + t.r] * sA[ty + t.r + j][tx];
+    for (int j = -r; j <= r; ++j)
+        sum += t.q[j + r] * sA[ty + r + j][tx];
     sB[ty][tx] = uint8_t((sum + 32768u) >> 16);
     __syncthreads();
 
@@ -110,33 +111,36 @@ __global__ void fused_v_sobel(const uint16_t* A, uint8_t* M, int W, int H, Taps 
         sA[wy][tx] = A[reflect101(y0 - 1 - t.r + wy, H) * W + reflect101(x0 - 1 + tx, W)];
     __syncthreads();
 
-    blur_v_sobel_tile<TW, TH>(sA, sB, M, W, H, t, T2);
+    blur_v_sobel_tile<TW, TH>(sA, sB, M, W, H, t, t.r, T2);
 }
 
 // F3: the whole pipeline in one kernel. The tile loads the input with a margin of r + 1, blurs it
 // horizontally into the local A window and continues as F2.
-template <int TW, int TH>
+// The default instantiation sizes its buffers for any supported runtime radius.
+template <int TW, int TH, int FixedRadius = -1>
 __global__ void fused_all(const uint8_t* I, uint8_t* M, int W, int H, Taps t, uint32_t T2) {
-    __shared__ uint8_t sI[TH + 2 * kMaxRadius + 2][TW + 2 * kMaxRadius + 2];
-    __shared__ TileA<TW, TH> sA;
+    constexpr int capacity = FixedRadius < 0 ? kMaxRadius : FixedRadius;
+    const int r = FixedRadius < 0 ? t.r : FixedRadius;
+    __shared__ uint8_t sI[TH + 2 * capacity + 2][TW + 2 * capacity + 2];
+    __shared__ TileA<TW, TH, capacity> sA;
     __shared__ TileB<TW, TH> sB;
     const int tx = int(threadIdx.x), ty = int(threadIdx.y);
     const int x0 = int(blockIdx.x) * TW, y0 = int(blockIdx.y) * TH;
 
-    const int IW = TW + 2 * t.r + 2, IH = TH + 2 * t.r + 2;
+    const int IW = TW + 2 * r + 2, IH = TH + 2 * r + 2;
     for (int wy = ty; wy < IH; wy += TH + 2)
         for (int wx = tx; wx < IW; wx += TW + 2)
-            sI[wy][wx] = I[reflect101(y0 - 1 - t.r + wy, H) * W + reflect101(x0 - 1 - t.r + wx, W)];
+            sI[wy][wx] = I[reflect101(y0 - 1 - r + wy, H) * W + reflect101(x0 - 1 - r + wx, W)];
     __syncthreads();
 
     // Horizontal blur of every row of the window, for the columns of the tile and its margin.
     for (int ay = ty; ay < IH; ay += TH + 2) {
         uint32_t sum = 0;
-        for (int i = -t.r; i <= t.r; ++i)
-            sum += t.q[i + t.r] * sI[ay][tx + t.r + i];
+        for (int i = -r; i <= r; ++i)
+            sum += t.q[i + r] * sI[ay][tx + r + i];
         sA[ay][tx] = uint16_t(sum);
     }
     __syncthreads();
 
-    blur_v_sobel_tile<TW, TH>(sA, sB, M, W, H, t, T2);
+    blur_v_sobel_tile<TW, TH, capacity>(sA, sB, M, W, H, t, r, T2);
 }

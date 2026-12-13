@@ -125,6 +125,24 @@ TEST(Sobel, ReadsPixelsOutsideTheImageThroughReflect101) {
     }
 }
 
+TEST(Sobel, GradientReadsPaddedRectangularView) {
+    constexpr int width = 5, height = 3, stride = 8;
+    Image<uint8_t> storage(stride, height);
+    ImageView<uint8_t> input{storage.pixels.data(), width, height, stride};
+    for (int y = 0; y < height; ++y)
+        for (int x = 0; x < stride; ++x)
+            storage.view().at(x, y) = x < width ? 3 * x + 10 * y : 255;
+
+    Image<int16_t> gx(width, height), gy(width, height);
+    for (int y = 0; y < height; ++y) {
+        sobel_gradient_row(input, gx.view(), gy.view(), y);
+        for (int x = 0; x < width; ++x) {
+            EXPECT_EQ(gx.view().at(x, y), x == 0 || x == width - 1 ? 0 : 24);
+            EXPECT_EQ(gy.view().at(x, y), y == 0 || y == height - 1 ? 0 : 80);
+        }
+    }
+}
+
 // Thresholds the edge strength of the whole image B with the threshold T.
 Image<uint8_t> mask_of(uint32_t T, GrayIn B) {
     Image<uint8_t> M(B.width, B.height);
