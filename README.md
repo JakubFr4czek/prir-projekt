@@ -39,7 +39,7 @@ The live prototype `pipeline_live` takes frames from a camera or a video file an
 
 ## Setup
 
-You need a C++17 compiler, CMake 3.24 or newer, Ninja, pkg-config, OpenMP and the FFmpeg development libraries. The Python tools also need NumPy. The project builds on macOS and on Windows through WSL 2; the CUDA engine needs an NVIDIA GPU, so it runs only on Windows.
+You need a C++23 compiler, CMake 3.24 or newer, Ninja, pkg-config, OpenMP and the FFmpeg development libraries. The Python tools also need NumPy. The project builds on macOS and on Windows through WSL 2; the CUDA engine needs an NVIDIA GPU, so it runs only on Windows.
 
 Clone the repository first. The first configuration downloads GoogleTest, so it needs internet access.
 
@@ -82,6 +82,8 @@ sudo apt install build-essential cmake ninja-build pkg-config git python3-numpy 
     libavformat-dev libavcodec-dev libswscale-dev libavutil-dev \
     openmpi-bin libopenmpi-dev libopencv-dev
 ```
+
+CUDA sources use C++23 when CMake and the CUDA compiler support it, or C++20 on toolchains such as NVCC 12.9. Shared CPU/GPU headers must also compile in that C++20 mode.
 
 For the CUDA engine, install the NVIDIA graphics driver in Windows only; WSL uses it, and no driver is installed inside Ubuntu. Then install the CUDA Toolkit in Ubuntu from NVIDIA's repository for WSL-Ubuntu, following the steps on NVIDIA's CUDA download page, and add its compiler to the path:
 
@@ -215,3 +217,47 @@ Integer computations need types that hold the largest value of every stage. The 
 | `gx`, `gy` | change of brightness horizontally and vertically | `int` | ±1,020 |
 | `D` | edge strength, `gx² + gy²` | `uint32_t` | 2,080,800 |
 | `M` | output mask | `uint8_t` | 255 |
+
+## Formatting and linting
+
+Use clang-format and clang-tidy from LLVM 23.1.6. From the repository root, check the
+format of the C++ and CUDA sources (replace `--dry-run --Werror` with `-i` to apply it):
+
+```sh
+git ls-files -z -- '*.cpp' '*.hpp' '*.cu' | xargs -0 clang-format --dry-run --Werror
+```
+
+The `format` GitHub Actions workflow runs the same check on every pull request. The commit that
+reformatted the whole code base is listed in `.git-blame-ignore-revs`; GitHub skips it in blame
+views, and `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same locally.
+
+Add `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` to the CMake configuration for the engines you
+want to check. With the resulting build directory, check the project's C++ translation units:
+
+```sh
+run-clang-tidy -p build "^$PWD/(src|tests)/.*[.]cpp$"
+```
+
+clang-tidy checks only host C++ translation units. The CUDA sources (`src/cuda/*.cu` and the
+headers only they include, `kernels.hpp` and `frame_pipeline.hpp`) are formatted but not linted,
+so keep their names consistent with the rules in `.clang-tidy` by hand.
+
+To check for dangling pointers, references and views during compilation, use a separate
+build with a Clang C++ compiler that supports
+[`-Wlifetime-safety-permissive`](https://clang.llvm.org/docs/LifetimeSafety.html).
+This starts with Clang's high-confidence checks.
+
+```sh
+cmake -S . -B build-lifetime -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
+    -DPIPELINE_WITH_LIFETIME_ANALYSIS=ON -DPIPELINE_WITH_OPENMP=OFF \
+    -DPIPELINE_WITH_VIDEO=OFF
+cmake --build build-lifetime
+```
+
+Use the LLVM Clang on your PATH or give its full path in `CMAKE_CXX_COMPILER`. With the
+option enabled, CMake checks the flag and reports an error if the compiler lacks it. The
+warning applies to project C++ files and tests for the enabled engines. CUDA translation
+units and third-party targets use their usual compiler options.
+
+The formatter also covers CUDA kernels. Build with `PIPELINE_WITH_CUDA=ON` and run CTest
+on a CUDA machine to check the device code and compare its results with the reference engine.

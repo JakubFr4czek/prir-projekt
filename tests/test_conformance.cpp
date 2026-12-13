@@ -26,10 +26,11 @@ TEST_P(EngineConformance, MaskEqualsSequentialReference) {
 
 #ifdef PIPELINE_HAVE_OPENMP
 INSTANTIATE_TEST_SUITE_P(Omp, EngineConformance,
-                         testing::Combine(testing::Values(process_frame_omp), testing::ValuesIn(kCases)),
+                         testing::Combine(testing::Values(process_frame_omp),
+                                          testing::ValuesIn(kCases)),
                          [](const auto& info) { return case_name(std::get<1>(info.param)); });
 #else
 GTEST_ALLOW_UNINSTANTIATED_PARAMETERIZED_TEST(EngineConformance);
 #endif
 
-}  // namespace
+} // namespace

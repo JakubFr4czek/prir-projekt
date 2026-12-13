@@ -29,8 +29,8 @@ struct Options {
     std::filesystem::path dump_stages;
     std::filesystem::path overlay;
     std::string engine = "seq";
-    std::string variant = "S";  // only for the CUDA engine
-    std::string sigma = "1";    // as given, for the summary line
+    std::string variant = "S"; // only for the CUDA engine
+    std::string sigma = "1";   // as given, for the summary line
     Params params;
     MeasureOptions measure;
 };
@@ -38,11 +38,13 @@ struct Options {
 std::runtime_error usage_error(const std::string& problem) {
     return std::runtime_error(
         problem +
-        "\nusage: pipeline --input <video file or directory of PGM frames> --dump-frames <directory>"
+        "\nusage: pipeline --input <video file or directory of PGM frames> --dump-frames "
+        "<directory>"
         "\n       pipeline --input <...> --output <directory> [--engine seq|omp|cuda] [--variant S]"
         "\n                [--sigma 1] [--radius ceil(3*sigma)] [--threshold 100]"
         "\n                [--dump-stages <directory>] [--overlay <video file>]"
-        "\n       pipeline --input <...> --csv <file> [--output <directory>] [--engine ...] [--sigma ...]"
+        "\n       pipeline --input <...> --csv <file> [--output <directory>] [--engine ...] "
+        "[--sigma ...]"
         "\n                [--hz 0] [--frames <count>] [--warmup 0] [--run-id <name>]"
         "\n                [--reference <directory of reference masks>]");
 }
@@ -59,11 +61,12 @@ Engine engine_of(const Options& options) {
 // Every option is followed by exactly one value.
 Options parse_options(int argc, char** argv) {
     Options options;
-    std::optional<std::string> radius;  // without it the radius is ceil(3σ)
+    std::optional<std::string> radius; // without it the radius is ceil(3σ)
     std::string threshold = "100";
     for (int i = 1; i < argc; i += 2) {
         const std::string name = argv[i];
-        if (i + 1 == argc) throw usage_error("missing value for " + name);
+        if (i + 1 == argc)
+            throw usage_error("missing value for " + name);
         const std::string value = argv[i + 1];
         if (name == "--input") {
             options.input = value;
@@ -96,21 +99,34 @@ Options parse_options(int argc, char** argv) {
             } catch (const std::invalid_argument& error) {
                 throw usage_error(error.what());
             }
-            if (!known) throw usage_error("unknown option " + name);
+            if (!known)
+                throw usage_error("unknown option " + name);
         }
     }
     const bool measuring = !options.measure.csv.empty();
     const MeasureOptions& m = options.measure;
-    if (!measuring && (m.hz > 0 || m.frames > 0 || m.warmup > 0 || m.run_id != MeasureOptions{}.run_id ||
-                       !m.reference.empty()))
-        throw usage_error("--hz, --frames, --warmup, --run-id and --reference work only with --csv");
-    if (options.input.empty()) throw usage_error("--input is required");
+    if (!measuring && (m.hz > 0 || m.frames > 0 || m.warmup > 0 ||
+                       m.run_id != MeasureOptions{}.run_id || !m.reference.empty()))
+        throw usage_error(
+            "--hz, --frames, --warmup, --run-id and --reference work only with --csv");
+    if (options.input.empty())
+        throw usage_error("--input is required");
     if (options.dump_frames.empty() == (options.output.empty() && !measuring))
         throw usage_error("exactly one of --dump-frames and --output (or --csv) is required");
     if (!options.overlay.empty() && (options.output.empty() || measuring))
         throw usage_error("--overlay needs --output and does not work with --csv");
-    if (!options.dump_stages.empty() && measuring)
-        throw usage_error("--dump-stages does not work with --csv");
+    if (!options.dump_stages.empty() && (measuring || !options.dump_frames.empty()))
+        throw usage_error("--dump-stages works only with --output, without --csv");
+    // The GPU keeps its intermediate images in device memory, so there are no stages to save.
+    if (!options.dump_stages.empty() && options.engine == "cuda")
+        throw usage_error("--dump-stages does not work with --engine cuda");
+    if (!options.output.empty()) {
+        try {
+            require_separate_output(options.output, options.input);
+        } catch (const std::runtime_error& error) {
+            throw usage_error(error.what());
+        }
+    }
     engine_of(options);
     try {
         options.params = parse_params(options.sigma, radius, threshold);
@@ -126,8 +142,9 @@ Options parse_options(int argc, char** argv) {
 void dump_frames(FrameSource& source, const std::filesystem::path& directory) {
     std::filesystem::create_directories(directory);
     if (!list_frames(directory).empty())
-        throw std::runtime_error(directory.string() + " already contains PGM frames; remove them or choose "
-                                                      "another directory");
+        throw std::runtime_error(directory.string() +
+                                 " already contains PGM frames; remove them or choose "
+                                 "another directory");
     Image<uint8_t> gray;
     std::size_t count = 0;
     while (source.next(gray, nullptr))
@@ -144,16 +161,18 @@ void write_int16(const std::filesystem::path& path, const Image<int16_t>& image)
     out.write(reinterpret_cast<const char*>(image.pixels.data()),
               static_cast<std::streamsize>(image.pixels.size() * sizeof(int16_t)));
     out.flush();
-    if (!out) throw std::runtime_error("cannot write " + path.string());
+    if (!out)
+        throw std::runtime_error("cannot write " + path.string());
 }
 
 // Diagnostic mode: equal masks can hide a difference in an earlier stage, for example a wrong
 // rounding of B, so the blurred image and both derivatives are saved for every frame.
 void dump_stages(const Workspace& ws, const std::filesystem::path& directory, std::size_t index) {
-    const GrayIn B = ws.B.view();
-    Image<int16_t> gx(B.width, B.height), gy(B.width, B.height);
-    for (int y = 0; y < B.height; ++y) sobel_gradient_row(B, gx.view(), gy.view(), y);
-    write_pgm(directory / numbered_name("b", index, "pgm"), B);
+    const GrayIn blurred = ws.blurred.view();
+    Image<int16_t> gx(blurred.width, blurred.height), gy(blurred.width, blurred.height);
+    for (int y = 0; y < blurred.height; ++y)
+        sobel_gradient_row(blurred, gx.view(), gy.view(), y);
+    write_pgm(directory / numbered_name("b", index, "pgm"), blurred);
     write_int16(directory / numbered_name("gx", index, "i16"), gx);
     write_int16(directory / numbered_name("gy", index, "i16"), gy);
 }
@@ -164,13 +183,11 @@ void dump_stages(const Workspace& ws, const std::filesystem::path& directory, st
 // mask is written and the video file is closed. It is also split into phases, which shows how much
 // of it the engine takes and how much the decoding and writing around it.
 void write_masks(FrameSource& source, const Options& options, Clock::time_point start) {
-    // Masks are PGM files too, so in the input directory they would be read as frames next time.
-    if (std::filesystem::exists(options.output) && std::filesystem::equivalent(options.output, options.input))
-        throw usage_error("--output must not be the input directory");
     const Params& params = options.params;
     const Engine engine = engine_of(options);
     std::filesystem::create_directories(options.output);
-    if (!options.dump_stages.empty()) std::filesystem::create_directories(options.dump_stages);
+    if (!options.dump_stages.empty())
+        std::filesystem::create_directories(options.dump_stages);
 
     Image<uint8_t> gray, mask;
     RgbImage rgb;
@@ -190,38 +207,47 @@ void write_masks(FrameSource& source, const Options& options, Clock::time_point 
     };
     while (source.next(gray, color)) {
         lap(decode);
-        if (!ws || ws->B.width != gray.width || ws->B.height != gray.height) {
+#ifdef PIPELINE_HAVE_VIDEO
+        // The encoder is opened before the first mask is written, so that a frame size it refuses
+        // stops the program before it has written anything.
+        if (color && !video) {
+            video.emplace(options.overlay, rgb.width, rgb.height, source.fps());
+            lap(overlay);
+        }
+#endif
+        if (!ws || ws->blurred.width != gray.width || ws->blurred.height != gray.height) {
             ws.emplace(gray.width, gray.height);
             mask = Image<uint8_t>(gray.width, gray.height);
         }
         engine(params, gray.view(), mask.view(), *ws);
         lap(compute);
         write_pgm(options.output / mask_name(count), mask.view());
-        if (!options.dump_stages.empty()) dump_stages(*ws, options.dump_stages, count);
+        if (!options.dump_stages.empty())
+            dump_stages(*ws, options.dump_stages, count);
         lap(masks);
 #ifdef PIPELINE_HAVE_VIDEO
         if (color) {
             apply_overlay(rgb, mask.view());
-            if (!video) video.emplace(options.overlay, rgb.width, rgb.height, source.fps());
             video->write(rgb);
         }
 #endif
         lap(overlay);
         ++count;
     }
-    lap(decode);  // the last call of next, which drains the decoder
+    lap(decode); // the last call of next, which drains the decoder
 #ifdef PIPELINE_HAVE_VIDEO
-    if (video) video->finish();
+    if (video)
+        video->finish();
 #endif
     lap(overlay);
     const double seconds = ms_between(start, Clock::now()) / 1000;
     // scripts/run_experiments.sh reads the numbers of the last two lines by their positions.
-    std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine " << options.engine
-              << ", sigma " << options.sigma << ", radius " << params.radius << ", threshold "
-              << params.threshold << ")\n"
+    std::cout << "wrote " << count << " masks to " << options.output.string() << " (engine "
+              << options.engine << ", sigma " << options.sigma << ", radius " << params.radius
+              << ", threshold " << params.threshold << ")\n"
               << "pipeline time " << seconds << " s, " << double(count) / seconds << " FPS\n"
-              << "phase times decode " << decode / 1000 << " s, engine " << compute / 1000 << " s, masks "
-              << masks / 1000 << " s, overlay " << overlay / 1000 << " s\n";
+              << "phase times decode " << decode / 1000 << " s, engine " << compute / 1000
+              << " s, masks " << masks / 1000 << " s, overlay " << overlay / 1000 << " s\n";
 }
 
 // Measurement mode. The frames are decoded and the masks allocated before the clock starts. Each
@@ -232,14 +258,15 @@ void measure(const Options& options) {
     const std::vector<Image<uint8_t>> frames = load_frames(options.input);
     check_reference(options.measure.reference, frames.size());
     const MeasureOptions& m = options.measure;
-    const int W = frames.front().width, H = frames.front().height;
+    const int width = frames.front().width, height = frames.front().height;
     const int64_t total = m.warmup + (m.frames > 0 ? m.frames : int64_t(frames.size()));
     const auto input_of = [&](int64_t i) -> const Image<uint8_t>& {
         return frames[std::size_t(i) % frames.size()];
     };
     const Engine engine = engine_of(options);
-    Workspace ws(W, H);
-    std::vector<Image<uint8_t>> masks(static_cast<std::size_t>(total), Image<uint8_t>(W, H));
+    Workspace ws(width, height);
+    std::vector<Image<uint8_t>> masks(static_cast<std::size_t>(total),
+                                      Image<uint8_t>(width, height));
     std::vector<FrameRecord> records(static_cast<std::size_t>(total));
 
     const Clock::time_point t0 = Clock::now();
@@ -259,27 +286,35 @@ void measure(const Options& options) {
         r.compute_ms = ms_between(begin, ready);
     }
 
-    const std::vector<Image<uint8_t>> reference = reference_masks(options.params, frames, m.reference);
+    const std::vector<Image<uint8_t>> reference =
+        reference_masks(options.params, frames, m.reference);
     for (int64_t i = 0; i < total; ++i)
-        records[std::size_t(i)].diff_pixels =
-            count_differences(masks[std::size_t(i)].view(), reference[std::size_t(i) % frames.size()].view());
+        records[std::size_t(i)].diff_pixels = count_differences(
+            masks[std::size_t(i)].view(), reference[std::size_t(i) % frames.size()].view());
     // The CUDA engine of this program waits for every frame and times it on the host, unlike
     // pipeline_cuda, so its rows get their own name.
     const bool cuda = options.engine == "cuda";
-    const RunInfo run{cuda ? "cuda-sync" : options.engine, cuda ? options.variant : "", "",
-                      W, H, options.sigma, options.params.radius, options.params.threshold,
+    const RunInfo run{cuda ? "cuda-sync" : options.engine,
+                      cuda ? options.variant : "",
+                      "",
+                      width,
+                      height,
+                      options.sigma,
+                      options.params.radius,
+                      options.params.threshold,
                       engine_workers(options.engine)};
     append_csv(m, run, records);
     if (!options.output.empty()) {
         std::filesystem::create_directories(options.output);
         for (int64_t i = m.warmup; i < total; ++i)
-            write_pgm(options.output / mask_name(std::size_t(i - m.warmup)), masks[std::size_t(i)].view());
+            write_pgm(options.output / mask_name(std::size_t(i - m.warmup)),
+                      masks[std::size_t(i)].view());
     }
     std::cout << "measured " << total - m.warmup << " frames after " << m.warmup
               << " warm-up frames, rows in " << m.csv.string() << '\n';
 }
 
-}  // namespace
+} // namespace
 
 int main(int argc, char** argv) {
     try {

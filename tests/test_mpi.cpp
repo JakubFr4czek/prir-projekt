@@ -28,11 +28,13 @@ int process_count() {
 TEST(Mpi, BroadcastWeightsAreIdenticalOnEveryProcess) {
     const Params computed = make_params(2.0, 6, 100);
     Params params;
-    if (process_rank() == 0) params = computed;
+    if (process_rank() == 0)
+        params = computed;
     MPI_Bcast(&params, sizeof(params), MPI_BYTE, 0, MPI_COMM_WORLD);
 
     std::vector<Params> all(static_cast<std::size_t>(process_count()));
-    MPI_Allgather(&params, sizeof(params), MPI_BYTE, all.data(), sizeof(params), MPI_BYTE, MPI_COMM_WORLD);
+    MPI_Allgather(&params, sizeof(params), MPI_BYTE, all.data(), sizeof(params), MPI_BYTE,
+                  MPI_COMM_WORLD);
     for (int r = 0; r < process_count(); ++r) {
         EXPECT_EQ(all[std::size_t(r)].radius, computed.radius) << "rank " << r;
         EXPECT_EQ(all[std::size_t(r)].threshold, computed.threshold) << "rank " << r;
@@ -52,7 +54,7 @@ TEST(Mpi, FrameRangesOfAllProcessesSumToBatch) {
     }
 }
 
-}  // namespace
+} // namespace
 
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);

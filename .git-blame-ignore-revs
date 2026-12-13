@@ -1,0 +1,5 @@
+# Commits that only reformat code. GitHub uses this file automatically; for local
+# git blame run: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Configure Clang tooling and format C++ and CUDA sources
+b903d6de4e23a1768fd83d20a676c55cfb7bcea5

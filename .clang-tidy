@@ -1,0 +1,20 @@
+Checks: '-*,bugprone-suspicious-semicolon,bugprone-use-after-move,performance-for-range-copy,readability-identifier-naming'
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(^|.*/)(include/pipeline|src|tests)/'
+# Dependencies fetched into the build tree are not project code, also when one is not included as
+# a system header or the checkout itself lies under a directory named src.
+ExcludeHeaderFilterRegex: '(^|.*/)_deps/'
+CheckOptions:
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.PrivateMemberSuffix: '_'
+  readability-identifier-naming.PrivateMemberCase: lower_case
+  readability-identifier-naming.GlobalConstantCase: CamelCase
+  readability-identifier-naming.GlobalConstantPrefix: k
+  readability-identifier-naming.ProtectedMemberSuffix: '_'
+  readability-identifier-naming.ProtectedMemberCase: lower_case
+  readability-identifier-naming.TemplateParameterCase: CamelCase

@@ -46,7 +46,8 @@ TEST(GaussWeights, SumTo256AndAreSymmetric) {
         SCOPED_TRACE(testing::Message() << "sigma " << sigma << ", radius " << radius);
         const std::vector<uint32_t> q = weights(sigma, radius);
         uint32_t sum = 0;
-        for (uint32_t w : q) sum += w;
+        for (uint32_t w : q)
+            sum += w;
         EXPECT_EQ(sum, 256u);
         for (std::size_t i = 0; i < q.size(); ++i)
             EXPECT_EQ(q[i], q[q.size() - 1 - i]) << "i = " << i;
@@ -69,12 +70,20 @@ TEST(ParseParams, AcceptsValidTextAndRejectsTheRest) {
     EXPECT_EQ(parse_params("0", std::nullopt, "0").radius, 0);
 
     const std::optional<std::string> none;
-    for (const auto& [sigma, radius, threshold] :
-         {std::tuple{"1x", none, "100"}, {"nan", none, "100"}, {"6", none, "100"}, {"-1", none, "100"},
-          {"1", "", "100"}, {"1", "3x", "100"}, {"1", "16", "100"}, {"1", "-1", "100"},
-          {"1", "3", "100.5"}, {"1", "3", "-1"}, {"1", "3", "65536"}})
+    for (const auto& [sigma, radius, threshold] : {std::tuple{"1x", none, "100"},
+                                                   {"nan", none, "100"},
+                                                   {"6", none, "100"},
+                                                   {"-1", none, "100"},
+                                                   {"1", "", "100"},
+                                                   {"1", "3x", "100"},
+                                                   {"1", "16", "100"},
+                                                   {"1", "-1", "100"},
+                                                   {"1", "3", "100.5"},
+                                                   {"1", "3", "-1"},
+                                                   {"1", "3", "65536"},
+                                                   {"1e-200", "3", "100"}})
         EXPECT_THROW(parse_params(sigma, radius, threshold), std::invalid_argument)
             << sigma << " " << radius.value_or("(none)") << " " << threshold;
 }
 
-}  // namespace
+} // namespace
