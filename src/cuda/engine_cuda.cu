@@ -18,8 +18,18 @@ void process_frame_cuda(Variant v, const Params& p, GrayIn in, GrayOut mask, Til
         allocated = n;
     }
 
-    for (int y = 0; y < H; ++y) std::memcpy(slot.hostIn + std::size_t(y) * W, in.row(y), W);
+    if (in.stride == W) {
+        std::memcpy(slot.hostIn, in.data, n);
+    } else {
+        for (int y = 0; y < H; ++y)
+            std::memcpy(slot.hostIn + std::size_t(y) * W, in.row(y), W);
+    }
     enqueue_frame(make_job(p, W, H, v, tile), slot);
     check(cudaEventSynchronize(slot.done));
-    for (int y = 0; y < H; ++y) std::memcpy(mask.row(y), slot.hostOut + std::size_t(y) * W, W);
+    if (mask.stride == W) {
+        std::memcpy(mask.data, slot.hostOut, n);
+    } else {
+        for (int y = 0; y < H; ++y)
+            std::memcpy(mask.row(y), slot.hostOut + std::size_t(y) * W, W);
+    }
 }
