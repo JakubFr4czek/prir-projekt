@@ -46,14 +46,15 @@ using ScalerPtr = std::unique_ptr<SwsContext, ScalerDeleter>;
 // An output file is released differently from an input one: the file is closed separately.
 struct OutputDeleter {
     void operator()(AVFormatContext* format) const {
-        if (!(format->oformat->flags & AVFMT_NOFILE)) avio_closep(&format->pb);
+        if (!(format->oformat->flags & AVFMT_NOFILE))
+            avio_closep(&format->pb);
         avformat_free_context(format);
     }
 };
 
 // These flags make swscale use its reference C code instead of CPU-specific optimizations, whose
 // rounding can differ slightly. The conversion then gives the same bytes regardless of the CPU.
-constexpr int scaler_flags = SWS_ACCURATE_RND | SWS_BITEXACT;
+constexpr int kScalerFlags = SWS_ACCURATE_RND | SWS_BITEXACT;
 
 class VideoSource final : public FrameSource {
 public:
@@ -71,20 +72,23 @@ public:
         decoder_.reset(avcodec_alloc_context3(codec));
         packet_.reset(av_packet_alloc());
         frame_.reset(av_frame_alloc());
-        if (!decoder_ || !packet_ || !frame_) throw std::bad_alloc();
+        if (!decoder_ || !packet_ || !frame_)
+            throw std::bad_alloc();
         check(avcodec_parameters_to_context(decoder_.get(), format->streams[stream_]->codecpar),
               "cannot configure the decoder of " + name);
         check(avcodec_open2(decoder_.get(), codec, nullptr), "cannot open the decoder of " + name);
     }
 
     bool next(Image<uint8_t>& gray, RgbImage* rgb) override {
-        if (!decode()) return false;
+        if (!decode())
+            return false;
 
         // swscale converts the decoded picture, which is usually YUV, to gray8 and, when the overlay
         // needs it, to RGB. Every engine gets its input from this one conversion.
         const int width = frame_->width;
         const int height = frame_->height;
-        if (gray.width != width || gray.height != height) gray = Image<uint8_t>(width, height);
+        if (gray.width != width || gray.height != height)
+            gray = Image<uint8_t>(width, height);
         convert(to_gray_, AV_PIX_FMT_GRAY8, gray.pixels.data(), width);
         if (rgb) {
             rgb->width = width;
@@ -98,7 +102,8 @@ public:
     // Some containers do not store the average tempo; then the common 30 frames per second is used.
     FrameRate fps() const override {
         const AVRational rate = format_->streams[stream_]->avg_frame_rate;
-        if (rate.num <= 0 || rate.den <= 0) return {30, 1};
+        if (rate.num <= 0 || rate.den <= 0)
+            return {30, 1};
         return {rate.num, rate.den};
     }
 
@@ -108,9 +113,12 @@ private:
     bool decode() {
         for (;;) {
             const int received = avcodec_receive_frame(decoder_.get(), frame_.get());
-            if (received == 0) return true;
-            if (received == AVERROR_EOF) return false;
-            if (received != AVERROR(EAGAIN)) check(received, "cannot decode the video");
+            if (received == 0)
+                return true;
+            if (received == AVERROR_EOF)
+                return false;
+            if (received != AVERROR(EAGAIN))
+                check(received, "cannot decode the video");
 
             // The decoder needs more input: the next packet of the video stream, or the end of the file.
             int read = 0;
@@ -118,7 +126,8 @@ private:
                 av_packet_unref(packet_.get());
                 read = av_read_frame(format_.get(), packet_.get());
             } while (read == 0 && packet_->stream_index != stream_);
-            if (read != AVERROR_EOF) check(read, "cannot read the video file");
+            if (read != AVERROR_EOF)
+                check(read, "cannot read the video file");
             check(avcodec_send_packet(decoder_.get(), read == 0 ? packet_.get() : nullptr),
                   "cannot decode the video");
             av_packet_unref(packet_.get());
@@ -131,9 +140,10 @@ private:
         const AVFrame& in = *frame_;
         const auto in_format = static_cast<AVPixelFormat>(in.format);
         scaler.reset(sws_getCachedContext(scaler.release(), in.width, in.height, in_format,
-                                          in.width, in.height, format, scaler_flags,
-                                          nullptr, nullptr, nullptr));
-        if (!scaler) throw std::runtime_error("cannot convert the pixel format of the video");
+                                          in.width, in.height, format, kScalerFlags, nullptr,
+                                          nullptr, nullptr));
+        if (!scaler)
+            throw std::runtime_error("cannot convert the pixel format of the video");
         uint8_t* const planes[4] = {out};
         const int strides[4] = {stride};
         check(sws_scale(scaler.get(), in.data, in.linesize, 0, in.height, planes, strides),
@@ -149,7 +159,7 @@ private:
     int stream_ = -1;
 };
 
-}  // namespace
+} // namespace
 
 // Pictures go RGB → YUV420P (swscale) → H.264 packets (encoder) → container file (muxer).
 struct VideoWriter::Encoder {
@@ -166,7 +176,8 @@ struct VideoWriter::Encoder {
     void write_packets() {
         for (;;) {
             const int received = avcodec_receive_packet(codec.get(), packet.get());
-            if (received == AVERROR(EAGAIN) || received == AVERROR_EOF) return;
+            if (received == AVERROR(EAGAIN) || received == AVERROR_EOF)
+                return;
             check(received, "cannot encode the video");
             av_packet_rescale_ts(packet.get(), codec->time_base, stream->time_base);
             packet->stream_index = stream->index;
@@ -180,8 +191,9 @@ VideoWriter::VideoWriter(const std::filesystem::path& file, int width, int heigh
     const std::string name = file.string();
     // libx264 stores colors at half the resolution (YUV 4:2:0), so it refuses odd sizes.
     if (width % 2 != 0 || height % 2 != 0)
-        throw std::runtime_error("the overlay video needs an even width and height, the frames are " +
-                                 std::to_string(width) + "x" + std::to_string(height));
+        throw std::runtime_error(
+            "the overlay video needs an even width and height, the frames are " +
+            std::to_string(width) + "x" + std::to_string(height));
     Encoder& e = *encoder_;
     // libx264 prints statistics of the encoding at the info level, which would bury the program's output.
     av_log_set_level(AV_LOG_WARNING);
@@ -192,11 +204,13 @@ VideoWriter::VideoWriter(const std::filesystem::path& file, int width, int heigh
     e.format.reset(format);
     e.stream = avformat_new_stream(format, nullptr);
     const AVCodec* codec = avcodec_find_encoder_by_name("libx264");
-    if (!codec) throw std::runtime_error("FFmpeg was built without the libx264 encoder");
+    if (!codec)
+        throw std::runtime_error("FFmpeg was built without the libx264 encoder");
     e.codec.reset(avcodec_alloc_context3(codec));
     e.frame.reset(av_frame_alloc());
     e.packet.reset(av_packet_alloc());
-    if (!e.stream || !e.codec || !e.frame || !e.packet) throw std::bad_alloc();
+    if (!e.stream || !e.codec || !e.frame || !e.packet)
+        throw std::bad_alloc();
 
     // Frame i gets the timestamp i in the time base 1/fps, so it is shown at i / fps seconds.
     e.codec->width = width;
@@ -209,8 +223,10 @@ VideoWriter::VideoWriter(const std::filesystem::path& file, int width, int heigh
     e.codec->time_base = AVRational{fps.den, fps.num};
     e.codec->framerate = AVRational{fps.num, fps.den};
     // MP4 keeps the encoder settings once in the file header instead of before every key frame.
-    if (format->oformat->flags & AVFMT_GLOBALHEADER) e.codec->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
-    check(avcodec_open2(e.codec.get(), codec, nullptr), "cannot open the H.264 encoder for " + name);
+    if (format->oformat->flags & AVFMT_GLOBALHEADER)
+        e.codec->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+    check(avcodec_open2(e.codec.get(), codec, nullptr),
+          "cannot open the H.264 encoder for " + name);
     check(avcodec_parameters_from_context(e.stream->codecpar, e.codec.get()),
           "cannot configure the video stream of " + name);
     e.stream->time_base = e.codec->time_base;
@@ -222,9 +238,10 @@ VideoWriter::VideoWriter(const std::filesystem::path& file, int width, int heigh
     e.frame->width = width;
     e.frame->height = height;
     check(av_frame_get_buffer(e.frame.get(), 0), "cannot allocate a video frame");
-    e.to_yuv.reset(sws_getContext(width, height, AV_PIX_FMT_RGB24, width, height, AV_PIX_FMT_YUV420P,
-                                  scaler_flags, nullptr, nullptr, nullptr));
-    if (!e.to_yuv) throw std::runtime_error("cannot convert RGB frames to YUV");
+    e.to_yuv.reset(sws_getContext(width, height, AV_PIX_FMT_RGB24, width, height,
+                                  AV_PIX_FMT_YUV420P, kScalerFlags, nullptr, nullptr, nullptr));
+    if (!e.to_yuv)
+        throw std::runtime_error("cannot convert RGB frames to YUV");
 
     if (!(format->oformat->flags & AVFMT_NOFILE))
         check(avio_open(&format->pb, name.c_str(), AVIO_FLAG_WRITE), "cannot open " + name);
@@ -241,8 +258,9 @@ void VideoWriter::write(const RgbImage& rgb) {
     check(av_frame_make_writable(e.frame.get()), "cannot prepare a video frame");
     const uint8_t* const planes[4] = {rgb.rgb.data()};
     const int strides[4] = {rgb.width * 3};
-    check(sws_scale(e.to_yuv.get(), planes, strides, 0, rgb.height, e.frame->data, e.frame->linesize),
-          "cannot convert a video frame");
+    check(
+        sws_scale(e.to_yuv.get(), planes, strides, 0, rgb.height, e.frame->data, e.frame->linesize),
+        "cannot convert a video frame");
     e.frame->pts = e.next_pts++;
     check(avcodec_send_frame(e.codec.get(), e.frame.get()), "cannot encode the video");
     e.write_packets();

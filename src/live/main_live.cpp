@@ -35,8 +35,9 @@ class LatestFrame {
 public:
     void put(cv::Mat& frame, Clock::time_point captured) {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (fresh_) ++dropped_;  // the previous frame was not taken in time
-        cv::swap(frame, frame_);  // buffers are exchanged, pixels are not copied
+        if (fresh_)
+            ++dropped_;          // the previous frame was not taken in time
+        cv::swap(frame, frame_); // buffers are exchanged, pixels are not copied
         captured_ = captured;
         fresh_ = true;
         ready_.notify_one();
@@ -46,7 +47,8 @@ public:
     bool take(cv::Mat& out, Clock::time_point& captured) {
         std::unique_lock<std::mutex> lock(mutex_);
         ready_.wait(lock, [&] { return fresh_ || closed_; });
-        if (!fresh_) return false;
+        if (!fresh_)
+            return false;
         cv::swap(out, frame_);
         captured = captured_;
         fresh_ = false;
@@ -77,7 +79,7 @@ private:
 struct Options {
     std::optional<int> camera;
     std::string file;
-    int width = 0;  // resolution requested from the camera; 0 keeps its default
+    int width = 0; // resolution requested from the camera; 0 keeps its default
     int height = 0;
     std::string engine = "omp";
     std::string variant = "S";
@@ -85,10 +87,10 @@ struct Options {
 };
 
 std::runtime_error usage_error(const std::string& problem) {
-    return std::runtime_error(problem +
-                              "\nusage: pipeline_live (--camera <number> | --file <video file>)"
-                              "\n  [--width <px>] [--height <px>] [--engine seq|omp|cuda] [--variant S]"
-                              "\n  [--sigma 1] [--radius ceil(3*sigma)] [--threshold 100]");
+    return std::runtime_error(
+        problem + "\nusage: pipeline_live (--camera <number> | --file <video file>)"
+                  "\n  [--width <px>] [--height <px>] [--engine seq|omp|cuda] [--variant S]"
+                  "\n  [--sigma 1] [--radius ceil(3*sigma)] [--threshold 100]");
 }
 
 int to_int(const std::string& name, const std::string& value) {
@@ -99,7 +101,8 @@ int to_int(const std::string& name, const std::string& value) {
     } catch (const std::logic_error&) {
         used = 0;
     }
-    if (used == 0 || used != value.size() || result < 0) throw usage_error("invalid value of " + name);
+    if (used == 0 || used != value.size() || result < 0)
+        throw usage_error("invalid value of " + name);
     return result;
 }
 
@@ -107,10 +110,11 @@ int to_int(const std::string& name, const std::string& value) {
 Options parse_options(int argc, char** argv) {
     Options options;
     std::string sigma = "1", threshold = "100";
-    std::optional<std::string> radius;  // without it the radius is ceil(3σ)
+    std::optional<std::string> radius; // without it the radius is ceil(3σ)
     for (int i = 1; i < argc; i += 2) {
         const std::string name = argv[i];
-        if (i + 1 == argc) throw usage_error("missing value for " + name);
+        if (i + 1 == argc)
+            throw usage_error("missing value for " + name);
         const std::string value = argv[i + 1];
         if (name == "--camera") {
             options.camera = to_int(name, value);
@@ -149,7 +153,8 @@ std::string status_line(double fps, double latency_ms, long dropped, uint32_t th
     std::ostringstream text;
     text.setf(std::ios::fixed);
     text.precision(1);
-    text << fps << " FPS  latency " << latency_ms << " ms  dropped " << dropped << "  T " << threshold;
+    text << fps << " FPS  latency " << latency_ms << " ms  dropped " << dropped << "  T "
+         << threshold;
     return text.str();
 }
 
@@ -167,12 +172,15 @@ void run(Options options) {
         // several times more bandwidth, so at higher resolutions, or over a USB link forwarded into
         // WSL, it gives fewer frames or none at all. A camera without MJPG keeps its own format.
         capture.set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'));
-        if (options.width > 0) capture.set(cv::CAP_PROP_FRAME_WIDTH, options.width);
-        if (options.height > 0) capture.set(cv::CAP_PROP_FRAME_HEIGHT, options.height);
+        if (options.width > 0)
+            capture.set(cv::CAP_PROP_FRAME_WIDTH, options.width);
+        if (options.height > 0)
+            capture.set(cv::CAP_PROP_FRAME_HEIGHT, options.height);
     } else {
         capture.open(options.file);
     }
-    if (!capture.isOpened()) throw std::runtime_error("cannot open the camera or the file");
+    if (!capture.isOpened())
+        throw std::runtime_error("cannot open the camera or the file");
     const Engine engine = find_engine(options.engine, options.variant);
 
     // The first call of an engine is slow: the CUDA engine creates its context and buffers then,
@@ -192,11 +200,12 @@ void run(Options options) {
     // The first frame is read before the camera thread starts, because a camera may deliver another
     // resolution than requested, and the buffers are allocated for the one it really gives.
     cv::Mat bgr;
-    if (!capture.read(bgr) || bgr.empty()) throw std::runtime_error("the source gave no frame");
-    const int W = bgr.cols, H = bgr.rows;
-    cv::Mat gray(H, W, CV_8UC1), mask(H, W, CV_8UC1);
-    Workspace ws(W, H);
-    const GrayOut mask_view{mask.data, W, H, static_cast<std::ptrdiff_t>(mask.step)};
+    if (!capture.read(bgr) || bgr.empty())
+        throw std::runtime_error("the source gave no frame");
+    const int width = bgr.cols, height = bgr.rows;
+    cv::Mat gray(height, width, CV_8UC1), mask(height, width, CV_8UC1);
+    Workspace ws(width, height);
+    const GrayOut mask_view{mask.data, width, height, static_cast<std::ptrdiff_t>(mask.step)};
 
     // A file is played at the tempo of the recording, so that it behaves like a camera.
     LatestFrame latest;
@@ -207,21 +216,29 @@ void run(Options options) {
         try {
             const Clock::time_point start = Clock::now();
             cv::Mat frame;
+            // Waiting on a condition variable with the stop token wakes up as soon as a stop is
+            // requested, so a slow file does not delay the end of the program by a frame period.
+            std::mutex pace_mutex;
+            std::condition_variable_any pace;
             for (long i = 1; !stop.stop_requested(); ++i) {
                 if (file_fps > 0) {
-                    std::this_thread::sleep_until(planned_time(start, i, file_fps));
-                    if (stop.stop_requested()) break;
+                    std::unique_lock lock(pace_mutex);
+                    pace.wait_until(lock, stop, planned_time(start, i, file_fps),
+                                    [] { return false; });
+                    if (stop.stop_requested())
+                        break;
                 }
                 // A file ends normally; a camera that stops delivering frames, e.g. one unplugged,
                 // is an error, which must not look like a normal end of the program.
                 if (!capture.read(frame) || frame.empty()) {
-                    if (options.camera) throw std::runtime_error("the camera stopped delivering frames");
+                    if (options.camera)
+                        throw std::runtime_error("the camera stopped delivering frames");
                     break;
                 }
                 latest.put(frame, Clock::now());
             }
         } catch (...) {
-            camera_error = std::current_exception();  // reported by the main thread after the join
+            camera_error = std::current_exception(); // reported by the main thread after the join
         }
         latest.close();
     });
@@ -233,9 +250,10 @@ void run(Options options) {
     std::vector<double> latencies;
     Clock::time_point fps_start = Clock::now(), captured;
     while (latest.take(bgr, captured)) {
-        if (bgr.cols != W || bgr.rows != H) throw std::runtime_error("the source changed its resolution");
+        if (bgr.cols != width || bgr.rows != height)
+            throw std::runtime_error("the source changed its resolution");
         cv::cvtColor(bgr, gray, cv::COLOR_BGR2GRAY);
-        const GrayIn in{gray.data, W, H, static_cast<std::ptrdiff_t>(gray.step)};
+        const GrayIn in{gray.data, width, height, static_cast<std::ptrdiff_t>(gray.step)};
         engine(options.params, in, mask_view, ws);
         const double latency = ms_between(captured, Clock::now());
         latencies.push_back(latency);
@@ -251,39 +269,49 @@ void run(Options options) {
             fps_start = Clock::now();
         }
 
-        if (!show_mask) bgr.setTo(cv::Scalar(120, 255, 0), mask);  // edge color RGB (0, 255, 120) as BGR
+        if (!show_mask)
+            bgr.setTo(cv::Scalar(120, 255, 0), mask); // edge color RGB (0, 255, 120) as BGR
         cv::Mat& view = show_mask ? mask : bgr;
         // White text on a black box, so that it stays readable over the white edges of the mask.
-        const std::string status = status_line(fps, latency, latest.dropped(), options.params.threshold);
+        const std::string status =
+            status_line(fps, latency, latest.dropped(), options.params.threshold);
         const cv::Point origin{16, 36};
         int baseline = 0;
         const cv::Size text = cv::getTextSize(status, cv::FONT_HERSHEY_SIMPLEX, 0.8, 2, &baseline);
         cv::rectangle(view, origin + cv::Point(-8, -text.height - 8),
-                      origin + cv::Point(text.width + 8, baseline + 8), cv::Scalar::all(0), cv::FILLED);
-        cv::putText(view, status, origin, cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(255, 255, 255), 2);
+                      origin + cv::Point(text.width + 8, baseline + 8), cv::Scalar::all(0),
+                      cv::FILLED);
+        cv::putText(view, status, origin, cv::FONT_HERSHEY_SIMPLEX, 0.8, cv::Scalar(255, 255, 255),
+                    2);
         cv::imshow("pipeline_live", view);
 
         const int key = cv::waitKey(1) & 0xFF;
-        if (key == 'q' || key == 27) break;
-        if (cv::getWindowProperty("pipeline_live", cv::WND_PROP_VISIBLE) < 1) break;  // closed by mouse
-        if (key == 'm') show_mask = !show_mask;
-        uint32_t& T = options.params.threshold;
-        if (key == '+' || key == '=') T = std::min<uint32_t>(T + 10, 65535);
-        if (key == '-') T -= std::min<uint32_t>(T, 10);
+        if (key == 'q' || key == 27)
+            break;
+        if (cv::getWindowProperty("pipeline_live", cv::WND_PROP_VISIBLE) < 1)
+            break; // closed by mouse
+        if (key == 'm')
+            show_mask = !show_mask;
+        uint32_t& threshold = options.params.threshold;
+        if (key == '+' || key == '=')
+            threshold = std::min<uint32_t>(threshold + 10, 65535);
+        if (key == '-')
+            threshold -= std::min<uint32_t>(threshold, 10);
     }
     camera.request_stop();
     camera.join();
     cv::destroyAllWindows();
-    if (camera_error) std::rethrow_exception(camera_error);
+    if (camera_error)
+        std::rethrow_exception(camera_error);
 
     std::sort(latencies.begin(), latencies.end());
     const double median = latencies.empty() ? 0 : latencies[latencies.size() / 2];
-    std::cout << "shown " << shown << " frames, dropped " << latest.dropped() << ", latency median " << median
-              << " ms, max " << worst_latency << " ms (engine " << options.engine << ", " << W << 'x' << H
-              << ")\n";
+    std::cout << "shown " << shown << " frames, dropped " << latest.dropped() << ", latency median "
+              << median << " ms, max " << worst_latency << " ms (engine " << options.engine << ", "
+              << width << 'x' << height << ")\n";
 }
 
-}  // namespace
+} // namespace
 
 int main(int argc, char** argv) {
     try {

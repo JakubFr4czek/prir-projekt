@@ -40,18 +40,21 @@ void run(int argc, char** argv, int rank, int size) {
     // Only rank 0 computes the weights with exp(); the others receive the same bytes, because
     // Params holds plain fields only.
     Params params;
-    if (rank == 0) params = parse_params(argv[3], argv[4], argv[5]);
+    if (rank == 0)
+        params = parse_params(argv[3], argv[4], argv[5]);
     MPI_Bcast(&params, sizeof(params), MPI_BYTE, 0, MPI_COMM_WORLD);
 
     const auto frames = list_frames(argv[1]);
-    if (frames.empty()) throw std::runtime_error(std::string(argv[1]) + " contains no PGM frames");
+    if (frames.empty())
+        throw std::runtime_error(std::string(argv[1]) + " contains no PGM frames");
     const fs::path output = argv[2];
     require_separate_output(output, argv[1]);
-    if (rank == 0) fs::create_directories(output);
+    if (rank == 0)
+        fs::create_directories(output);
     MPI_Barrier(MPI_COMM_WORLD);
 
-    const auto N = static_cast<int64_t>(frames.size());
-    const FrameRange range = frame_range(rank, size, N);
+    const auto frame_count = static_cast<int64_t>(frames.size());
+    const FrameRange range = frame_range(rank, size, frame_count);
 
     // Buffers are allocated once, outside the measured part.
     const auto first = read_pgm(frames.at(0));
@@ -77,11 +80,12 @@ void run(int argc, char** argv, int rank, int size) {
     const int nodes = count_nodes(rank);
     // scripts/run_experiments.sh reads the numbers of this line by their positions.
     if (rank == 0)
-        std::cout << "frames " << N << ", processes " << size << ", nodes " << nodes << ", batch time "
-                  << makespan << " s, " << double(N) / makespan << " FPS\n";
+        std::cout << "frames " << frame_count << ", processes " << size << ", nodes " << nodes
+                  << ", batch time " << makespan << " s, " << double(frame_count) / makespan
+                  << " FPS\n";
 }
 
-}  // namespace
+} // namespace
 
 int main(int argc, char** argv) {
     MPI_Init(&argc, &argv);

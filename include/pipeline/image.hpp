@@ -10,8 +10,7 @@
 // per pixel, from 0 (black) to 255 (white). ImageView points at pixels it does not own. Its
 // `stride` is the distance between the starts of two consecutive rows in elements of T and can
 // exceed `width`, for example in a window into a bigger image, so a pixel is at data[y * stride + x].
-template <class T>
-struct ImageView {
+template <class T> struct ImageView {
     T* data = nullptr;
     int width = 0;
     int height = 0;
@@ -22,14 +21,15 @@ struct ImageView {
     T& at(int x, int y) const { return row(y)[x]; }
 
     // Lets a writable view be passed where a function only reads.
-    operator ImageView<const T>() const requires (!std::is_const_v<T>) {
+    operator ImageView<const T>() const
+        requires(!std::is_const_v<T>)
+    {
         return {data, width, height, stride};
     }
 };
 
 // Owns its pixels and stores them without padding, so its stride equals its width.
-template <class T>
-struct Image {
+template <class T> struct Image {
     std::vector<T> pixels;
     int width = 0;
     int height = 0;

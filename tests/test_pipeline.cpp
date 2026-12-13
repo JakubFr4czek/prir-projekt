@@ -30,7 +30,8 @@ Image<uint8_t> run(const Params& p, const Image<uint8_t>& in) {
 
 int count_edges(const Image<uint8_t>& mask) {
     int count = 0;
-    for (uint8_t m : mask.pixels) count += m == 255;
+    for (uint8_t m : mask.pixels)
+        count += m == 255;
     return count;
 }
 
@@ -46,28 +47,30 @@ struct PaddedImage {
 };
 
 // Edge strength D of every pixel, with the Sobel kernels written out as tables.
-std::vector<uint32_t> reference_strength(GrayIn B) {
+std::vector<uint32_t> reference_strength(GrayIn blurred) {
     const int sx[3][3] = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};
     const int sy[3][3] = {{-1, -2, -1}, {0, 0, 0}, {1, 2, 1}};
-    std::vector<uint32_t> D;
-    for (int y = 0; y < B.height; ++y)
-        for (int x = 0; x < B.width; ++x) {
+    std::vector<uint32_t> strength_squared;
+    for (int y = 0; y < blurred.height; ++y)
+        for (int x = 0; x < blurred.width; ++x) {
             int gx = 0, gy = 0;
             for (int j = -1; j <= 1; ++j)
                 for (int i = -1; i <= 1; ++i) {
-                    const int v = B.at(reflect101(x + i, B.width), reflect101(y + j, B.height));
+                    const int v = blurred.at(reflect101(x + i, blurred.width),
+                                             reflect101(y + j, blurred.height));
                     gx += sx[j + 1][i + 1] * v;
                     gy += sy[j + 1][i + 1] * v;
                 }
-            D.push_back(static_cast<uint32_t>(gx * gx + gy * gy));
+            strength_squared.push_back(static_cast<uint32_t>(gx * gx + gy * gy));
         }
-    return D;
+    return strength_squared;
 }
 
 std::vector<uint8_t> reference_mask(const Params& p, GrayIn in) {
-    const Image<uint8_t> B = reference_blur(p, in);
+    const Image<uint8_t> blurred = reference_blur(p, in);
     std::vector<uint8_t> mask;
-    for (uint32_t d : reference_strength(B.view())) mask.push_back(d > p.threshold * p.threshold ? 255 : 0);
+    for (uint32_t d : reference_strength(blurred.view()))
+        mask.push_back(d > p.threshold * p.threshold ? 255 : 0);
     return mask;
 }
 
@@ -76,10 +79,11 @@ std::vector<uint8_t> reference_mask(const Params& p, GrayIn in) {
 TEST(Pipeline, ConstantImagesStayUnchangedWithoutEdges) {
     for (int value : {0, 127, 255}) {
         Image<uint8_t> in(16, 9);
-        for (uint8_t& px : in.pixels) px = static_cast<uint8_t>(value);
+        for (uint8_t& px : in.pixels)
+            px = static_cast<uint8_t>(value);
         Workspace ws(in.width, in.height);
         const Image<uint8_t> mask = run(make_params(1.0, 3, 0), in.view(), ws);
-        EXPECT_EQ(ws.B.pixels, in.pixels) << "value " << value;
+        EXPECT_EQ(ws.blurred.pixels, in.pixels) << "value " << value;
         EXPECT_EQ(count_edges(mask), 0) << "value " << value;
     }
 }
@@ -89,7 +93,8 @@ TEST(Pipeline, ConstantImagesStayUnchangedWithoutEdges) {
 TEST(Pipeline, VerticalStepRespectsStrictThreshold) {
     Image<uint8_t> in(9, 5);
     for (int y = 0; y < 5; ++y)
-        for (int x = 0; x < 9; ++x) in.view().at(x, y) = x < 4 ? 0 : 100;
+        for (int x = 0; x < 9; ++x)
+            in.view().at(x, y) = x < 4 ? 0 : 100;
 
     EXPECT_EQ(count_edges(run(make_params(1.0, 0, 399), in)), 10);
     EXPECT_EQ(count_edges(run(make_params(1.0, 0, 400), in)), 0);
@@ -101,17 +106,19 @@ TEST(Pipeline, VerticalStepRespectsStrictThreshold) {
 TEST(Pipeline, HorizontalStepGivesTransposedMask) {
     PaddedImage in(5, 9, 3), mask(5, 9, 3);
     for (int y = 0; y < 9; ++y)
-        for (int x = 0; x < 5; ++x) in.view.at(x, y) = y < 4 ? 0 : 100;
+        for (int x = 0; x < 5; ++x)
+            in.view.at(x, y) = y < 4 ? 0 : 100;
 
-    for (uint32_t T : {399u, 400u, 401u}) {
+    for (uint32_t threshold : {399u, 400u, 401u}) {
         Workspace ws(5, 9);
-        process_frame_seq(make_params(1.0, 0, T), in.view, mask.view, ws);
+        process_frame_seq(make_params(1.0, 0, threshold), in.view, mask.view, ws);
         for (int y = 0; y < 9; ++y)
             for (int x = 0; x < 5; ++x)
-                EXPECT_EQ(int(mask.view.at(x, y)), T < 400 && (y == 3 || y == 4) ? 255 : 0)
-                    << "T = " << T << ", x = " << x << ", y = " << y;
+                EXPECT_EQ(int(mask.view.at(x, y)), threshold < 400 && (y == 3 || y == 4) ? 255 : 0)
+                    << "T = " << threshold << ", x = " << x << ", y = " << y;
         for (int y = 0; y < 9; ++y)
-            for (int x = 5; x < 8; ++x) ASSERT_EQ(mask.storage[std::size_t(y) * 8 + x], 0xAB);
+            for (int x = 5; x < 8; ++x)
+                ASSERT_EQ(mask.storage[std::size_t(y) * 8 + x], 0xAB);
     }
 }
 
@@ -124,15 +131,16 @@ TEST(Pipeline, DiagonalStepGivesSignedDerivativesAndStrength) {
         for (int x = 0; x < 9; ++x) {
             in.view().at(x, y) = x + y >= 9 ? 100 : 0;
             mirrored.view().at(x, y) = x + y >= 9 ? 0 : 100;
-            rotated.view().at(x, y) = x - y >= 1 ? 100 : 0;  // brighter to the right and above
+            rotated.view().at(x, y) = x - y >= 1 ? 100 : 0; // brighter to the right and above
         }
 
-    for (uint32_t T : {423u, 424u, 425u}) {
-        const Image<uint8_t> mask = run(make_params(1.0, 0, T), in);
+    for (uint32_t threshold : {423u, 424u, 425u}) {
+        const Image<uint8_t> mask = run(make_params(1.0, 0, threshold), in);
         for (int y = 1; y < 8; ++y)
             for (int x = 1; x < 8; ++x)
-                EXPECT_EQ(int(mask.view().at(x, y)), T <= 424 && (x + y == 8 || x + y == 9) ? 255 : 0)
-                    << "T = " << T << ", x = " << x << ", y = " << y;
+                EXPECT_EQ(int(mask.view().at(x, y)),
+                          threshold <= 424 && (x + y == 8 || x + y == 9) ? 255 : 0)
+                    << "T = " << threshold << ", x = " << x << ", y = " << y;
     }
 
     // (4, 4) lies just before the step in all three images.
@@ -140,11 +148,13 @@ TEST(Pipeline, DiagonalStepGivesSignedDerivativesAndStrength) {
         const Image<uint8_t>* image;
         int gx, gy;
     };
-    for (const Signs& s : {Signs{&in, 300, 300}, Signs{&mirrored, -300, -300}, Signs{&rotated, 300, -300}}) {
+    for (const Signs& s :
+         {Signs{&in, 300, 300}, Signs{&mirrored, -300, -300}, Signs{&rotated, 300, -300}}) {
         Workspace ws(9, 9);
         run(make_params(1.0, 0, 0), s.image->view(), ws);
         Image<int16_t> gx(9, 9), gy(9, 9);
-        for (int y = 0; y < 9; ++y) sobel_gradient_row(ws.B.view(), gx.view(), gy.view(), y);
+        for (int y = 0; y < 9; ++y)
+            sobel_gradient_row(ws.blurred.view(), gx.view(), gy.view(), y);
         EXPECT_EQ(gx.view().at(4, 4), s.gx);
         EXPECT_EQ(gy.view().at(4, 4), s.gy);
     }
@@ -156,19 +166,21 @@ TEST(Pipeline, DiagonalStepGivesSignedDerivativesAndStrength) {
 TEST(Pipeline, ImpulseInCentreCornerAndNextToBorder) {
     struct Case {
         int x, y;
-        std::vector<uint8_t> B;
+        std::vector<uint8_t> blurred;
     };
     const Case cases[] = {
-        {2, 2, {0, 0, 0, 0, 0,  0, 19, 32, 19, 0,  0, 32, 52, 32, 0,  0, 19, 32, 19, 0,  0, 0, 0, 0, 0}},
-        {0, 0, {52, 32, 0, 0, 0,  32, 19, 0, 0, 0,  0, 0, 0, 0, 0,  0, 0, 0, 0, 0,  0, 0, 0, 0, 0}},
-        {1, 2, {0, 0, 0, 0, 0,  38, 32, 19, 0, 0,  63, 52, 32, 0, 0,  38, 32, 19, 0, 0,  0, 0, 0, 0, 0}},
+        {2, 2, {0,  0, 0, 0,  0,  0,  19, 32, 19, 0, 0, 32, 52,
+                32, 0, 0, 19, 32, 19, 0,  0,  0,  0, 0, 0}},
+        {0, 0, {52, 32, 0, 0, 0, 32, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}},
+        {1, 2, {0, 0, 0,  0,  0,  38, 32, 19, 0, 0, 63, 52, 32,
+                0, 0, 38, 32, 19, 0,  0,  0,  0, 0, 0,  0}},
     };
     for (const Case& c : cases) {
         Image<uint8_t> in(5, 5);
         in.view().at(c.x, c.y) = 255;
         Workspace ws(5, 5);
         run(kSmallBlur, in.view(), ws);
-        EXPECT_EQ(ws.B.pixels, c.B) << "impulse at (" << c.x << ", " << c.y << ")";
+        EXPECT_EQ(ws.blurred.pixels, c.blurred) << "impulse at (" << c.x << ", " << c.y << ")";
     }
 }
 
@@ -179,7 +191,7 @@ TEST(Pipeline, TwoPassesMatchDirect2DBlur) {
                             make_params(3.0, 9, 0)}) {
         Workspace ws(in.width, in.height);
         run(p, in.view(), ws);
-        EXPECT_EQ(ws.B.pixels, reference_blur(p, in.view()).pixels) << "radius " << p.radius;
+        EXPECT_EQ(ws.blurred.pixels, reference_blur(p, in.view()).pixels) << "radius " << p.radius;
     }
 }
 
@@ -189,13 +201,15 @@ TEST(Pipeline, TwoPassesMatchDirect2DBlur) {
 TEST(Pipeline, SeededNoiseMatchesReferenceNearThreshold) {
     const Image<uint8_t> in = random_image(64, 48, 12345);
     const Params blur = make_params(1.0, 3, 0);
-    const std::vector<uint32_t> D = reference_strength(reference_blur(blur, in.view()).view());
-    for (std::size_t k = 0; k < D.size(); k += 97) {
-        const auto root = static_cast<uint32_t>(std::sqrt(double(D[k])));
-        if (root == 0) continue;  // root - 1 would not be a valid threshold
-        for (uint32_t T : {root - 1, root, root + 1}) {
-            const Params p = make_params(1.0, 3, T);
-            ASSERT_EQ(run(p, in).pixels, reference_mask(p, in.view())) << "T = " << T;
+    const std::vector<uint32_t> strength_squared =
+        reference_strength(reference_blur(blur, in.view()).view());
+    for (std::size_t k = 0; k < strength_squared.size(); k += 97) {
+        const auto root = static_cast<uint32_t>(std::sqrt(double(strength_squared[k])));
+        if (root == 0)
+            continue; // root - 1 would not be a valid threshold
+        for (uint32_t threshold : {root - 1, root, root + 1}) {
+            const Params p = make_params(1.0, 3, threshold);
+            ASSERT_EQ(run(p, in).pixels, reference_mask(p, in.view())) << "T = " << threshold;
         }
     }
 }
@@ -221,14 +235,16 @@ TEST(Pipeline, OddSizesWithPaddingMatchReference) {
         const Image<uint8_t> compact = random_image(w, h, unsigned(w));
         PaddedImage in(w, h, 7), mask(w, h, 5);
         for (int y = 0; y < h; ++y)
-            for (int x = 0; x < w; ++x) in.view.at(x, y) = compact.view().at(x, y);
+            for (int x = 0; x < w; ++x)
+                in.view.at(x, y) = compact.view().at(x, y);
 
         Workspace ws(w, h);
         process_frame_seq(p, in.view, mask.view, ws);
         std::vector<uint8_t> result;
         for (int y = 0; y < h; ++y) {
             result.insert(result.end(), mask.view.row(y), mask.view.row(y) + w);
-            for (int x = w; x < w + 5; ++x) ASSERT_EQ(mask.view.row(y)[x], 0xAB) << "padding written";
+            for (int x = w; x < w + 5; ++x)
+                ASSERT_EQ(mask.view.row(y)[x], 0xAB) << "padding written";
         }
         EXPECT_EQ(result, reference_mask(p, compact.view())) << w << "x" << h;
     }
@@ -242,11 +258,12 @@ TEST(Pipeline, MovingEdgeAcrossFramesReusesBuffers) {
     for (int edge = 4; edge < 28; ++edge) {
         Image<uint8_t> in(32, 12);
         for (int y = 0; y < 12; ++y)
-            for (int x = 0; x < 32; ++x) in.view().at(x, y) = x < edge ? 20 : 220;
+            for (int x = 0; x < 32; ++x)
+                in.view().at(x, y) = x < edge ? 20 : 220;
         const Image<uint8_t> mask = run(p, in.view(), ws);
         ASSERT_EQ(mask.pixels, reference_mask(p, in.view())) << "edge at column " << edge;
         ASSERT_EQ(int(mask.view().at(edge, 6)), 255) << "edge at column " << edge;
     }
 }
 
-}  // namespace
+} // namespace

@@ -34,14 +34,15 @@ int64_t to_count(const std::string& name, const std::string& text) {
     return static_cast<int64_t>(value);
 }
 
-}  // namespace
+} // namespace
 
 bool parse_measure_option(const std::string& name, const std::string& value, MeasureOptions& m) {
     if (name == "--csv") {
         m.csv = value;
     } else if (name == "--hz") {
         m.hz = to_number(name, value);
-        if (m.hz < 0) throw std::invalid_argument("--hz must not be negative");
+        if (m.hz < 0)
+            throw std::invalid_argument("--hz must not be negative");
     } else if (name == "--frames") {
         m.frames = to_count(name, value);
     } else if (name == "--warmup") {
@@ -50,7 +51,8 @@ bool parse_measure_option(const std::string& name, const std::string& value, Mea
         m.reference = value;
     } else if (name == "--run-id") {
         if (value.empty() || value.find_first_of(",\n") != std::string::npos)
-            throw std::invalid_argument("--run-id must be non-empty and contain no comma or newline");
+            throw std::invalid_argument(
+                "--run-id must be non-empty and contain no comma or newline");
         m.run_id = value;
     } else {
         return false;
@@ -59,29 +61,34 @@ bool parse_measure_option(const std::string& name, const std::string& value, Mea
 }
 
 Clock::time_point planned_time(Clock::time_point t0, int64_t index, double hz) {
-    if (hz <= 0) return t0;
+    if (hz <= 0)
+        return t0;
     const std::chrono::duration<double> offset(double(index) / hz);
     return t0 + std::chrono::duration_cast<Clock::duration>(offset);
 }
 
-void append_csv(const MeasureOptions& m, const RunInfo& run, const std::vector<FrameRecord>& records) {
+void append_csv(const MeasureOptions& m, const RunInfo& run,
+                const std::vector<FrameRecord>& records) {
     const bool is_new = !std::filesystem::exists(m.csv) || std::filesystem::file_size(m.csv) == 0;
     std::ofstream out(m.csv, std::ios::app);
-    out << std::setprecision(9);  // keeps 0.1 µs in times of long runs
+    out << std::setprecision(9); // keeps 0.1 µs in times of long runs
     if (is_new)
-        out << "run_id,frame_id,warmup,engine,variant,tile,width,height,sigma,radius,threshold,workers,hz,"
+        out << "run_id,frame_id,warmup,engine,variant,tile,width,height,sigma,radius,threshold,"
+               "workers,hz,"
                "available_ms,ready_ms,latency_ms,wait_ms,compute_ms,gpu_ms,diff_pixels,dropped\n";
     for (const FrameRecord& r : records) {
-        out << m.run_id << ',' << r.frame_id << ',' << (r.warmup ? 1 : 0) << ',' << run.engine << ','
-            << run.variant << ',' << run.tile << ',' << run.width << ',' << run.height << ',' << run.sigma
-            << ',' << run.radius << ',' << run.threshold << ',' << run.workers << ',' << m.hz << ','
-            << r.available_ms << ',' << r.ready_ms << ',' << r.ready_ms - r.available_ms << ',' << r.wait_ms
-            << ',' << r.compute_ms << ',';
-        if (r.gpu_ms >= 0) out << r.gpu_ms;
+        out << m.run_id << ',' << r.frame_id << ',' << (r.warmup ? 1 : 0) << ',' << run.engine
+            << ',' << run.variant << ',' << run.tile << ',' << run.width << ',' << run.height << ','
+            << run.sigma << ',' << run.radius << ',' << run.threshold << ',' << run.workers << ','
+            << m.hz << ',' << r.available_ms << ',' << r.ready_ms << ','
+            << r.ready_ms - r.available_ms << ',' << r.wait_ms << ',' << r.compute_ms << ',';
+        if (r.gpu_ms >= 0)
+            out << r.gpu_ms;
         out << ',' << r.diff_pixels << ",0\n";
     }
     out.flush();
-    if (!out) throw std::runtime_error("cannot write " + m.csv.string());
+    if (!out)
+        throw std::runtime_error("cannot write " + m.csv.string());
 }
 
 std::vector<Image<uint8_t>> load_frames(const std::filesystem::path& input) {
@@ -89,16 +96,19 @@ std::vector<Image<uint8_t>> load_frames(const std::filesystem::path& input) {
     std::vector<Image<uint8_t>> frames;
     Image<uint8_t> gray;
     while (source->next(gray, nullptr)) {
-        if (!frames.empty() && (gray.width != frames.front().width || gray.height != frames.front().height))
-            throw std::runtime_error("frame " + std::to_string(frames.size()) + " of " + input.string() +
-                                     " differs in size from the first frame");
+        if (!frames.empty() &&
+            (gray.width != frames.front().width || gray.height != frames.front().height))
+            throw std::runtime_error("frame " + std::to_string(frames.size()) + " of " +
+                                     input.string() + " differs in size from the first frame");
         frames.push_back(gray);
     }
-    if (frames.empty()) throw std::runtime_error(input.string() + " contains no frames");
+    if (frames.empty())
+        throw std::runtime_error(input.string() + " contains no frames");
     return frames;
 }
 
-std::vector<Image<uint8_t>> reference_masks(const Params& p, const std::vector<Image<uint8_t>>& frames,
+std::vector<Image<uint8_t>> reference_masks(const Params& p,
+                                            const std::vector<Image<uint8_t>>& frames,
                                             const std::filesystem::path& directory) {
     if (!directory.empty()) {
         std::vector<Image<uint8_t>> masks;
@@ -120,7 +130,8 @@ std::vector<Image<uint8_t>> reference_masks(const Params& p, const std::vector<I
 }
 
 void check_reference(const std::filesystem::path& directory, std::size_t count) {
-    if (directory.empty()) return;
+    if (directory.empty())
+        return;
     for (std::size_t i = 0; i < count; ++i)
         if (!std::filesystem::exists(directory / mask_name(i)))
             throw std::runtime_error("the reference directory " + directory.string() + " has no " +
@@ -130,6 +141,7 @@ void check_reference(const std::filesystem::path& directory, std::size_t count) 
 int64_t count_differences(ImageView<const uint8_t> a, ImageView<const uint8_t> b) {
     int64_t count = 0;
     for (int y = 0; y < a.height; ++y)
-        for (int x = 0; x < a.width; ++x) count += a.at(x, y) != b.at(x, y);
+        for (int x = 0; x < a.width; ++x)
+            count += a.at(x, y) != b.at(x, y);
     return count;
 }

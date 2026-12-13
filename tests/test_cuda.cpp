@@ -60,9 +60,9 @@ TEST_P(CudaConformance, MaskEqualsSequentialReference) {
 }
 
 INSTANTIATE_TEST_SUITE_P(Gpu, CudaConformance,
-                         testing::Combine(
-                             testing::Values(Variant::R, Variant::S, Variant::F1, Variant::F2, Variant::F3),
-                             testing::ValuesIn(kCases)),
+                         testing::Combine(testing::Values(Variant::R, Variant::S, Variant::F1,
+                                                          Variant::F2, Variant::F3),
+                                          testing::ValuesIn(kCases)),
                          [](const auto& info) {
                              return std::string(variant_name(std::get<0>(info.param))) + "_" +
                                     case_name(std::get<1>(info.param));
@@ -78,7 +78,8 @@ TEST_P(CudaTiles, MaskEqualsSequentialReference) {
 
 INSTANTIATE_TEST_SUITE_P(Gpu, CudaTiles,
                          testing::Combine(testing::Values(Variant::F2, Variant::F3),
-                                          testing::ValuesIn(std::begin(kTiles) + 1, std::end(kTiles)),
+                                          testing::ValuesIn(std::begin(kTiles) + 1,
+                                                            std::end(kTiles)),
                                           testing::ValuesIn(kCases)),
                          [](const auto& info) {
                              return std::string(variant_name(std::get<0>(info.param))) + "_" +
@@ -86,4 +87,4 @@ INSTANTIATE_TEST_SUITE_P(Gpu, CudaTiles,
                                     case_name(std::get<2>(info.param));
                          });
 
-}  // namespace
+} // namespace

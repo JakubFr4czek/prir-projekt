@@ -1,5 +1,9 @@
 # C++ modernization benchmarks on PC-Jakub
 
+> **Result for this branch:** read the [whole-PR comparison](selected/whole-pr/README.md). The rest of this page documents the individual experiments that led to it. The `overwrite` experiment and the `combined` ref that contains it were **rejected** and are not part of PR #3, so their rows below, including the −30.5% two-slot throughput, do not describe the merged code. The F2 radius-three kernel added after these runs has not been benchmarked here.
+>
+> Local paths of the benchmark machine are replaced with `<scratch>` (the scratch root of a run) and `<home>` in all logs, commands and archives.
+
 The [whole-PR comparison](selected/whole-pr/README.md) measures PR #3 directly against its C++17 merge base, including PR #2.
 
 The [selected four-change revision](selected/README.md) has a separate comparison against the same base. It includes six fresh matched pairs per workload and a compiler check for both Sobel implementations.
@@ -32,7 +36,7 @@ Each cell gives the base median, candidate median and median of the six paired p
 | f3-r3 | CUDA F3, 2 slots | 767.5 → 765.5 (+0.6%) | 0.738 → 0.707 (-3.7%) | 2,149.5 → 2,237.8 (+3.6%) | 0.305 → 0.135 (-55.6%) |
 | f3-r3 | CUDA F3, radius 2, 2 slots | 765.7 → 767.1 (+0.4%) | 0.752 → 0.730 (-4.5%) | 2,059.4 → 2,182.3 (+5.0%) | 0.299 → 0.299 (-0.0%) |
 
-### Integrated ref
+### Integrated ref (rejected: contains overwrite)
 
 | Candidate | Caller | Process wall, ms | Steady P95, ms | Throughput, frames/s | Kernel event, ms |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -103,7 +107,7 @@ The host used Windows x64 26300.9974, WDDM driver 621.35, 12,282 MiB GPU memory 
 
 ### Reproduction and raw evidence
 
-Run the harness from a scratch root containing a checkout `src-<build>` at each listed SHA, the staged CUDA and GoogleTest directories, fixture and references. The scripts retain this machine's paths. The OpenCV SDK SHA-256 was `b753b14d880b9bc8d89d6acd3b665c040baec0211078435432fcae117db707af`. The NVIDIA redistributable archive SHA-256 was `e9d558654c98d83049969d133b98922b53ab8f4e3ba9e0a37bdb5e2ff300b7de`. Both downloads were verified before extraction. [OpenCV release](https://github.com/opencv/opencv/releases/tag/4.12.0) · [NVIDIA redistributable](https://developer.download.nvidia.com/compute/cuda/redist/nsight_compute/windows-x86_64/nsight_compute-windows-x86_64-2025.2.1.3-archive.zip)
+Run the harness from a scratch root containing a checkout `src-<build>` at each listed SHA, the staged CUDA and GoogleTest directories, fixture and references. The recorded commands and logs use `<scratch>` for that root. The OpenCV SDK SHA-256 was `b753b14d880b9bc8d89d6acd3b665c040baec0211078435432fcae117db707af`. The NVIDIA redistributable archive SHA-256 was `e9d558654c98d83049969d133b98922b53ab8f4e3ba9e0a37bdb5e2ff300b7de`. Both downloads were verified before extraction. [OpenCV release](https://github.com/opencv/opencv/releases/tag/4.12.0) · [NVIDIA redistributable](https://developer.download.nvidia.com/compute/cuda/redist/nsight_compute/windows-x86_64/nsight_compute-windows-x86_64-2025.2.1.3-archive.zip)
 
 - [Process metrics and UTC timestamps](runs.csv) and [exact commands](commands.csv) identify every timed, diagnostic, lifecycle and audit process. [Stdout](process-stdout.txt.gz) includes the phase diagnostics and post-join summaries.
 - [Product frames](product-frames.csv.gz), [diagnostic frames](phase-frames.csv.gz) and [audit frames](audit-frames.csv.gz) preserve the CLI's CSV fields with one header and normalized newlines. [Writer frames](writer-frames.csv.gz) record timestamp pairs for all padded PGM calls.

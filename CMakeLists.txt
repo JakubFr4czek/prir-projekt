@@ -11,6 +11,16 @@ option(PIPELINE_WITH_OPENMP "OpenMP engine" ON)
 option(PIPELINE_WITH_MPI    "MPI engine"    OFF)
 option(PIPELINE_WITH_CUDA   "CUDA engine"   OFF)
 option(PIPELINE_WITH_VIDEO  "Video support via the FFmpeg libraries" ON)
+option(PIPELINE_WITH_LIFETIME_ANALYSIS "Enable Clang lifetime safety warnings for project C++ sources" OFF)
+
+if(PIPELINE_WITH_LIFETIME_ANALYSIS)
+  include(CheckCXXCompilerFlag)
+  check_cxx_compiler_flag("-Wlifetime-safety-permissive" PIPELINE_HAS_LIFETIME_ANALYSIS)
+  if(NOT PIPELINE_HAS_LIFETIME_ANALYSIS)
+    message(FATAL_ERROR
+      "PIPELINE_WITH_LIFETIME_ANALYSIS requires a Clang compiler supporting -Wlifetime-safety-permissive.")
+  endif()
+endif()
 
 # Every part of the project adds its source files to the targets below.
 add_library(pipeline_core STATIC
@@ -48,12 +58,13 @@ endif()
 
 if(PIPELINE_WITH_CUDA)
   enable_language(CUDA)
-  # CUDA 12.9 on the RTX test machine supports C++20.
+  # Use C++23 for CUDA when the toolkit and CMake know it, otherwise C++20.
   if("cuda_std_23" IN_LIST CMAKE_CUDA_COMPILE_FEATURES)
     set(CMAKE_CUDA_STANDARD 23)
   else()
     set(CMAKE_CUDA_STANDARD 20)
   endif()
+  message(STATUS "CUDA C++ standard: ${CMAKE_CUDA_STANDARD}")
   set(CMAKE_CUDA_STANDARD_REQUIRED ON)
   # pipeline was created before enabling the optional CUDA language.
   set_target_properties(pipeline PROPERTIES
@@ -128,4 +139,17 @@ if(BUILD_TESTING)
     set_target_properties(test_cuda PROPERTIES CUDA_ARCHITECTURES ${PIPELINE_CUDA_ARCH})
     gtest_discover_tests(test_cuda NO_PRETTY_VALUES)
   endif()
+endif()
+
+if(PIPELINE_WITH_LIFETIME_ANALYSIS)
+  # Only project targets in this directory. Dependencies such as GoogleTest have their own directory.
+  get_property(pipeline_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+  foreach(target IN LISTS pipeline_targets)
+    # CTest also creates dashboard targets that have no sources to compile.
+    get_target_property(target_type ${target} TYPE)
+    if(target_type STREQUAL "UTILITY" OR target_type STREQUAL "INTERFACE_LIBRARY")
+      continue()
+    endif()
+    target_compile_options(${target} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:-Wlifetime-safety-permissive>")
+  endforeach()
 endif()

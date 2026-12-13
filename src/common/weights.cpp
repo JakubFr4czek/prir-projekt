@@ -36,12 +36,13 @@ long to_integer(const char* name, const std::string& text) {
     return value;
 }
 
-}  // namespace
+} // namespace
 
 Params parse_params(const std::string& sigma, const std::optional<std::string>& radius,
                     const std::string& threshold) {
     const double s = to_double("sigma", sigma);
-    if (s < 0) throw std::invalid_argument("sigma " + sigma + " is negative");
+    if (s < 0)
+        throw std::invalid_argument("sigma " + sigma + " is negative");
     // Checked before the conversion to long, which a huge sigma would overflow.
     if (!radius && 3.0 * s > kMaxRadius)
         throw std::invalid_argument("sigma " + sigma +
@@ -50,20 +51,23 @@ Params parse_params(const std::string& sigma, const std::optional<std::string>& 
     if (r < 0 || r > kMaxRadius)
         throw std::invalid_argument("radius " + std::to_string(r) + " outside 0..15");
     const long t = to_integer("threshold", threshold);
-    if (t < 0 || t > 65535) throw std::invalid_argument("threshold " + threshold + " outside 0..65535");
+    if (t < 0 || t > 65535)
+        throw std::invalid_argument("threshold " + threshold + " outside 0..65535");
     return make_params(s, static_cast<int>(r), static_cast<uint32_t>(t));
 }
 
 Params make_params(double sigma, int radius, uint32_t threshold) {
-    if (radius < 0 || radius > kMaxRadius) throw std::invalid_argument("radius outside 0..15");
-    if (threshold > 65535) throw std::invalid_argument("threshold outside 0..65535");
+    if (radius < 0 || radius > kMaxRadius)
+        throw std::invalid_argument("radius outside 0..15");
+    if (threshold > 65535)
+        throw std::invalid_argument("threshold outside 0..65535");
 
     Params p;
     p.radius = radius;
     p.threshold = threshold;
 
     const int r = radius;
-    if (r == 0) {  // identity filter: diagnostic mode without blur
+    if (r == 0) { // identity filter: diagnostic mode without blur
         p.q[0] = 256;
         return p;
     }
@@ -86,11 +90,11 @@ Params make_params(double sigma, int radius, uint32_t threshold) {
     uint32_t side_sum = 0;
     for (int i = 0; i < r; ++i) {
         const double a = 256.0 * g[i] / total + err;
-        const double v = std::floor(a + 0.5);  // halves round up
+        const double v = std::floor(a + 0.5); // halves round up
         err = a - v;
         p.q[i] = p.q[2 * r - i] = static_cast<uint32_t>(v);
         side_sum += static_cast<uint32_t>(v);
     }
-    p.q[r] = 256 - 2 * side_sum;  // the centre completes the sum to 256
+    p.q[r] = 256 - 2 * side_sum; // the centre completes the sum to 256
     return p;
 }

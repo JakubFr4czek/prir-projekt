@@ -12,4 +12,4 @@ TEST(Reflect101, MapsOutsideIndicesToPixelsInside) {
     EXPECT_EQ(reflect101(123, 1), 0);
 }
 
-}  // namespace
+} // namespace

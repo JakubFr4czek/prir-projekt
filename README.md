@@ -217,3 +217,47 @@ Integer computations need types that hold the largest value of every stage. The 
 | `gx`, `gy` | change of brightness horizontally and vertically | `int` | ±1,020 |
 | `D` | edge strength, `gx² + gy²` | `uint32_t` | 2,080,800 |
 | `M` | output mask | `uint8_t` | 255 |
+
+## Formatting and linting
+
+Use clang-format and clang-tidy from LLVM 23.1.6. From the repository root, check the
+format of the C++ and CUDA sources (replace `--dry-run --Werror` with `-i` to apply it):
+
+```sh
+git ls-files -z -- '*.cpp' '*.hpp' '*.cu' | xargs -0 clang-format --dry-run --Werror
+```
+
+The `format` GitHub Actions workflow runs the same check on every pull request. The commit that
+reformatted the whole code base is listed in `.git-blame-ignore-revs`; GitHub skips it in blame
+views, and `git config blame.ignoreRevsFile .git-blame-ignore-revs` does the same locally.
+
+Add `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` to the CMake configuration for the engines you
+want to check. With the resulting build directory, check the project's C++ translation units:
+
+```sh
+run-clang-tidy -p build "^$PWD/(src|tests)/.*[.]cpp$"
+```
+
+clang-tidy checks only host C++ translation units. The CUDA sources (`src/cuda/*.cu` and the
+headers only they include, `kernels.hpp` and `frame_pipeline.hpp`) are formatted but not linted,
+so keep their names consistent with the rules in `.clang-tidy` by hand.
+
+To check for dangling pointers, references and views during compilation, use a separate
+build with a Clang C++ compiler that supports
+[`-Wlifetime-safety-permissive`](https://clang.llvm.org/docs/LifetimeSafety.html).
+This starts with Clang's high-confidence checks.
+
+```sh
+cmake -S . -B build-lifetime -G Ninja -DCMAKE_CXX_COMPILER=clang++ \
+    -DPIPELINE_WITH_LIFETIME_ANALYSIS=ON -DPIPELINE_WITH_OPENMP=OFF \
+    -DPIPELINE_WITH_VIDEO=OFF
+cmake --build build-lifetime
+```
+
+Use the LLVM Clang on your PATH or give its full path in `CMAKE_CXX_COMPILER`. With the
+option enabled, CMake checks the flag and reports an error if the compiler lacks it. The
+warning applies to project C++ files and tests for the enabled engines. CUDA translation
+units and third-party targets use their usual compiler options.
+
+The formatter also covers CUDA kernels. Build with `PIPELINE_WITH_CUDA=ON` and run CTest
+on a CUDA machine to check the device code and compare its results with the reference engine.

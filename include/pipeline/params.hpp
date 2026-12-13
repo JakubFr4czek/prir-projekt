@@ -12,7 +12,7 @@ constexpr int kMaxRadius = 15;
 struct Params {
     int radius = 0;
     uint32_t threshold = 0;
-    std::array<uint32_t, 2 * kMaxRadius + 1> q{};  // only the first 2·radius + 1 weights are used
+    std::array<uint32_t, 2 * kMaxRadius + 1> q{}; // only the first 2·radius + 1 weights are used
 };
 
 // Builds the integer Gaussian weights q, which sum to 256, for the given sigma and radius.
