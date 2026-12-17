@@ -1,0 +1,168 @@
+wrote 250 frames (640x480) to frames
+crowd_run_480 0 cuda 0.6038049590000014
+crowd_run_480 0 omp 0.8842980350000005
+crowd_run_480 0 mpi 2.11942376799999
+crowd_run_480 0 seq 2.050242139000005
+crowd_run_480 1 omp 0.9710472219999957
+crowd_run_480 1 mpi 0.805669039999998
+crowd_run_480 1 cuda 0.6828154329999876
+crowd_run_480 1 seq 2.103563182000002
+crowd_run_480 2 seq 2.0670734450000054
+crowd_run_480 2 cuda 0.6179983399999998
+crowd_run_480 2 omp 1.2120189830000072
+crowd_run_480 2 mpi 0.8436647649999998
+crowd_run_480 3 mpi 0.7921183779999978
+crowd_run_480 3 cuda 0.6462350409999971
+crowd_run_480 3 omp 0.9434274310000035
+crowd_run_480 3 seq 2.1777802250000065
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE crowd_run_480 {'seq': 2.104, 'omp': 0.971, 'mpi': 0.806, 'cuda': 0.646}
+wrote 250 frames (640x480) to frames
+old_town_cross_480 0 omp 0.9604517269999917
+old_town_cross_480 0 mpi 0.7299780879999958
+old_town_cross_480 0 seq 2.010377171000002
+old_town_cross_480 0 cuda 0.6209643300000067
+old_town_cross_480 1 omp 0.828999132000007
+old_town_cross_480 1 seq 2.0627400710000074
+old_town_cross_480 1 mpi 0.7427171869999967
+old_town_cross_480 1 cuda 0.5927728030000026
+old_town_cross_480 2 seq 2.014878362999994
+old_town_cross_480 2 mpi 0.7414033600000067
+old_town_cross_480 2 cuda 0.5788763169999953
+old_town_cross_480 2 omp 0.9342985279999994
+old_town_cross_480 3 cuda 0.5980894059999997
+old_town_cross_480 3 seq 2.0188437200000067
+old_town_cross_480 3 omp 0.94057745100001
+old_town_cross_480 3 mpi 0.7466703620000033
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE old_town_cross_480 {'seq': 2.019, 'omp': 0.934, 'mpi': 0.743, 'cuda': 0.593}
+wrote 250 frames (1280x720) to frames
+crowd_run_720 0 cuda 0.8460727060000011
+crowd_run_720 0 mpi 1.6392012000000022
+crowd_run_720 0 omp 2.6354680350000024
+crowd_run_720 0 seq 6.19137632799999
+crowd_run_720 1 cuda 1.023007894999978
+crowd_run_720 1 omp 2.6081364630000223
+crowd_run_720 1 seq 5.960491368000021
+crowd_run_720 1 mpi 1.6395968209999978
+crowd_run_720 2 seq 5.973497013000014
+crowd_run_720 2 omp 2.3523539249999885
+crowd_run_720 2 mpi 1.6760765719999995
+crowd_run_720 2 cuda 0.8517498719999992
+crowd_run_720 3 cuda 0.7832727600000169
+crowd_run_720 3 seq 5.982549553000013
+crowd_run_720 3 mpi 1.6338489619999734
+crowd_run_720 3 omp 2.4265548190000175
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE crowd_run_720 {'seq': 5.973, 'omp': 2.427, 'mpi': 1.64, 'cuda': 0.852}
+wrote 250 frames (1280x720) to frames
+old_town_cross_720 0 omp 2.8709044549999874
+old_town_cross_720 0 mpi 1.6481376209999894
+old_town_cross_720 0 cuda 0.9359434240000155
+old_town_cross_720 0 seq 6.160398977999989
+old_town_cross_720 1 mpi 1.7444087030000048
+old_town_cross_720 1 seq 6.159523225000015
+old_town_cross_720 1 omp 2.6314077859999827
+old_town_cross_720 1 cuda 1.304896565000007
+old_town_cross_720 2 omp 2.2958399330000248
+old_town_cross_720 2 cuda 0.830291692000003
+old_town_cross_720 2 mpi 1.6196579589999942
+old_town_cross_720 2 seq 5.980336754999996
+old_town_cross_720 3 mpi 1.6067105959999992
+old_town_cross_720 3 seq 5.945084139000016
+old_town_cross_720 3 omp 2.3898044549999895
+old_town_cross_720 3 cuda 0.863855113999989
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE old_town_cross_720 {'seq': 5.98, 'omp': 2.39, 'mpi': 1.62, 'cuda': 0.864}
+wrote 250 frames (1920x1080) to frames
+crowd_run_1080 0 mpi 3.464394284000008
+crowd_run_1080 0 omp 6.015501628999999
+crowd_run_1080 0 seq 13.522344881999999
+crowd_run_1080 0 cuda 1.5312268210000184
+crowd_run_1080 1 mpi 3.4200214099999755
+crowd_run_1080 1 seq 13.315151576999995
+crowd_run_1080 1 omp 5.259860976000027
+crowd_run_1080 1 cuda 1.2940420820000327
+crowd_run_1080 2 cuda 1.209421486999986
+crowd_run_1080 2 mpi 3.350361568999972
+crowd_run_1080 2 seq 13.79158240800001
+crowd_run_1080 2 omp 6.649496026000008
+crowd_run_1080 3 mpi 3.585809218999998
+crowd_run_1080 3 omp 5.9948326589999965
+crowd_run_1080 3 seq 13.791142155999978
+crowd_run_1080 3 cuda 1.4302785140000083
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE crowd_run_1080 {'seq': 13.791, 'omp': 5.995, 'mpi': 3.42, 'cuda': 1.294}
+wrote 250 frames (1920x1080) to frames
+old_town_cross_1080 0 seq 14.076686835000032
+old_town_cross_1080 0 mpi 3.781193107999968
+old_town_cross_1080 0 cuda 1.8459599560000015
+old_town_cross_1080 0 omp 6.379581760999997
+old_town_cross_1080 1 cuda 1.8308409240000287
+old_town_cross_1080 1 mpi 3.344733582999993
+old_town_cross_1080 1 omp 4.995630289000019
+old_town_cross_1080 1 seq 13.53716321600001
+old_town_cross_1080 2 omp 4.984601300999998
+old_town_cross_1080 2 cuda 1.297071743999993
+old_town_cross_1080 2 seq 13.364863687999957
+old_town_cross_1080 2 mpi 3.762603323999997
+old_town_cross_1080 3 omp 7.400653950999981
+old_town_cross_1080 3 seq 13.822216073999982
+old_town_cross_1080 3 cuda 1.9633266210000215
+old_town_cross_1080 3 mpi 3.4193041550000203
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE old_town_cross_1080 {'seq': 13.537, 'omp': 4.996, 'mpi': 3.419, 'cuda': 1.831}
+wrote 250 frames (3840x2160) to frames
+crowd_run_2160 0 mpi 13.130097985999953
+crowd_run_2160 0 seq 53.91209981999992
+crowd_run_2160 0 cuda 4.5126871910000546
+crowd_run_2160 0 omp 17.80414783399999
+crowd_run_2160 1 seq 53.616309190999914
+crowd_run_2160 1 mpi 12.576052307000054
+crowd_run_2160 1 omp 17.13009711999996
+crowd_run_2160 1 cuda 3.902530337999906
+crowd_run_2160 2 cuda 3.7175138139999717
+crowd_run_2160 2 omp 17.875798702999987
+crowd_run_2160 2 seq 54.01531580400001
+crowd_run_2160 2 mpi 12.81869093499995
+crowd_run_2160 3 omp 17.275741867999955
+crowd_run_2160 3 seq 54.19555949400001
+crowd_run_2160 3 cuda 4.111456147000013
+crowd_run_2160 3 mpi 12.545049050999978
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE crowd_run_2160 {'seq': 54.015, 'omp': 17.276, 'mpi': 12.576, 'cuda': 3.903}
+wrote 250 frames (3840x2160) to frames
+old_town_cross_2160 0 mpi 12.861201423000011
+old_town_cross_2160 0 seq 56.16443446200003
+old_town_cross_2160 0 omp 17.46543362
+old_town_cross_2160 0 cuda 5.255718189999925
+old_town_cross_2160 1 cuda 4.349220954999964
+old_town_cross_2160 1 seq 55.478521848000014
+old_town_cross_2160 1 omp 18.151025245000028
+old_town_cross_2160 1 mpi 12.622015741000041
+old_town_cross_2160 2 seq 53.770175780000045
+old_town_cross_2160 2 omp 16.986600279000186
+old_town_cross_2160 2 cuda 5.92942641500008
+old_town_cross_2160 2 mpi 12.909430590000056
+old_town_cross_2160 3 cuda 5.968825164000009
+old_town_cross_2160 3 omp 17.04977312799997
+old_town_cross_2160 3 seq 54.18694876199993
+old_town_cross_2160 3 mpi 12.412792700999944
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE old_town_cross_2160 {'seq': 54.187, 'omp': 17.05, 'mpi': 12.622, 'cuda': 5.929}

@@ -1,0 +1,60 @@
+wrote 250 frames (3840x2160) to frames
+wrote 250 masks to seq (engine seq, sigma 1, radius 3, threshold 100)
+pipeline time 53.744 s, 4.65168 FPS
+phase times decode 0.424789 s, engine 50.9776 s, masks 2.34115 s, overlay 8.6385e-05 s
+crowd_run 0 F2 5.076309354999978
+crowd_run 0 R 8.008074545999989
+crowd_run 0 F3 4.1652089070000216
+crowd_run 0 S 5.3093042130000185
+crowd_run 0 F1 5.701749710999991
+crowd_run 1 F1 5.487711741000027
+crowd_run 1 R 7.383971212999995
+crowd_run 1 F2 4.081732914000014
+crowd_run 1 F3 3.5148485949999895
+crowd_run 1 S 6.6112071519999915
+crowd_run 2 R 7.317624020000011
+crowd_run 2 S 4.681339008999998
+crowd_run 2 F1 4.665155083999991
+crowd_run 2 F2 4.067094770000011
+crowd_run 2 F3 3.5353702990000215
+crowd_run 3 F3 3.610793921000038
+crowd_run 3 F2 4.0309009090000245
+crowd_run 3 F1 4.618847456000026
+crowd_run 3 S 4.62459801
+crowd_run 3 R 7.366301533000012
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE crowd_run {'R': 7.366, 'S': 4.681, 'F1': 4.665, 'F2': 4.067, 'F3': 3.535}
+wrote 250 frames (3840x2160) to frames
+wrote 250 masks to seq (engine seq, sigma 1, radius 3, threshold 100)
+pipeline time 53.7415 s, 4.6519 FPS
+phase times decode 0.433155 s, engine 50.9432 s, masks 2.3647 s, overlay 8.4193e-05 s
+old_town_cross 0 R 7.91347413699998
+old_town_cross 0 F1 5.071426566000014
+old_town_cross 0 S 5.110212206000028
+old_town_cross 0 F3 4.719778814999984
+old_town_cross 0 F2 5.998611892000042
+old_town_cross 1 F3 6.8338740259999895
+old_town_cross 1 R 7.775713207000024
+old_town_cross 1 F1 4.629737724999984
+old_town_cross 1 F2 4.679176354999981
+old_town_cross 1 S 4.696654156999955
+old_town_cross 2 F1 4.634753579000005
+old_town_cross 2 R 7.3623297689999845
+old_town_cross 2 F3 3.6166214510000145
+old_town_cross 2 S 4.679852410000024
+old_town_cross 2 F2 4.074924425000006
+old_town_cross 3 F1 4.703996321000034
+old_town_cross 3 F2 4.097336917999996
+old_town_cross 3 R 7.313853243999972
+old_town_cross 3 S 4.621829033999973
+old_town_cross 3 F3 3.639468220000026
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+all 250 masks are identical
+DONE old_town_cross {'R': 7.362, 'S': 4.68, 'F1': 4.635, 'F2': 4.097, 'F3': 3.639}

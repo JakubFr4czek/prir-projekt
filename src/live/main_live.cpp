@@ -2,6 +2,7 @@
 // mask with the chosen engine and draws the edges on the picture in a window. Keys: + and - change
 // the threshold, m toggles between the picture and the mask, q or Esc quits.
 #include <algorithm>
+#include <chrono>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -165,13 +166,18 @@ void run(Options options) {
         // On Linux OpenCV tries GStreamer first, which ignores the format asked for below, so the
         // camera is opened directly through V4L2.
         capture.open(*options.camera, cv::CAP_V4L2);
+#elif defined(__APPLE__)
+        // On macOS the FFmpeg backend opens the device but returns no frames, so use AVFoundation.
+        capture.open(*options.camera, cv::CAP_AVFOUNDATION);
 #else
         capture.open(*options.camera);
 #endif
+#ifndef __APPLE__
         // USB cameras usually offer raw YUYV and compressed MJPG. OpenCV asks for YUYV, which needs
         // several times more bandwidth, so at higher resolutions, or over a USB link forwarded into
         // WSL, it gives fewer frames or none at all. A camera without MJPG keeps its own format.
         capture.set(cv::CAP_PROP_FOURCC, cv::VideoWriter::fourcc('M', 'J', 'P', 'G'));
+#endif
         if (options.width > 0)
             capture.set(cv::CAP_PROP_FRAME_WIDTH, options.width);
         if (options.height > 0)
@@ -200,7 +206,11 @@ void run(Options options) {
     // The first frame is read before the camera thread starts, because a camera may deliver another
     // resolution than requested, and the buffers are allocated for the one it really gives.
     cv::Mat bgr;
-    if (!capture.read(bgr) || bgr.empty())
+    for (int attempt = 0; attempt < 50 && bgr.empty(); ++attempt) {
+        if (!capture.read(bgr)) bgr.release();
+        if (bgr.empty()) std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+    if (bgr.empty())
         throw std::runtime_error("the source gave no frame");
     const int width = bgr.cols, height = bgr.rows;
     cv::Mat gray(height, width, CV_8UC1), mask(height, width, CV_8UC1);
