@@ -1,0 +1,20 @@
+date=2026-12-14T17:07:20+01:00
+commit=466bf47e328d40e8841c33e33e8fd93aca5db49c
+os=Darwin 27.2.0 arm64
+distribution=27.2
+cpu=Apple A18 Pro
+cores=6
+ram_gb=8.0
+gpu=none
+gpu_state=none
+cxx=Apple clang version 21.0.0 (clang-2100.4.1.1)
+nvcc=none
+mpi=Open MPI v5.0.11
+build_type=Release
+cxx_flags= -O3 -DNDEBUG
+cuda_flags= 
+cuda_arch=
+omp_threads=default
+frames_dir=data/gray measured=1000 warmup=100 repeats=10
+camera_hz=60 camera_repeats=3
+queue_policy=no frame is dropped
